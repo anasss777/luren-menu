@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .btn {
+        @apply h-fit w-fit px-4 py-1 text-white rounded-md cursor-pointer hover:bg-opacity-70 transition-all duration-300 ease-linear
+    }
+}
+
+.rtl {
+    direction: rtl !important;
+}
+
+.ltr {
+    direction: ltr !important;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+ 
+/* Track */
+::-webkit-scrollbar-track {
+    border-radius: 5px;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background: #355651aa;
+    border-radius: 5px;
+}
+ 
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: #355651ee;
+}
+
+.invisible-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slow spin */
+@keyframes slow-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.animate-slow-spin {
+    animation: slow-spin 5s linear infinite;
+}
