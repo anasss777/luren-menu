@@ -14,6 +14,7 @@ const config: Config = {
         primary: "#355651",
         secondary: "#f5f5f5",
         third: "#65a69c",
+        thirdLight: "#d5e9e7",
         darkBg: "#091209",
       },
       fontFamily: {

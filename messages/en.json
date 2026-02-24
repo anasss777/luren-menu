@@ -25,7 +25,8 @@
     "exploreMenu": "Explore Our Diverse Menu",
     "coldCaffeine": "Cold Caffeine",
     "mainCourse": "Main Course",
-    "desserts": "Desserts"
+    "desserts": "Desserts",
+    "allCategories": "All Categories"
   },
   "footer": {
     "email": "Email",
@@ -153,6 +154,7 @@
     "reorder": "Save Order",
     "save": "Saving",
     "ordering": "Ordering",
-    "setting": "Setting"
+    "setting": "Setting",
+    "noProductForCategory": "No products found under category:"
   }
 }

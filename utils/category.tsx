@@ -1,6 +1,23 @@
 import firebase from "@/firebase";
 import { Category } from "@/types/category";
 
+export const getCategories = (onChange: (categories: Category[]) => void) => {
+  return firebase
+    .firestore()
+    .collection("categories")
+    .onSnapshot((snapshot) => {
+      const categories: Category[] = snapshot.docs.map(
+        (doc) =>
+          ({
+            categoryId: doc.id,
+            ...doc.data(),
+          }) as Category,
+      );
+
+      onChange(categories);
+    });
+};
+
 type Props = {
   nameAr: string;
   nameEn: string;

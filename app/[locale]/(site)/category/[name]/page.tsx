@@ -4,13 +4,10 @@
 import Card from "@/components/Card";
 import Loading from "@/components/Common/Loading";
 import { svgSearch } from "@/components/svgPaths";
-import firebase from "@/firebase";
-import { Category } from "@/types/category";
-import { Product } from "@/types/product";
-import { convertToKebabCase } from "@/utils/common";
+import { useMenu } from "@/context/MenuContext";
 import { searchProductsByName } from "@/utils/searchProducts";
 import { useLocale, useTranslations } from "next-intl";
-import React, { useEffect, useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 
 type Props = {
   params: { name: string };
@@ -18,62 +15,18 @@ type Props = {
 
 const DynamicCategoryPage = ({ params }: Props) => {
   const currentCategory = params.name;
-  const [category, setCategory] = useState<Category | null>(null);
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [productsByCategory, setProductsByCategory] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const locale = useLocale();
   const isArabic = locale === "ar";
   const t = useTranslations("admin");
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // Fetch all categories and products in a single batch
-        const [categoriesSnapshot, productsSnapshot] = await Promise.all([
-          firebase.firestore().collection("categories").get(),
-          firebase
-            .firestore()
-            .collection("products")
-            .where("isActive", "==", true)
-            .get(),
-        ]);
-
-        const newCategories: Category[] = categoriesSnapshot.docs.map(
-          (doc) => ({
-            categoryId: doc.id,
-            ...doc.data(),
-          })
-        ) as Category[];
-
-        const products: Product[] = productsSnapshot.docs.map((doc) => ({
-          productId: doc.id,
-          ...doc.data(),
-        })) as Product[];
-
-        setAllProducts(products);
-
-        const categoryFiltered = newCategories.find(
-          (category) => convertToKebabCase(category.nameEn) === currentCategory
-        );
-
-        if (categoryFiltered) {
-          setCategory(categoryFiltered);
-          // Filter products based on the selected category
-          const filtered: Product[] = products.filter((product) =>
-            product.categories.some(
-              (category) => category.categoryId === categoryFiltered.categoryId
-            )
-          );
-          setProductsByCategory(filtered);
-        }
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    };
-
-    fetchData();
-  }, [currentCategory]);
+  const {
+    getProductsByCategory,
+    getCategoryByNameEn,
+    isProductsLoading,
+    isCategoriesLoading,
+  } = useMenu();
+  const productsByCategory = getProductsByCategory(currentCategory);
+  const category = getCategoryByNameEn(currentCategory);
 
   // Memoized searched products to avoid unnecessary recalculations
   const searchedProducts = useMemo(() => {
@@ -86,23 +39,28 @@ const DynamicCategoryPage = ({ params }: Props) => {
       const { value } = event.target;
       setSearchQuery(value);
     },
-    []
+    [],
   );
+
+  if (isProductsLoading || isCategoriesLoading) {
+    return <Loading />;
+  }
 
   if (!category) {
     return (
-      <div
-        className={`flex flex-col justify-center items-center gap-10 my-20 px-5`}
-      >
-        <Loading />
+      <div className={`vFlex gap-10 my-20 px-5`}>
+        <span className={`text-xl text-primary font-bold`}>
+          {t("noProductForCategory")}
+        </span>
+        <span className={`text-xl text-third font-light`}>
+          {currentCategory}
+        </span>
       </div>
     );
   }
 
   return (
-    <div
-      className={`flex flex-col justify-center items-center gap-10 my-20 px-5`}
-    >
+    <div className={`vFlex gap-10 my-20 px-5`}>
       <head>
         <title>{`${t("luren")} | ${
           isArabic ? category.nameAr : category.nameEn
@@ -122,26 +80,27 @@ const DynamicCategoryPage = ({ params }: Props) => {
         />
       </head>
 
-      <div className={`flex flex-col justify-center items-center w-full`}>
+      <div className={`vFlex`}>
         {/* Heading */}
         <p
           className={`flex flex-col gap-1 text-primary text-2xl md:text-4xl font-extralight`}
         >
           {isArabic ? category.nameAr : category.nameEn}
           <span
-            className={`flex justify-center items-center mx-auto h-0.5 w-full bg-gradient-to-r from-transparent via-third to-transparent`}
+            className={`flex justify-center items-center mx-auto h-[1px] w-full bg-gradient-to-r from-transparent via-third to-transparent`}
           ></span>
         </p>
 
         {/* Search Bar */}
-        <div className="flex flex-row items-center justify-center w-full">
+        <div className="hFlex">
           <input
             type="text"
             onChange={handleSearchChange}
             placeholder={t("searchProducts")}
-            className={`py-2 px-2 rounded-s-md focus:outline-primary/70 min-[425px]:w-[300px] sm:w-1/2 lg:w-1/5 w-[80%] bg-white dark:bg-third/5 shadow-Card my-10 border dark:border-none`}
+            className={`pt-2.5 pb-2 px-2 rounded-3xl focus:outline-primary/50 min-[425px]:w-[300px] sm:w-1/2 lg:w-1/5 w-[80%] bg-white
+            dark:bg-third/5 my-10 border dark:border-none`}
           />
-          <button className="bg-primary p-[11.5px] rounded-e-md">
+          <button className="relative end-[40px] bg-primary p-[9.5px] rounded-full">
             {svgSearch}
           </button>
         </div>

@@ -8,11 +8,11 @@ import React, { useEffect, useState } from "react";
 import { createSharedPathnamesNavigation } from "next-intl/navigation";
 import { handleSignOut } from "@/utils/auth";
 import { svgBigUser, svgEdit, svgLoadingWhite } from "@/components/svgPaths";
-import { useStateContext } from "@/context/stateContext";
 import Image from "next/image";
 import Popup from "reactjs-popup";
 import EditProfile from "@/components/Profile/EditProfile";
 import Loading from "@/components/Common/Loading";
+import { useAuthContext } from "@/context/AuthContext";
 const locales = ["ar", "en"];
 const { Link } = createSharedPathnamesNavigation({ locales });
 
@@ -29,7 +29,7 @@ const ProfilePage = ({ params }: Props) => {
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [openEditProfile, setOpenEditProfile] = useState(false);
-  const { isAdmin } = useStateContext();
+  const { isAdmin } = useAuthContext();
 
   useEffect(() => {
     const unsubscribeAuth = firebase.auth().onAuthStateChanged((user) => {
@@ -52,7 +52,7 @@ const ProfilePage = ({ params }: Props) => {
           (error) => {
             console.log("Error getting profile:", error);
             setLoading(false);
-          }
+          },
         );
 
         // Cleanup function to unsubscribe from the snapshot listener

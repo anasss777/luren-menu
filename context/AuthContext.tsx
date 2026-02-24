@@ -11,9 +11,9 @@ export interface contextType {
   setIsChef: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const TheContext = createContext<contextType | undefined>(undefined);
+export const TheContext = createContext<contextType | undefined>(undefined);
 
-const ContextProvider = ({ children }: any) => {
+export const AuthProvider = ({ children }: any) => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [isChef, setIsChef] = useState(false);
 
@@ -42,7 +42,7 @@ const ContextProvider = ({ children }: any) => {
 
     // Cleanup function to unsubscribe from the auth listener
     return () => unsubscribeAuth();
-  }, [isAdmin, isChef]);
+  }, []);
 
   return (
     <TheContext.Provider value={{ isAdmin, setIsAdmin, isChef, setIsChef }}>
@@ -51,13 +51,11 @@ const ContextProvider = ({ children }: any) => {
   );
 };
 
-export function useStateContext() {
+export function useAuthContext() {
   const context = useContext(TheContext);
   if (!context) {
-    throw new Error("useStateContext must be used within contextProvider!");
+    throw new Error("useAuthContext must be used within AuthProvider!");
   }
 
   return context;
 }
-
-export { TheContext, ContextProvider };

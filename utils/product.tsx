@@ -2,6 +2,28 @@ import firebase from "@/firebase";
 import { Category } from "@/types/category";
 import { Product } from "@/types/product";
 
+export const getProducts = (
+  onChange: (products: Product[]) => void,
+  onLoaded?: () => void,
+) => {
+  return firebase
+    .firestore()
+    .collection("products")
+    .where("isActive", "==", true)
+    .onSnapshot((snapshot) => {
+      const products: Product[] = snapshot.docs.map(
+        (doc) =>
+          ({
+            productId: doc.id,
+            ...doc.data(),
+          }) as Product,
+      );
+
+      onChange(products);
+      onLoaded?.();
+    });
+};
+
 type Props = {
   image?: File;
   nameAr: string;
@@ -42,7 +64,7 @@ export const addProduct = async ({
     let timestamp = new Date().getTime();
     const storageRef = firebase.storage().ref();
     const newImageRef = storageRef.child(
-      `images/products/${image.name}${timestamp}`
+      `images/products/${image.name}${timestamp}`,
     );
 
     // Upload image to Firebase Storage
@@ -103,7 +125,7 @@ export const EditProduct = async ({
     let timestamp = new Date().getTime();
     const storageRef = firebase.storage().ref();
     const newImageRef = storageRef.child(
-      `images/products/${image.name}${timestamp}`
+      `images/products/${image.name}${timestamp}`,
     );
 
     // Upload the new image to Firebase Storage
@@ -118,13 +140,13 @@ export const EditProduct = async ({
           .delete()
           .then(() => {
             console.log(
-              "Product's old image deleted successfully from Firebase Storage!"
+              "Product's old image deleted successfully from Firebase Storage!",
             );
           })
           .catch((error: any) => {
             console.log(
               "Error deleting old image from Firebase Storage: ",
-              error
+              error,
             );
           });
       }
@@ -181,13 +203,13 @@ export const deleteProduct = (product: Product) => {
             .delete()
             .then(() => {
               console.log(
-                "Product's image deleted successfully from Firebase Storage!"
+                "Product's image deleted successfully from Firebase Storage!",
               );
             })
             .catch((error: any) => {
               console.log(
                 "Error deleting image from Firebase Storage: ",
-                error
+                error,
               );
             });
         }

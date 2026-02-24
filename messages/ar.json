@@ -25,7 +25,8 @@
     "exploreMenu": "تصفح قائمتنا المتنوعة",
     "coldCaffeine": "كافيين بارد",
     "mainCourse": "الوجبة الرئيسية",
-    "desserts": "الحلويات"
+    "desserts": "الحلويات",
+    "allCategories": "كل التصنيفات"
   },
   "footer": {
     "email": "البريد الإلكتروني",
@@ -153,6 +154,7 @@
     "reorder": "حفظ الترتيب",
     "save": "جاري الحفظ",
     "ordering": "ترتيب",
-    "setting": "تعديل"
+    "setting": "تعديل",
+    "noProductForCategory": "لم يتم العثور على أي منتجات ضمن الفئة:"
   }
 }

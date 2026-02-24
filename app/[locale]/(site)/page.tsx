@@ -7,7 +7,7 @@ export default function Home() {
     <main className={`flex flex-col justify-center items-center gap-8`}>
       <Hero />
       <TopCategories />
-      {/* <ProductsRankedByCategory /> */}
+      <ProductsRankedByCategory />
     </main>
   );
 }

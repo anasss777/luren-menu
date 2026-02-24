@@ -116,144 +116,146 @@ const AdminAddProdcut = () => {
           {t("addProduct")}
         </p>
 
-        {/* Name in Arabic */}
-        <Input
-          label={t("nameAr")}
-          labelPlacement="inside"
-          dir="rtl"
-          value={nameAr}
-          onValueChange={setNameAr}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
+        <div className={`vFlex md:hFlex`}>
+          <div className={`vFlex gap-2`}>
+            {/* Name in Arabic */}
+            <Input
+              label={t("nameAr")}
+              labelPlacement="inside"
+              dir="rtl"
+              value={nameAr}
+              onValueChange={setNameAr}
+              className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] ${
+                isArabic ? "rtl" : "ltr"
+              }`}
+            />
 
-        {/* Name in English */}
-        <Input
-          label={t("nameEn")}
-          labelPlacement="inside"
-          dir="ltr"
-          value={nameEn}
-          onValueChange={setNameEn}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
+            {/* Name in English */}
+            <Input
+              label={t("nameEn")}
+              labelPlacement="inside"
+              dir="ltr"
+              value={nameEn}
+              onValueChange={setNameEn}
+              className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] ${
+                isArabic ? "rtl" : "ltr"
+              }`}
+            />
 
-        {/* Description in Arabic */}
-        <Textarea
-          label={t("descriptionAr")}
-          labelPlacement="inside"
-          dir="rtl"
-          value={descriptionAr}
-          onValueChange={setDescriptionAr}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
+            {/* Description in Arabic */}
+            <Textarea
+              label={t("descriptionAr")}
+              labelPlacement="inside"
+              dir="rtl"
+              value={descriptionAr}
+              onValueChange={setDescriptionAr}
+              className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] ${
+                isArabic ? "rtl" : "ltr"
+              }`}
+            />
 
-        {/* Description in Arabic */}
-        <Textarea
-          label={t("descriptionEn")}
-          labelPlacement="inside"
-          dir="ltr"
-          value={descriptionEn}
-          onValueChange={setDescriptionEn}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
+            {/* Description in Arabic */}
+            <Textarea
+              label={t("descriptionEn")}
+              labelPlacement="inside"
+              dir="ltr"
+              value={descriptionEn}
+              onValueChange={setDescriptionEn}
+              className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] ${
+                isArabic ? "rtl" : "ltr"
+              }`}
+            />
 
-        {/* Category */}
-        <Select
-          label={t("category")}
-          dir={isArabic ? "rtl" : "ltr"}
-          selectedKeys={selectedKeys}
-          selectionMode="multiple"
-          onSelectionChange={(key) => {
-            setSelectedKeys(key);
-            const filteredCategories = categories.filter((category) =>
-              key === "all"
-                ? true
-                : Array.from(key).includes(category.categoryId)
-            );
-            setSelectedCategories(filteredCategories);
-          }}
-          className="rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%]"
-        >
-          {categories
-            .sort((a, b) => a.rank - b.rank)
-            .map((data) => (
-              <SelectItem
-                key={data.categoryId}
-                textValue={isArabic ? data.nameAr : data.nameEn}
-                className="mx-0"
-              >
-                {isArabic ? data.nameAr : data.nameEn}
-              </SelectItem>
-            ))}
-        </Select>
-
-        {/* Price */}
-        <Input
-          label={t("price")}
-          labelPlacement="inside"
-          dir="ltr"
-          value={price}
-          onValueChange={setPrice}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
-
-        <div className={`flex flex-row justify-center items-center gap-2`}>
-          {isActive ? <p>{t("active")}</p> : <p>{t("notActive")}</p>}
-          <Switch
-            className="ltr"
-            isSelected={isActive}
-            onValueChange={setIsActive}
-          ></Switch>
-        </div>
-
-        {/* Add image */}
-        <button className="flex flex-col items-center justify-center cursor-default w-full">
-          <label htmlFor={`imageInput`} className="cursor-pointer">
-            <div
-              className={`flex flex-row justify-center items-center gap-2 bg-primary/30 dark:bg-primary/10 btn hover:px-6
-                border border-primary shadow-md`}
+            {/* Category */}
+            <Select
+              label={t("category")}
+              dir={isArabic ? "rtl" : "ltr"}
+              selectedKeys={selectedKeys}
+              selectionMode="multiple"
+              onSelectionChange={(key) => {
+                setSelectedKeys(key);
+                const filteredCategories = categories.filter((category) =>
+                  key === "all"
+                    ? true
+                    : Array.from(key).includes(category.categoryId),
+                );
+                setSelectedCategories(filteredCategories);
+              }}
+              className="rounded-xl border dark:border-transparent w-full sm:w-[70%]"
             >
-              <span>{svgAddImage}</span>
-              <p className={`text-primary`}>{t("addImage")}</p>
-            </div>
-          </label>
-          <input
-            aria-label="tipImage"
-            type="file"
-            id={`imageInput`}
-            accept="image/*"
-            className="absolute -top-10"
-            onChange={(e) => handleImageChange(e)}
-          />
-        </button>
+              {categories
+                .sort((a, b) => a.rank - b.rank)
+                .map((data) => (
+                  <SelectItem
+                    key={data.categoryId}
+                    textValue={isArabic ? data.nameAr : data.nameEn}
+                    className="mx-0"
+                  >
+                    {isArabic ? data.nameAr : data.nameEn}
+                  </SelectItem>
+                ))}
+            </Select>
 
-        {/* Preview */}
-        <div
-          className={`flex flex-col justify-center items-center mt-20 w-full`}
-        >
-          <Card
-            image={imageUrl}
-            nameAr={nameAr}
-            nameEn={nameEn}
-            descriptionAr={descriptionAr}
-            descriptionEn={descriptionEn}
-            categories={SelectedCategories}
-            price={price}
-          />
+            {/* Price */}
+            <Input
+              label={t("price")}
+              labelPlacement="inside"
+              dir="ltr"
+              value={price}
+              onValueChange={setPrice}
+              className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] ${
+                isArabic ? "rtl" : "ltr"
+              }`}
+            />
+
+            <div className={`flex flex-row justify-center items-center gap-2`}>
+              {isActive ? <p>{t("active")}</p> : <p>{t("notActive")}</p>}
+              <Switch
+                className="ltr"
+                isSelected={isActive}
+                onValueChange={setIsActive}
+              ></Switch>
+            </div>
+
+            {/* Add image */}
+            <button className="flex flex-col items-center justify-center cursor-default w-full">
+              <label htmlFor={`imageInput`} className="cursor-pointer">
+                <div
+                  className={`flex flex-row justify-center items-center gap-2 bg-primary/30 dark:bg-primary/10 btn hover:px-6
+                border border-primary shadow-md`}
+                >
+                  <span>{svgAddImage}</span>
+                  <p className={`text-primary`}>{t("addImage")}</p>
+                </div>
+              </label>
+              <input
+                aria-label="tipImage"
+                type="file"
+                id={`imageInput`}
+                accept="image/*"
+                className="absolute -top-10"
+                onChange={(e) => handleImageChange(e)}
+              />
+            </button>
+          </div>
+
+          {/* Preview */}
+          <div className={`vFlex justify-start mt-20 md:mt-0 h-full`}>
+            <Card
+              image={imageUrl}
+              nameAr={nameAr}
+              nameEn={nameEn}
+              descriptionAr={descriptionAr}
+              descriptionEn={descriptionEn}
+              categories={SelectedCategories}
+              price={price}
+            />
+          </div>
         </div>
 
         {/* Submit button */}
         <button
-          className={`btn px-4 mx-auto bg-primary my-20 shadow-Card ${
+          className={`btn px-4 mx-auto bg-primary my-7 md:my-0 shadow-Card ${
             !canSubmit
               ? "cursor-not-allowed bg-primary/50 dark:text-gray-500 text-gray-300 hover:px-4"
               : "hover:px-6"

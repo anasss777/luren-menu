@@ -1,16 +1,14 @@
 "use client";
 
 import Card from "@/components/Card";
-import React, { useEffect, useState, useMemo } from "react";
-import firebase from "@/firebase";
+import React, { useMemo } from "react";
 import { Product } from "@/types/product";
 import { searchByCategory } from "@/utils/searchByCategory";
-import { Category } from "@/types/category";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { createSharedPathnamesNavigation } from "next-intl/navigation";
 import { convertToKebabCase } from "@/utils/common";
-import Image from "next/image";
 import Loading from "./Common/Loading";
+import { useMenu } from "@/context/MenuContext";
 
 const locales = ["ar", "en"];
 const { Link } = createSharedPathnamesNavigation({ locales });
@@ -24,58 +22,17 @@ type ProductRank = {
 };
 
 const ProductsRankedByCategory = () => {
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [isProductsLoading, setIsProductsLoading] = useState(true);
+  const t = useTranslations("home");
+  const { categories, products, isProductsLoading } = useMenu();
   const locale = useLocale();
   const isArabic = locale === "ar";
 
-  useEffect(() => {
-    const unsubscribeCategories = firebase
-      .firestore()
-      .collection("categories")
-      .onSnapshot((snapshot) => {
-        const newCategories: Category[] = snapshot.docs.map(
-          (doc) =>
-            ({
-              categoryId: doc.id,
-              ...doc.data(),
-            } as Category)
-        );
-
-        setCategories(newCategories);
-      });
-
-    const unsubscribeProducts = firebase
-      .firestore()
-      .collection("products")
-      .where("isActive", "==", true) // Filter only active products
-      .onSnapshot((snapshot) => {
-        const newProducts: Product[] = snapshot.docs.map(
-          (doc) =>
-            ({
-              productId: doc.id,
-              ...doc.data(),
-            } as Product)
-        );
-
-        setAllProducts(newProducts);
-        setIsProductsLoading(false);
-      });
-
-    return () => {
-      unsubscribeCategories();
-      unsubscribeProducts();
-    };
-  }, []);
-
-  // Memoize categorized products to avoid unnecessary recalculations
   const categorizedProducts = useMemo(() => {
     return categories
       .map((category) => {
         const productsByCategory = searchByCategory(
           category.nameEn,
-          allProducts
+          products.filter((p) => p.isActive),
         );
         if (productsByCategory.length > 0) {
           return {
@@ -89,26 +46,56 @@ const ProductsRankedByCategory = () => {
         return null;
       })
       .filter((category) => category !== null) as ProductRank[];
-  }, [categories, allProducts]);
+  }, [categories, products]);
 
   // Sort the valid categorized products by rank
   const sortedProducts = useMemo(() => {
     return categorizedProducts.sort((a, b) => a.rank - b.rank);
   }, [categorizedProducts]);
 
+  const emptyCategories = categorizedProducts
+    .filter((cp) => cp.products.length > 0)
+    .map((c) => c.categoryNameEn);
+
   if (isProductsLoading) {
     return <Loading />;
   }
 
   return (
-    <div className={`flex flex-col justify-center items-center gap-14 w-full`}>
+    <div className={`vFlex gap-4 lg:gap-10`}>
+      <p className="text-third text-2xl md:text-4xl font-bold">
+        {t("allCategories")}
+      </p>
+
+      <div
+        className={`sticky top-14 md:top-20 vFlex gap-2 py-2 bg-thirdLight mb-10 z-10`}
+      >
+        <div
+          className={`hFlex justify-start gap-2 p-1 w-[90%] lg:w-4/5 overflow-x-scroll invisible-scrollbar`}
+        >
+          {categories
+            .filter((c) => emptyCategories.includes(c.nameEn))
+            .sort((a, b) => a.rank - b.rank)
+            .map((c, index) => (
+              <Link href={`#${c.rank}`} key={index} className={`btn bg-third`}>
+                <p className={`whitespace-nowrap`}>
+                  {isArabic ? c.nameAr : c.nameEn}
+                </p>
+              </Link>
+            ))}
+        </div>
+      </div>
+
       {sortedProducts.map((item, index) => (
         <div
+          id={item.rank.toString()}
           key={index}
-          className={`flex flex-col justify-center items-center gap-10`}
+          className={`vFlex gap-4 px-3`}
         >
           {item.link && (
-            <div className={`flex justify-start items-start w-full`}>
+            <div
+              className={`flex justify-start items-start w-4/5 md:w-[640px] lg:w-[960px] xl:w-[1040px]`}
+            >
               <Link
                 href={`/category/${item.link}`}
                 locale={locale}
@@ -125,7 +112,7 @@ const ProductsRankedByCategory = () => {
           )}
 
           <div
-            className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-10`}
+            className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 justify-center items-center gap-4 lg:gap-4 xl:gap-10`}
           >
             {item.products.map((product, index) => (
               <Card

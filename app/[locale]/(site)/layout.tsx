@@ -6,8 +6,9 @@ import { ReactNode } from "react";
 import Head from "./Head";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Providers } from "./Provider";
-import { ContextProvider } from "@/context/stateContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { MenuProvider } from "@/context/MenuContext";
+// import { Providers } from "./Provider";
 
 const notoKufiArabic = Noto_Kufi_Arabic({
   subsets: ["arabic"],
@@ -38,15 +39,17 @@ export default function RootLayout({ children, params }: RootLayoutProps) {
           locale === "ar" && "rtl"
         }`}
       >
-        <ContextProvider>
-          <Providers>
+        <AuthProvider>
+          <MenuProvider>
+            {/* <Providers> */}
             <NextIntlClientProvider locale={locale} messages={messages}>
               <Header />
               <main className="flex-grow">{children}</main>
               <Footer />
             </NextIntlClientProvider>
-          </Providers>
-        </ContextProvider>
+            {/* </Providers> */}
+          </MenuProvider>
+        </AuthProvider>
       </body>
     </html>
   );
