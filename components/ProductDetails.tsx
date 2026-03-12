@@ -36,7 +36,7 @@ const ProductDetails = ({
         w-fit mx-auto`}
     >
       <button
-        className={`absolute top-0 lg:right-10 -right-3 z-10 bg-[#ff0000] rounded-full w-[30px] h-[30px]`}
+        className={`absolute top-0 lg:right-10 -right-3 z-10 bg-[#ff0000] rounded-full w-7.5 h-7.5`}
         onClick={() => setOpenImage(!openImage)}
       >
         {svgClose}
@@ -59,7 +59,7 @@ const ProductDetails = ({
           <p className={`text-third font-light mb-3 -mt-3`}>
             {categories
               ?.map((category) =>
-                isArabic ? category?.nameAr : category?.nameEn
+                isArabic ? category?.name_ar : category?.name_en,
               )
               .join(", ")}
           </p>

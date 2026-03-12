@@ -1,12 +1,8 @@
 "use client";
 
+import { Link } from "@/i18n/routing";
 import { useLocale } from "next-intl";
-import React from "react";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
 import { usePathname } from "next/navigation";
-
-export const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
 
 type Props = {
   href: string;

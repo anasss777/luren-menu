@@ -2,13 +2,10 @@
 
 import { useLocale } from "next-intl";
 import ThemeSwitcher from "../Common/ThemeSwitcher";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
 import LocaleSwitcher from "../Header/LocaleSwitcher";
 import SidebarContent from "./SidebarContent";
 import Image from "next/image";
-
-const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
+import { Link } from "@heroui/react";
 
 const Sidebar = () => {
   const locale = useLocale();
@@ -24,7 +21,6 @@ const Sidebar = () => {
       {/* Logo */}
       <Link
         href="/admin"
-        locale={locale}
         className={`flex flex-row justify-center items-center gap-1`}
       >
         <Image

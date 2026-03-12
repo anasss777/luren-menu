@@ -1,49 +1,33 @@
 "use client";
 
-import firebase from "@/firebase";
 import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
-import {
-  svgAdd,
-  svgDelete,
-  svgDown,
-  svgEdit,
-  svgLoadingWhite,
-  svgSetting,
-  svgUp,
-} from "@/components/svgPaths";
+import { svgDelete, svgEdit } from "@/components/svgPaths";
 import { Category } from "@/types/category";
-import { deleteCategory, EditCategories } from "@/utils/category";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { deleteCategory, updateCategory } from "@/utils/category";
 import Swal from "sweetalert2";
 import Loading from "@/components/Common/Loading";
-const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
+import { Link } from "@/i18n/routing";
+import CustomHead from "@/components/Common/CustomHead";
+import { useMenu } from "@/context/MenuContext";
+import { Reorder } from "framer-motion";
+import Heading from "@/components/Common/Heading";
+import AddCategory from "@/components/Category/AddCategory";
 
 const AdminCategorytPage = () => {
   const locale = useLocale();
   const isArabic = locale === "ar";
   const t = useTranslations("admin");
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [isReordering, setIsReordering] = useState(false);
-  const [isPosting, setIsPosting] = useState(false);
-  const [isOrdering, setIsOrdering] = useState(true);
+  const { categories, refreshCategories } = useMenu();
+  const [updatedCategories, setUpdatedCategories] = useState<Category[]>([]);
 
-  const updateRank = (currentRank: number, newRank: number) => {
-    setIsReordering(true);
-    const updatedCategories = categories.map((category) => {
-      if (category.rank === currentRank) {
-        return { ...category, rank: newRank };
-      } else if (category.rank >= newRank && category.rank < currentRank) {
-        return { ...category, rank: category.rank + 1 };
-      } else if (category.rank <= newRank && category.rank > currentRank) {
-        return { ...category, rank: category.rank - 1 };
-      }
-      return category;
+  const handleReorder = async (categories: Category[]) => {
+    setUpdatedCategories(categories);
+
+    categories.map(async (category, index) => {
+      await updateCategory({ id: category.id, sort_order: index });
+      await refreshCategories();
     });
-    setCategories(updatedCategories);
   };
 
   const handleDeleteCategory = (category: Category) => {
@@ -56,33 +40,19 @@ const AdminCategorytPage = () => {
       cancelButtonColor: "#4682b4",
       cancelButtonText: t("cancel"),
       confirmButtonText: t("yesDelete"),
-    }).then((result) => {
+    }).then(async (result) => {
       if (result.isConfirmed) {
-        deleteCategory(category);
-        toast.success(t("productDeleted"));
+        await deleteCategory(category);
+        await refreshCategories();
       }
     });
   };
 
   useEffect(() => {
-    const unsubscribe = firebase
-      .firestore()
-      .collection("categories")
-      .onSnapshot((snapshot) => {
-        const newCategories: Category[] = []; // Create a new array to hold updated categories
-        snapshot?.forEach((doc) => {
-          newCategories.push({
-            categoryId: doc.id,
-            ...doc.data(),
-          } as Category);
-        });
-
-        setCategories(newCategories);
-      });
-
-    // Unsubscribe from Firestore listener when component unmounts
-    return () => unsubscribe();
-  }, []);
+    setUpdatedCategories(
+      categories?.sort((a, b) => a.sort_order - b.sort_order) || [],
+    );
+  }, [categories]);
 
   if (categories.length === 0) {
     return <Loading />;
@@ -90,169 +60,60 @@ const AdminCategorytPage = () => {
 
   return (
     <>
-      <ToastContainer />
+      <CustomHead title={t("categories")} description={t("Description")} />
+
       <div
-        className={`flex flex-col gap-10 w-full h-screen px-5 py-5 overflow-y-auto`}
+        className={`flex flex-col gap-2 w-full h-screen px-5 py-5 overflow-y-auto`}
       >
-        <head>
-          <title>{`${t("luren")} | ${t("categories")}`}</title>
-          <meta content="width=device-width, initial-scale=1" name="viewport" />
-          <meta name="description" content={t("description")} />
-          <link
-            rel="icon"
-            href="/images/logo-icon.ico"
-            sizes="any"
-            as="image"
-          />
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link
-            rel="preconnect"
-            href="https://fonts.gstatic.com"
-            crossOrigin=""
-          />
-          {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-          <link
-            href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Marhey:wght@300..700&family=Noto+Kufi+Arabic:wght@100..900&display=swap"
-            rel="stylesheet"
-          />
-        </head>
+        <Heading title={t("categories")} />
 
         {/* Button to add new Category */}
-        <div
-          className={`w-full flex justify-center items-center md:justify-start md:items-start`}
-        >
-          <Link
-            href="/admin/category/add"
-            locale={locale}
-            className={`btn bg-primary flex flex-row justify-center items-center gap-3`}
-          >
-            <span>{svgAdd}</span> {t("addToCategories")}
-          </Link>
-        </div>
+        <AddCategory />
 
         <div className={`w-full ${isArabic && "rtl"}`}>
-          <div className={`flex justify-end items-end gap-3 w-full`}>
-            {/* Ordering button */}
-            <button
-              onClick={() => setIsOrdering(true)}
-              className={`btn flex flex-row justify-center px-3 items-center gap-2 ${
-                isOrdering
-                  ? "bg-primary scale-105 hover:bg-primary"
-                  : "bg-primary/30 hover:bg-primary hover:scale-105"
-              }`}
-            >
-              <div className={`flex flex-row justify-center items-center`}>
-                <span>{svgUp}</span>
-                <span>{svgDown}</span>
-              </div>
-              {t("ordering")}
-            </button>
+          <Reorder.Group
+            values={updatedCategories}
+            onReorder={handleReorder}
+            style={{ width: "100%" }}
+          >
+            {/* Categories list */}
+            {updatedCategories
+              .sort((a, b) => a.sort_order - b.sort_order)
+              .map((category, index) => (
+                <Reorder.Item value={category} key={category.id}>
+                  <div
+                    key={index}
+                    className={`hFlex justify-between gap-4 btn border border-primary shadow-lg text-primary dark:text-third w-full my-2
+                    p-2 ps-4 bg-white/5 backdrop-blur-md cursor-move`}
+                  >
+                    {/* Ordering and name */}
+                    <div className={`hFlex justify-between gap-5`}>
+                      {/* <p>{category.sort_order}</p> */}
+                      <p className={`text-left`}>{category.name_en}</p>
+                      <p className={`text-right`}>{category.name_ar}</p>
+                    </div>
 
-            {/* Setting Button */}
-            <button
-              onClick={() => setIsOrdering(false)}
-              className={`btn flex flex-row justify-center px-3 items-center gap-2 ${
-                !isOrdering
-                  ? "bg-primary scale-105 hover:bg-primary"
-                  : "bg-primary/30 hover:bg-primary hover:scale-105"
-              }`}
-            >
-              <span>{svgSetting}</span>
-              {t("setting")}
-            </button>
-          </div>
+                    {/* Settings */}
+                    <div className={`hFlex justify-end gap-1 w-fit`}>
+                      <Link
+                        href={`/admin/category/edit/${category.id}`}
+                        locale={locale}
+                        className={`bg-primary/10 border border-primary/50 p-1 rounded-lg`}
+                      >
+                        {svgEdit}
+                      </Link>
 
-          {/* Categories list */}
-          {categories
-            .sort((a, b) => a.rank - b.rank)
-            .map((category, index) => (
-              <div
-                key={index}
-                className={`btn border border-primary shadow-lg text-primary dark:text-third w-full my-2 flex flex-row
-                justify-between items-center h-10`}
-              >
-                {/* Rank and name */}
-                <div className={`flex flex-row justify-start gap-5`}>
-                  <p>{category.rank}</p>
-                  <p>{isArabic ? category.nameAr : category.nameEn}</p>
-                </div>
-
-                {/* Ordering or Settings */}
-                {isOrdering ? (
-                  <div className={`flex flex-row justify-end gap-2`}>
-                    <button
-                      className={`bg-primary p-2 rounded-full hover:bg-primary/50 ${
-                        category.rank === 1 && "hidden"
-                      }`}
-                      onClick={() =>
-                        updateRank(category.rank, category.rank - 1)
-                      }
-                    >
-                      {svgUp}
-                    </button>
-                    <button
-                      className={`bg-primary p-2 rounded-full hover:bg-primary/50 ${
-                        category.rank === categories.length && "hidden"
-                      }`}
-                      onClick={() =>
-                        updateRank(category.rank, category.rank + 1)
-                      }
-                    >
-                      {svgDown}
-                    </button>
+                      <button
+                        onClick={() => handleDeleteCategory(category)}
+                        className={`bg-primary/10 border border-primary/50 p-1 rounded-lg cursor-pointer`}
+                      >
+                        {svgDelete}
+                      </button>
+                    </div>
                   </div>
-                ) : (
-                  <div className={`flex flex-row justify-end gap-2`}>
-                    <Link
-                      href={`/admin/category/edit/${category.categoryId}`}
-                      locale={locale}
-                      className={`bg-primary/20 border border-primary p-1 rounded-md`}
-                    >
-                      {svgEdit}
-                    </Link>
-
-                    <button
-                      onClick={() => handleDeleteCategory(category)}
-                      className={`bg-primary/20 border border-primary p-1 rounded-md`}
-                    >
-                      {svgDelete}
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
-
-          <div className={`flex justify-center items-center mt-10 w-full`}>
-            {isReordering && (
-              <button
-                onClick={() => {
-                  setIsPosting(true);
-                  EditCategories(categories)
-                    .then(() => {
-                      toast.success(t("saveSuccess"));
-                      setTimeout(() => {
-                        setIsPosting(false);
-                        setIsReordering(false);
-                      }, 1000);
-                    })
-                    .catch(() => {
-                      alert(t("error"));
-                    });
-                }}
-                className={`btn bg-primary hover:px-6`}
-              >
-                {isPosting ? (
-                  <span className={`flex flex-row items-center gap-1`}>
-                    {t("save")} {svgLoadingWhite}
-                  </span>
-                ) : (
-                  <span className={`flex flex-row items-center gap-1`}>
-                    {t("reorder")}
-                  </span>
-                )}
-              </button>
-            )}
-          </div>
+                </Reorder.Item>
+              ))}
+          </Reorder.Group>
         </div>
       </div>
     </>

@@ -1,9 +1,7 @@
 import { useLocale } from "next-intl";
 import { svgKsa, svgUk } from "../svgPaths";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
-
-export const locales = ["ar", "en"];
-const { Link, usePathname } = createSharedPathnamesNavigation({ locales });
+import { usePathname } from "next/navigation";
+import { Link } from "@/i18n/routing";
 
 const MobileLocale = () => {
   const pathname = usePathname();

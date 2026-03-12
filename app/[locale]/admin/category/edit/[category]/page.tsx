@@ -1,47 +1,41 @@
 "use client";
 
-import firebase from "@/firebase";
 import { svgLoadingWhite } from "@/components/svgPaths";
-import { Input } from "@nextui-org/react";
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState, useCallback } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Category } from "@/types/category";
-import { EditCategory } from "@/utils/category";
 import Loading from "@/components/Common/Loading";
+import { Input, Label } from "@heroui/react";
+import CustomHead from "@/components/Common/CustomHead";
+import { getCategoryById, updateCategory } from "@/utils/category";
+import { useMenu } from "@/context/MenuContext";
 
-type Props = {
-  params: { category: string };
-};
-
-const AdminEditCategory = ({ params }: Props) => {
-  const categoryId = params.category;
+const AdminEditCategory = () => {
+  const { category } = useParams();
+  const categoryId = category as string;
   const locale = useLocale();
   const isArabic = locale === "ar";
   const t = useTranslations("admin");
-  const [category, setCategory] = useState<Category | null>(null);
+  const [currentCategory, setCategory] = useState<Category | null>(null);
   const [loading, setLoading] = useState(true);
   const [nameAr, setNameAr] = useState("");
   const [nameEn, setNameEn] = useState("");
   const [isPosting, setIsPosting] = useState(false);
+  const { refreshCategories } = useMenu();
   const router = useRouter();
 
   useEffect(() => {
     const fetchCategory = async () => {
       try {
-        const doc = await firebase
-          .firestore()
-          .collection("categories")
-          .doc(categoryId)
-          .get();
+        const categoryData = await getCategoryById(Number(categoryId));
 
-        if (doc.exists) {
-          const categoryData = doc.data() as Category;
+        if (categoryData) {
           setCategory(categoryData);
-          setNameAr(categoryData.nameAr);
-          setNameEn(categoryData.nameEn);
+          setNameAr(categoryData.name_ar);
+          setNameEn(categoryData.name_en);
         } else {
           toast.error(t("categoryNotFound"));
         }
@@ -59,15 +53,16 @@ const AdminEditCategory = ({ params }: Props) => {
   const canSubmit = nameAr.trim().length > 0 && nameEn.trim().length > 0;
 
   const handleSubmit = useCallback(() => {
-    if (!category) return;
+    if (!currentCategory) return;
 
     setIsPosting(true);
-    EditCategory({
-      categoryId: category.categoryId,
-      nameAr,
-      nameEn,
+    updateCategory({
+      id: currentCategory.id,
+      name_ar: nameAr,
+      name_en: nameEn,
     })
-      .then(() => {
+      .then(async () => {
+        await refreshCategories();
         toast.success(t("editSuccess"));
         setTimeout(() => {
           setIsPosting(false);
@@ -78,7 +73,8 @@ const AdminEditCategory = ({ params }: Props) => {
         toast.error(t("error"));
         setIsPosting(false);
       });
-  }, [category, nameAr, nameEn, t, router, locale]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentCategory, nameAr, nameEn, t, router, locale]);
 
   if (loading) {
     return (
@@ -92,70 +88,65 @@ const AdminEditCategory = ({ params }: Props) => {
     );
   }
 
-  if (!category) {
+  if (!currentCategory) {
     return <p>{t("categoryNotFound")}</p>;
   }
 
   return (
     <>
       <ToastContainer />
-      <div
-        className={`flex flex-col justify-start items-center gap-5 w-full h-screen pt-20 overflow-y-scroll px-5`}
-      >
-        <head>
-          <title>{`${t("luren")} | ${t("EditCategory")}`}</title>
-          <meta content="width=device-width, initial-scale=1" name="viewport" />
-          <meta name="description" content={t("description")} />
-          <link
-            rel="icon"
-            href="/images/logo-icon.ico"
-            sizes="any"
-            as="image"
-          />
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link
-            rel="preconnect"
-            href="https://fonts.gstatic.com"
-            crossOrigin=""
-          />
-          {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-          <link
-            href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Marhey:wght@300..700&family=Noto+Kufi+Arabic:wght@100..900&display=swap"
-            rel="stylesheet"
-          />
-        </head>
 
+      <CustomHead title={t("EditCategory")} description={t("Description")} />
+
+      <div
+        className={`flex flex-col justify-start items-center gap-5 w-full h-screen py-10 overflow-y-scroll px-5`}
+      >
         <p className={`text-primary text-2xl md:text-4xl font-bold`}>
           {t("EditCategory")}
         </p>
 
         {/* Name in Arabic */}
-        <Input
-          label={t("nameAr")}
-          labelPlacement="inside"
-          dir="rtl"
-          value={nameAr}
-          onValueChange={setNameAr}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
+        <div className={`vFlex gap-px`}>
+          <Label
+            className={`hFlex justify-start sm:w-[70%] md:w-[50%] lg:w-[30%] text-third text-xs ps-2`}
+          >
+            {t("descriptionAr")}
+          </Label>
+          <Input
+            placeholder={t("nameAr")}
+            variant="secondary"
+            dir="rtl"
+            value={nameAr}
+            onChange={(e) => setNameAr(e.target.value)}
+            className={`rounded-xl border border-gray-300 focus:ring-primary focus:ring-1 dark:border-transparent w-full sm:w-[70%]
+            md:w-[50%] lg:w-[30%] ${
+              !isArabic && "text-right placeholder:text-left"
+            }`}
+          />
+        </div>
 
         {/* Name in English */}
-        <Input
-          label={t("nameEn")}
-          labelPlacement="inside"
-          dir="ltr"
-          value={nameEn}
-          onValueChange={setNameEn}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
+        <div className={`vFlex gap-px`}>
+          <Label
+            className={`hFlex justify-start sm:w-[70%] md:w-[50%] lg:w-[30%] text-third text-xs ps-2`}
+          >
+            {t("descriptionAr")}
+          </Label>
+
+          <Input
+            placeholder={t("nameEn")}
+            variant="secondary"
+            dir="ltr"
+            value={nameEn}
+            onChange={(e) => setNameEn(e.target.value)}
+            className={`rounded-xl border border-gray-300 focus:ring-primary focus:ring-1 dark:border-transparent w-full sm:w-[70%]
+            md:w-[50%] lg:w-[30%] ${isArabic && "placeholder:text-right"}`}
+          />
+        </div>
 
         {/* Submit button */}
         <button
-          className={`btn px-4 mx-auto bg-primary my-20 shadow-Card ${
+          className={`btn px-4 mx-auto bg-primary shadow-Card ${
             !canSubmit
               ? "cursor-not-allowed bg-primary/50 dark:text-gray-500 text-gray-300 hover:px-4"
               : "hover:px-6"

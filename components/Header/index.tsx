@@ -3,16 +3,15 @@
 import { useLocale } from "next-intl";
 import React, { useEffect, useState } from "react";
 import NavbarElements from "./NavbarElements";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
 import ThemeSwitcher from "../Common/ThemeSwitcher";
-import Account from "./Account";
 import LocaleSwitcher from "./LocaleSwitcher";
 import Image from "next/image";
-
-export const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
+import { Link } from "@/i18n/routing";
+import Account from "./Account";
+import { usePathname } from "next/navigation";
 
 const Header = () => {
+  const currentPage = usePathname();
   const locale = useLocale();
   const [scrolling, setScrolling] = useState(false);
 
@@ -30,6 +29,13 @@ const Header = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  if (
+    currentPage === `/${locale}/sign-up` ||
+    currentPage === `/${locale}/sign-in`
+  ) {
+    return;
+  }
 
   return (
     <div
@@ -61,7 +67,7 @@ const Header = () => {
           <ThemeSwitcher />
         </div>
 
-        {/* <Account /> */}
+        <Account />
         <LocaleSwitcher />
       </div>
     </div>

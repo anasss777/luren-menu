@@ -1,26 +1,20 @@
 import firebase from "@/firebase";
+import { CreateUser } from "@/types/user";
+import { createUser, getCurrentUser } from "./profile";
+import { getCurrentDateTime } from "./common";
+import { getAuth, fetchSignInMethodsForEmail } from "firebase/auth";
 
-type Props = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phoneNumber: number;
-  gender: string;
-  country: string;
-  password: string;
-  confirmPassword: string;
-};
+const auth = getAuth();
 
 export const handleSignUp = async ({
-  firstName,
-  lastName,
+  name,
+  username,
   email,
-  phoneNumber,
-  gender,
-  country,
+  phone,
+  address,
   password,
   confirmPassword,
-}: Props) => {
+}: CreateUser) => {
   if (password !== confirmPassword) {
     alert("Passwords do not match.");
     return;
@@ -32,62 +26,33 @@ export const handleSignUp = async ({
       .createUserWithEmailAndPassword(email, password);
     const user = userCredential.user;
 
-    // Here you might want to create a Firestore document with the user information
-    // For example:
-    await firebase
-      .firestore()
-      .collection("profiles")
-      .doc(user?.uid)
-      .set({
-        userId: user?.uid,
-        name: `${firstName} ${lastName}`,
-        profileImage: "",
-        email,
-        phoneNumber,
-        gender,
-        country,
-        isAdmin: false,
-        isChef: false,
-      });
+    if (!user) throw new Error("Firebase user not created");
 
-    console.log("Account created successfully.");
+    const token = await user?.getIdToken();
+
+    // 2️⃣ Create user in MySQL DB
+    try {
+      await createUser({
+        name,
+        username,
+        email,
+        phone: phone?.toString(),
+        photo: "-",
+        address,
+        auth_id: user.uid,
+        is_admin: false,
+        is_chef: false,
+        created_at: getCurrentDateTime(),
+        token: token,
+      });
+    } catch (error) {
+      await user?.delete();
+      throw error;
+    }
+
     return user;
   } catch (error: any) {
     console.log("Error creating account: " + error.message);
-  }
-};
-
-export const handleSignUpWithGoogle = async () => {
-  const provider = new firebase.auth.GoogleAuthProvider();
-  const db: firebase.firestore.Firestore = firebase.firestore();
-
-  try {
-    const result: firebase.auth.UserCredential = await firebase
-      .auth()
-      .signInWithPopup(provider);
-    // The signed-in user info
-    const user: firebase.User | null = result.user;
-
-    if (user) {
-      // Add a new document in collection "profiles" with ID = user.uid
-      await db.collection("profiles").doc(user.uid).set({
-        userId: user?.uid,
-        name: user.displayName,
-        email: user.email,
-        profileImage: "",
-        phoneNumber: 0,
-        gender: "",
-        country: "",
-        isAdmin: false,
-        isChef: false,
-      });
-      return user;
-    }
-  } catch (error: any) {
-    // Handle Errors here
-    const errorCode: string = error.code;
-    const errorMessage: string = error.message;
-    console.log(errorCode, errorMessage);
   }
 };
 
@@ -124,41 +89,38 @@ export const handleSignIn = async (email: string, password: string) => {
 
 export const handleSignInWithGoogle = async () => {
   const provider = new firebase.auth.GoogleAuthProvider();
-  const db: firebase.firestore.Firestore = firebase.firestore();
 
   try {
-    const result: firebase.auth.UserCredential = await firebase
-      .auth()
-      .signInWithPopup(provider);
-    // The signed-in user info
-    const user: firebase.User | null = result.user;
+    // 1️⃣ Sign in with Google
+    const result = await firebase.auth().signInWithPopup(provider);
+    const user = result.user;
 
-    if (user) {
-      // Get user document from Firestore
-      const docRef: firebase.firestore.DocumentReference = db
-        .collection("profiles")
-        .doc(user.uid);
-      const doc: firebase.firestore.DocumentSnapshot = await docRef.get();
-      if (doc.exists) {
-        return user;
-      } else {
-        console.log("No such document! \n Creating one...");
-        await db.collection("profiles").doc(user.uid).set(
-          {
-            name: user.displayName,
-            email: user.email,
-          },
-          { merge: true }
-        );
+    if (!user) return null;
 
-        location.reload();
-      }
+    // 2️⃣ Try to get user from MySQL
+    try {
+      const dbUser = await getCurrentUser();
+      return dbUser; // user already exists in MySQL
+    } catch {
+      // 3️⃣ If not found → create user in MySQL
+      const token = await user?.getIdToken();
+
+      await createUser({
+        name: user.displayName || "Google User",
+        username: user.email?.split("@")[0] ?? `user_${Date.now()}`,
+        email: user.email ?? "",
+        photo: user.photoURL ?? "",
+        auth_id: user.uid, // backend will validate this
+        created_at: getCurrentDateTime(),
+        token,
+      });
+
+      // 4️⃣ Fetch again after creation
+      const newUser = await getCurrentUser();
+      return newUser;
     }
   } catch (error: any) {
-    // Handle Errors here
-    const errorCode: string = error.code;
-    const errorMessage: string = error.message;
-    console.log(errorCode, errorMessage);
+    console.error("Google sign-in failed:", error.message);
     return null;
   }
 };

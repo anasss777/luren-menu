@@ -1,14 +1,14 @@
-import { Product } from "@/types/product";
+import { Meal } from "@/types/meal";
 
 export const searchByCategory = (
   categoryName: string,
-  products: Product[]
-): Product[] => {
+  meals: Meal[],
+): Meal[] => {
   const lowerCaseCategoryName = categoryName.toLowerCase();
 
-  return products.filter((product) =>
-    product.categories.some(
-      (category) => category.nameEn.toLowerCase() === lowerCaseCategoryName
-    )
+  return meals.filter((meal) =>
+    meal.categories?.some(
+      (category) => category.name_en.toLowerCase() === lowerCaseCategoryName,
+    ),
   );
 };

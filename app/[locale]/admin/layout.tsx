@@ -3,11 +3,12 @@ import { NextIntlClientProvider, useLocale, useMessages } from "next-intl";
 import { Noto_Kufi_Arabic } from "next/font/google";
 import { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import Head from "../(site)/Head";
-import { Providers } from "../(site)/Provider";
+// import Head from "../(site)/Head";
+// import { Providers } from "../(site)/Provider";
 import Sidebar from "@/components/Admin/Sidebar";
 import MobileSidebar from "@/components/Admin/MobileSidebar";
-import { ContextProvider } from "@/context/stateContext";
+import { MenuProvider } from "@/context/MenuContext";
+import { AuthProvider } from "@/context/AuthContext";
 
 const notoKufiArabic = Noto_Kufi_Arabic({
   subsets: ["arabic"],
@@ -30,7 +31,7 @@ export default function Layout({ children, params }: RootLayoutProps) {
 
   return (
     <html lang={locale}>
-      <Head />
+      {/* <Head /> */}
 
       <body
         className={`${
@@ -39,25 +40,27 @@ export default function Layout({ children, params }: RootLayoutProps) {
           locale === "ar" && "rtl"
         }`}
       >
-        <ContextProvider>
-          <Providers>
+        <MenuProvider>
+          <AuthProvider>
+            {/* <Providers> */}
             <NextIntlClientProvider locale={locale} messages={messages}>
               <Sidebar />
-              <div className="flex-grow hidden md:flex justify-center items-center w-full">
+              <main className="grow hidden md:flex justify-center items-center w-full">
                 {children}
-              </div>
+              </main>
 
               <div
                 className={`flex flex-col justify-center items-center w-full md:hidden`}
               >
                 <MobileSidebar />
-                <div className="flex-grow justify-start items-start w-full">
+                <main className="grow justify-start items-start w-full">
                   {children}
-                </div>
+                </main>
               </div>
             </NextIntlClientProvider>
-          </Providers>
-        </ContextProvider>
+            {/* </Providers> */}
+          </AuthProvider>
+        </MenuProvider>
       </body>
     </html>
   );

@@ -1,92 +1,84 @@
 import firebase from "@/firebase";
 import { Category } from "@/types/category";
-import { Product } from "@/types/product";
+import { Meal } from "@/types/meal";
+const API_URL = "https://luren-api.vercel.app/meals";
+// const API_URL = "http://localhost:3001/meals";
 
-export const getProducts = (
-  onChange: (products: Product[]) => void,
-  onLoaded?: () => void,
-) => {
-  return firebase
-    .firestore()
-    .collection("products")
-    .where("isActive", "==", true)
-    .onSnapshot((snapshot) => {
-      const products: Product[] = snapshot.docs.map(
-        (doc) =>
-          ({
-            productId: doc.id,
-            ...doc.data(),
-          }) as Product,
-      );
-
-      onChange(products);
-      onLoaded?.();
-    });
-};
-
-type Props = {
-  image?: File;
-  nameAr: string;
-  nameEn: string;
-  descriptionAr: string;
-  descriptionEn: string;
-  categories: Category[];
-  price: string;
-  isActive: boolean;
-};
-
-export const addProduct = async ({
-  image,
-  nameAr,
-  nameEn,
-  descriptionAr,
-  descriptionEn,
-  categories,
-  price,
-  isActive,
-}: Props) => {
-  let newProductRef = firebase.firestore().collection("products").doc();
-
-  await newProductRef.set({
-    productId: newProductRef.id,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    nameAr,
-    nameEn,
-    descriptionAr,
-    descriptionEn,
-    categories,
-    price,
-    isActive,
+// Fetch all meals
+export async function getMeals(): Promise<Meal[]> {
+  const res = await fetch(API_URL, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_TOKEN}`,
+    },
   });
 
-  if (image) {
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}
+
+// Fetch meal by ID
+export async function getMealById(id: number): Promise<Meal> {
+  const res = await fetch(`${API_URL}/id/${id}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_TOKEN}`,
+    },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}
+
+// Create a new meal
+export async function createMeal(
+  newMeal: Omit<Meal, "id">,
+  categoriesIDs: number[],
+  photoFile: File | undefined,
+) {
+  if (photoFile) {
     // Create a reference to the file in Firebase Storage
-    let timestamp = new Date().getTime();
+    const timestamp = new Date().getTime();
     const storageRef = firebase.storage().ref();
     const newImageRef = storageRef.child(
-      `images/products/${image.name}${timestamp}`,
+      `images/products/${
+        newMeal.name_en
+          ? newMeal.name_en.replace(/\//g, "-")
+          : photoFile.name.replace(/\s/g, "_")
+      }_${timestamp}`,
     );
 
-    // Upload image to Firebase Storage
-    newImageRef.put(image).then((snapshot) => {
-      console.log(`Uploaded a ${image.name} image!`);
+    // Upload image to Firebase Storage and get the download URL
+    const snapshot = await newImageRef.put(photoFile);
+    const downloadURL = await snapshot.ref.getDownloadURL();
 
-      // Get the download URL of the image and update the product in Firestore
-      snapshot.ref.getDownloadURL().then((downloadURL) => {
-        newProductRef
-          .update({
-            image: downloadURL,
-          })
-          .then(() => {
-            console.log("Product image updated successfully.");
-          })
-          .catch((error) => {
-            console.error("Error updating Product image: ", error);
-          });
-      });
-    });
+    // Set the download URL in newMealDetails
+    newMeal.photo = downloadURL;
   }
-};
+
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ ...newMeal, categoriesIDs }),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}
 
 type EditProps = {
   productId: string;
@@ -185,80 +177,67 @@ export const EditProduct = async ({
     });
 };
 
-export const deleteProduct = (product: Product) => {
-  const productRef = firebase
-    .firestore()
-    .collection("products")
-    .doc(product.productId);
+export async function updateMeal(
+  updatedMeal: Partial<Meal>,
+  categoriesIDs: number[],
+  photoFile: File | undefined,
+) {
+  if (photoFile) {
+    // Delete old photo
+    if (
+      updatedMeal?.photo &&
+      updatedMeal?.photo.startsWith("https://firebasestorage.googleapis.com/")
+    ) {
+      firebase
+        .storage()
+        .refFromURL(updatedMeal?.photo)
+        .delete()
+        .then(() => {
+          console.log(
+            "Meal's image deleted successfully from Firebase Storage!",
+          );
+        })
+        .catch((error: unknown) => {
+          console.log("Error deleting image from Firebase Storage: ", error);
+        });
+    }
 
-  productRef
-    .get()
-    .then(async (doc: firebase.firestore.DocumentSnapshot) => {
-      if (doc.exists) {
-        // Delete product's image from Firebase Storage
-        if (product.image) {
-          firebase
-            .storage()
-            .refFromURL(product.image)
-            .delete()
-            .then(() => {
-              console.log(
-                "Product's image deleted successfully from Firebase Storage!",
-              );
-            })
-            .catch((error: any) => {
-              console.log(
-                "Error deleting image from Firebase Storage: ",
-                error,
-              );
-            });
-        }
+    // Create a reference to the file in Firebase Storage
+    const timestamp = new Date().getTime();
+    const storageRef = firebase.storage().ref();
+    const newImageRef = storageRef.child(
+      `images/products/${
+        updatedMeal.name_en
+          ? updatedMeal.name_en?.replace(/\//g, "-")
+          : photoFile.name.replace(/\s/g, "_")
+      }_${timestamp}`,
+    );
 
-        // Delete product from Firestore
-        productRef
-          .delete()
-          .then(() => {
-            console.log("Product deleted successfully.");
-          })
-          .catch((error: any) => {
-            console.error("Error deleting product: ", error);
-          });
-      } else {
-        console.log("No such document!");
-      }
-    })
-    .catch((error: any) => {
-      console.log("Error getting document:", error);
-    });
-};
+    // Upload image to Firebase Storage and get the download URL
+    const snapshot = await newImageRef.put(photoFile);
+    const downloadURL = await snapshot.ref.getDownloadURL();
 
-export const editAllProducts = () => {
-  const db = firebase.firestore();
-  const collectionRef = db.collection("products");
+    // Set the download URL in updatedMealDetails
+    updatedMeal.photo = downloadURL;
+  }
 
-  collectionRef.get().then((querySnapshot) => {
-    querySnapshot.forEach((doc) => {
-      const productData = doc.data() as Product;
+  const token = await firebase.auth().currentUser?.getIdToken();
 
-      // Check if the product has a 'category' field and it's not already an array of categories
-      if (productData.category && !Array.isArray(productData.categories)) {
-        doc.ref
-          .update({
-            categories: [productData.category], // Convert 'category' to 'categories' array
-            category: firebase.firestore.FieldValue.delete(), // Remove the old 'category' field
-          })
-          .then(() => {
-            console.log(`Product ${doc.id} updated successfully.`);
-          })
-          .catch((error) => {
-            console.error(`Error updating Product ${doc.id}: `, error);
-          });
-      } else {
-        console.log(`Product ${doc.id} already has categories or no category.`);
-      }
-    });
+  const res = await fetch(`${API_URL}/id/${updatedMeal.id}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ ...updatedMeal, categoriesIDs }),
   });
-};
+
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}
 
 export const toggleIsActive = async (id: string, isActive: boolean) => {
   const productRef = firebase.firestore().collection("products").doc(id);
@@ -274,3 +253,40 @@ export const toggleIsActive = async (id: string, isActive: boolean) => {
       console.error("Error updating isActive: ", error);
     });
 };
+
+export async function deleteMeal(meal: Meal): Promise<{ message: string }> {
+  // 1. Delete the image from firebase Storage
+  if (
+    meal.photo &&
+    meal.photo?.startsWith("https://firebasestorage.googleapis.com/")
+  ) {
+    firebase
+      .storage()
+      .refFromURL(meal.photo)
+      .delete()
+      .then(() => {
+        console.log("Meal's image deleted successfully from Firebase Storage!");
+      })
+      .catch((error: unknown) => {
+        console.log("Error deleting image from Firebase Storage: ", error);
+      });
+  }
+
+  // 2. Delete the meal from DB
+
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(`${API_URL}/${meal.id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}

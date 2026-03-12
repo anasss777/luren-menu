@@ -1,15 +1,26 @@
+"use client";
+
+import { useAuthContext } from "@/context/AuthContext";
+import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
 import Image from "next/image";
-const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
-import React from "react";
+import { usePathname } from "next/navigation";
 
 const Footer = () => {
+  const currentPage = usePathname();
   const todayYear = new Date().getFullYear();
   const t = useTranslations("footer");
   const locale = useLocale();
   const isArabic = locale === "ar";
+  const { authedUser } = useAuthContext();
+
+  if (
+    currentPage === `/${locale}/sign-up` ||
+    currentPage === `/${locale}/sign-in` ||
+    currentPage.includes(`/${locale}/${authedUser?.username}`)
+  ) {
+    return;
+  }
 
   return (
     <div

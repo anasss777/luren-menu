@@ -2,20 +2,17 @@
 
 import Card from "@/components/Card";
 import React, { useMemo } from "react";
-import { Product } from "@/types/product";
 import { searchByCategory } from "@/utils/searchByCategory";
 import { useLocale, useTranslations } from "next-intl";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
 import { convertToKebabCase } from "@/utils/common";
 import Loading from "./Common/Loading";
 import { useMenu } from "@/context/MenuContext";
+import { Link } from "@/i18n/routing";
+import { Meal } from "@/types/meal";
 
-const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
-
-type ProductRank = {
-  rank: number;
-  products: Product[];
+type MealRank = {
+  sort_order: number;
+  meals: Meal[];
   link: string;
   categoryNameEn: string;
   categoryNameAr: string;
@@ -23,41 +20,41 @@ type ProductRank = {
 
 const ProductsRankedByCategory = () => {
   const t = useTranslations("home");
-  const { categories, products, isProductsLoading } = useMenu();
+  const { categories, meals, isMealsLoading } = useMenu();
   const locale = useLocale();
   const isArabic = locale === "ar";
 
   const categorizedProducts = useMemo(() => {
     return categories
       .map((category) => {
-        const productsByCategory = searchByCategory(
-          category.nameEn,
-          products.filter((p) => p.isActive),
+        const mealsByCategory = searchByCategory(
+          category.name_en,
+          meals.filter((p) => p.is_available),
         );
-        if (productsByCategory.length > 0) {
+        if (mealsByCategory.length > 0) {
           return {
-            rank: category.rank,
-            products: productsByCategory,
-            link: convertToKebabCase(category.nameEn),
-            categoryNameEn: category.nameEn,
-            categoryNameAr: category.nameAr,
+            sort_order: category.sort_order,
+            meals: mealsByCategory,
+            link: convertToKebabCase(category.name_en),
+            categoryNameEn: category.name_en,
+            categoryNameAr: category.name_ar,
           };
         }
         return null;
       })
-      .filter((category) => category !== null) as ProductRank[];
-  }, [categories, products]);
+      .filter((category) => category !== null) as MealRank[];
+  }, [categories, meals]);
 
-  // Sort the valid categorized products by rank
+  // Sort the valid categorized meals by sort_order
   const sortedProducts = useMemo(() => {
-    return categorizedProducts.sort((a, b) => a.rank - b.rank);
+    return categorizedProducts.sort((a, b) => a.sort_order - b.sort_order);
   }, [categorizedProducts]);
 
-  const emptyCategories = categorizedProducts
-    .filter((cp) => cp.products.length > 0)
+  const nonEmptyCategories = categorizedProducts
+    .filter((cp) => cp.meals.length > 0)
     .map((c) => c.categoryNameEn);
 
-  if (isProductsLoading) {
+  if (isMealsLoading) {
     return <Loading />;
   }
 
@@ -74,12 +71,16 @@ const ProductsRankedByCategory = () => {
           className={`hFlex justify-start gap-2 p-1 w-[90%] lg:w-4/5 overflow-x-scroll invisible-scrollbar`}
         >
           {categories
-            .filter((c) => emptyCategories.includes(c.nameEn))
-            .sort((a, b) => a.rank - b.rank)
+            .filter((c) => nonEmptyCategories.includes(c.name_en))
+            .sort((a, b) => a.sort_order - b.sort_order)
             .map((c, index) => (
-              <Link href={`#${c.rank}`} key={index} className={`btn bg-third`}>
+              <Link
+                href={`#${c.sort_order}`}
+                key={index}
+                className={`btn bg-third`}
+              >
                 <p className={`whitespace-nowrap`}>
-                  {isArabic ? c.nameAr : c.nameEn}
+                  {isArabic ? c.name_ar : c.name_en}
                 </p>
               </Link>
             ))}
@@ -88,19 +89,19 @@ const ProductsRankedByCategory = () => {
 
       {sortedProducts.map((item, index) => (
         <div
-          id={item.rank.toString()}
+          id={item.sort_order.toString()}
           key={index}
           className={`vFlex gap-4 px-3`}
         >
           {item.link && (
             <div
-              className={`flex justify-start items-start w-4/5 md:w-[640px] lg:w-[960px] xl:w-[1040px]`}
+              className={`flex justify-start items-start w-4/5 md:w-160 lg:w-240 xl:w-260`}
             >
               <Link
                 href={`/category/${item.link}`}
                 locale={locale}
                 className={`text-primary text-2xl md:text-4xl font-extralight p-2 cursor-pointer hover:ps-3 border-b border-transparent
-                  hover:border-b-third transition-all duration-300 ease-linear ${
+                  hover:text-third hover:border-b-third transition-all duration-300 ease-linear ${
                     isArabic
                       ? "border-r-2 border-r-third"
                       : "border-l-2 border-l-third"
@@ -114,16 +115,16 @@ const ProductsRankedByCategory = () => {
           <div
             className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 justify-center items-center gap-4 lg:gap-4 xl:gap-10`}
           >
-            {item.products.map((product, index) => (
+            {item.meals.map((meal, index) => (
               <Card
                 key={index}
-                image={product.image}
-                nameAr={product.nameAr}
-                nameEn={product.nameEn}
-                descriptionAr={product.descriptionAr}
-                descriptionEn={product.descriptionEn}
-                categories={product.categories}
-                price={product.price}
+                image={meal.photo}
+                nameAr={meal.name_ar}
+                nameEn={meal.name_en}
+                descriptionAr={meal.description_ar}
+                descriptionEn={meal.description_en}
+                categories={meal.categories}
+                price={meal.price}
               />
             ))}
           </div>

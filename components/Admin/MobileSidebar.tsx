@@ -1,14 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
 import { useLocale } from "next-intl";
 import ThemeSwitcher from "../Common/ThemeSwitcher";
 import MobileLocale from "../Header/MobileLocale";
 import SidebarContent from "./SidebarContent";
 import Image from "next/image";
-export const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
+import { Link } from "@heroui/react";
 
 const MobileSidebar = () => {
   const locale = useLocale();
@@ -45,7 +43,6 @@ const MobileSidebar = () => {
       {/* Logo */}
       <Link
         href="/admin"
-        locale={locale}
         className={`flex flex-row justify-center items-center gap-1`}
       >
         <Image
@@ -61,34 +58,34 @@ const MobileSidebar = () => {
         <button
           id="navbarToggler"
           onClick={toggleMenu}
-          className={`absolute block -translate-y-1/2 rounded-lg px-3 py-[6px] ring-primary focus:ring-2 ${
+          className={`absolute block -translate-y-1/2 rounded-lg px-3 py-1.5 ring-primary focus:ring-2 ${
             locale === "ar" ? "left-2" : "right-2"
           }`}
         >
           <span
-            className={`relative my-[6px] block h-[2px] w-[30px] bg-primary ${
-              isMenuOpen && "top-[7px] rotate-45"
+            className={`relative my-1.5 block h-0.5 w-7.5 bg-primary ${
+              isMenuOpen && "top-1.75 rotate-45"
             }`}
           ></span>
           <span
-            className={`relative my-[6px] block h-[2px] w-[30px] bg-primary ${
+            className={`relative my-1.5 block h-0.5 w-7.5 bg-primary ${
               isMenuOpen && "opacity-0"
             }`}
           ></span>
           <span
-            className={`relative my-[6px] block h-[2px] w-[30px] bg-primary ${
-              isMenuOpen && "top-[-8px] -rotate-45"
+            className={`relative my-1.5 block h-0.5 w-7.5 bg-primary ${
+              isMenuOpen && "-top-2 -rotate-45"
             }`}
           ></span>
         </button>
 
         <nav
           id="navbarCollapse"
-          className={`absolute top-[58px] ${
+          className={`absolute top-14.5 ${
             locale === "ar" ? "left-1 lg:pr-4" : "right-1 lg:pl-4"
           } ${
             isMenuOpen ? "block" : "hidden"
-          } w-full max-w-[250px] rounded-lg bg-white shadow-lg`}
+          } w-full max-w-62.5 rounded-lg bg-white shadow-lg`}
         >
           <ul
             onClick={() => setMenuOpen(false)}

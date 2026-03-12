@@ -1,13 +1,10 @@
 "use client";
 
 import React from "react";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { svgCategory, svgMenu, svgOverview } from "../svgPaths";
-
-const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
+import { Link } from "@/i18n/routing";
 
 const SidebarContent = () => {
   const t = useTranslations("admin");
@@ -29,7 +26,7 @@ const SidebarContent = () => {
           }`}
       >
         <span
-          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-[6px]`}
+          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-1.5`}
         >
           {svgOverview}
         </span>
@@ -47,7 +44,7 @@ const SidebarContent = () => {
           }`}
       >
         <span
-          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-[6px]`}
+          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-1.5`}
         >
           {svgMenu}
         </span>
@@ -65,7 +62,7 @@ const SidebarContent = () => {
           }`}
       >
         <span
-          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-[6px]`}
+          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-1.5`}
         >
           {svgMenu}
         </span>
@@ -83,29 +80,11 @@ const SidebarContent = () => {
           }`}
       >
         <span
-          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-[6px]`}
+          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-1.5`}
         >
           {svgCategory}
         </span>
         {t("categories")}
-      </Link>
-
-      {/* Add to categories button */}
-      <Link
-        href="/admin/category/add"
-        locale={locale}
-        className={`w-full py-2 text-third hover:text-gray-50 hover:bg-primary/50 transition-all duration-300 ease-linear px-2 
-          rounded-md flex flex-row justify-start items-center gap-2 ${
-            currentPage === `/${locale}/admin/category/add` &&
-            "bg-primary hover:bg-primary/90 text-white font-semibold transition-all ease-linear"
-          }`}
-      >
-        <span
-          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-[6px]`}
-        >
-          {svgCategory}
-        </span>
-        {t("addToCategories")}
       </Link>
     </div>
   );

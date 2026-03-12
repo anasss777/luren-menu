@@ -35,7 +35,7 @@ const Card = ({
       trigger={
         <div
           className={`flex flex-col justify-start items-start gap-5 shadow-Card rounded-md overflow-hidden dark:border dark:border-primary
-          sm:w-72 md:w-60 lg:w-80 sm:h-[500px] w-full h-full cursor-pointer group`}
+          sm:w-72 md:w-60 lg:w-80 sm:h-125 w-full h-full cursor-pointer group`}
         >
           <div className={`h-fit w-full sm:h-80 sm:w-80 overflow-hidden`}>
             <Image
@@ -52,7 +52,7 @@ const Card = ({
             <p className={`text-third font-light -mt-3`}>
               {categories
                 ?.map((category) =>
-                  isArabic ? category?.nameAr : category?.nameEn,
+                  isArabic ? category?.name_ar : category?.name_en,
                 )
                 .join(", ")}
             </p>

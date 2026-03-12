@@ -1,16 +1,18 @@
 "use client";
 
-import firebase from "@/firebase";
 import { handleSignIn, handleSignInWithGoogle } from "@/utils/auth";
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import React, { FormEvent, useEffect, useState } from "react";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
-import { svgGoogle, svgLoadingWhite } from "@/components/svgPaths";
+import React, { FormEvent, useState } from "react";
+import {
+  svgEyeClosed,
+  svgEyeOpen,
+  svgGoogle,
+  svgLoadingWhite,
+} from "@/components/svgPaths";
+import { Link } from "@/i18n/routing";
 import Image from "next/image";
-
-const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
+import { useAuthContext } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
 
 const SignIn = () => {
   const t = useTranslations("signUp");
@@ -25,22 +27,15 @@ const SignIn = () => {
   const [passwordError, setPasswordError] = useState("");
   const [passwordError2, setPasswordError2] = useState("");
 
-  const [user, setUser] = useState<firebase.User | null | undefined>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
-  useEffect(() => {
-    const unsubscribe = firebase.auth().onAuthStateChanged((user) => {
-      setUser(user);
-    });
-
-    // Cleanup subscription on unmount
-    return () => unsubscribe();
-  }, []);
-
+  const { authedUser, refreshUser, user } = useAuthContext();
   const router = useRouter();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+
     setUserInfo((prevUser) => ({
       ...prevUser,
       [name]: value,
@@ -65,7 +60,7 @@ const SignIn = () => {
         setPasswordError2(t("passwordError2"));
         setIsLoading(false);
       }
-      setUser(await fetchUser);
+      // setUser(await fetchUser);
     }
     if (
       !userInfo.email.includes("@") ||
@@ -84,29 +79,37 @@ const SignIn = () => {
     if ((await fetchUser) === null) {
       alert(t("notRegistered"));
     }
-    setUser(await fetchUser);
+    refreshUser();
   };
 
-  if (user) {
-    router.push(`/${locale}/${user.uid}`);
+  if (authedUser) {
+    router.push(`/${locale}/${authedUser.username}`);
   }
 
   return (
     <div
-      className={`flex flex-col justify-center items-center w-full lg:px-32 h-[80vh] ${
-        isArabic ? "rtl" : "ltr"
-      }`}
+      className={`vFlex lg:px-32 h-screen bg-primary ${isArabic ? "rtl" : "ltr"}`}
     >
       <form
         name="signUp"
-        className={`flex flex-col gap-5 justify-center items-center bg-white dark:bg-white/10 rounded-3xl shadow-Card lg:w-fit w-[90%]`}
+        className={`vFlex bg-white dark:bg-white/10 rounded-3xl shadow-Card shadow-third/30 border border-third/20 sm:w-fit w-[90%]`}
       >
-        <p className={`text-third text-3xl mt-10`}>{t("signIn")}</p>
+        <Link href="/" locale={locale} className={`hFlex gap-1`}>
+          <Image
+            src="/images/logo.png"
+            alt="logo"
+            height={1000}
+            width={1000}
+            className={`object-scale-down md:h-12 md:w-40 h-6 w-20 my-4`}
+          />
+        </Link>
 
-        <div
-          className={`flex flex-col gap-5 justify-center items-center p-5 w-full`}
-        >
-          <div className={`flex flex-col gap-3 w-full`}>
+        <p className={`text-third bg-third/20 w-full text-center py-2 text-xl`}>
+          {t("signIn")}
+        </p>
+
+        <div className={`vFlex gap-2 p-5`}>
+          <div className={`flex flex-col gap-1 w-full md:w-96`}>
             <input
               aria-label="email"
               name="email"
@@ -115,10 +118,11 @@ const SignIn = () => {
               value={userInfo.email}
               onChange={handleInputChange}
               required
-              className={`rounded-md outline-none border focus:border-primary/50 p-3 w-[90%] mx-auto ltr ${
+              className={`w-full md:w-80 rounded-xl outline-none border border-third/30 focus:border-third p-3 mx-auto ltr ${
                 isArabic && "placeholder:text-right"
               }`}
             />
+
             <p
               className={`text-[#d33] text-sm font-light w-full px-6 ${
                 isArabic ? "text-right" : "text-left"
@@ -127,18 +131,33 @@ const SignIn = () => {
               {emailError}
             </p>
 
-            <input
-              aria-label="password"
-              name="password"
-              type="password"
-              placeholder={t("password")}
-              value={userInfo.password}
-              onChange={handleInputChange}
-              required
-              className={`rounded-md outline-none border focus:border-primary/50 p-3 w-[90%] mx-auto ${
-                isArabic && "rtl"
-              }`}
-            />
+            <div className={`relative hFlex`}>
+              <input
+                aria-label="password"
+                name="password"
+                type={isVisible ? "text" : "password"}
+                placeholder={t("password")}
+                value={userInfo.password}
+                onChange={handleInputChange}
+                required
+                autoComplete="new-password"
+                className={`w-full md:w-80 rounded-xl outline-none border border-third/30 focus:border-third p-3 mx-auto ltr pe-10 ${
+                  isArabic && "placeholder:text-right"
+                }`}
+              />
+              <button
+                aria-label="toggle password visibility"
+                type="button"
+                onClick={() => setIsVisible(!isVisible)}
+                className={`absolute inset-e-12 focus:outline-none`}
+              >
+                {isVisible ? (
+                  <span>{svgEyeClosed}</span>
+                ) : (
+                  <span>{svgEyeOpen}</span>
+                )}
+              </button>
+            </div>
             <p
               className={`text-[#d33] text-sm font-light w-full px-6 ${
                 isArabic ? "text-right" : "text-left"
@@ -149,13 +168,19 @@ const SignIn = () => {
           </div>
 
           <button
+            disabled={isLoading}
             onClick={handleSubmit}
-            className={`btn bg-primary shadow-lg flex flex-row justify-center items-center gap-2`}
+            className={`btn flex flex-row justify-center items-center gap-2 transition-all
+            duration-300 ease-linear ${
+              isLoading
+                ? "bg-primary/50 text-white/80 cursor-not-allowed"
+                : "bg-primary shadow-lg hover:bg-primary/70"
+            }`}
           >
-            {t("signIn")}
             <span className={`${!isLoading && "hidden"}`}>
               {svgLoadingWhite}
             </span>
+            {t("signIn")}
           </button>
           <p
             className={`text-[#d33] text-sm font-light w-full px-6 ${
@@ -165,7 +190,15 @@ const SignIn = () => {
             {passwordError2}
           </p>
 
-          <div className={`border-t border-t-primary/60 w-full`}></div>
+          <div className={`hFlex gap-`}>
+            <div
+              className={`bg-linear-to-r from-transparent via-third/50 to-transparent h-px w-full`}
+            ></div>
+            <p className={`text-third`}>{t("or")}</p>
+            <div
+              className={`bg-linear-to-r from-transparent via-third/50 to-transparent h-px w-full`}
+            ></div>
+          </div>
 
           <div
             onClick={handleSubmitWithGoogle}
@@ -177,7 +210,7 @@ const SignIn = () => {
             {t("signInWithGoogle")}
           </div>
 
-          <p className="font-light text-primary text-sm">
+          <p className="font-light text-primary text-sm mt-4">
             {t("notMember")}
             <Link
               locale={locale}

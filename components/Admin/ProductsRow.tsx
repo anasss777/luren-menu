@@ -1,26 +1,26 @@
-import React from "react";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
+"use client";
+
 import { useLocale, useTranslations } from "next-intl";
 import { svgDelete, svgEdit } from "../svgPaths";
 import Swal from "sweetalert2";
 import Image from "next/image";
-const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { Product } from "@/types/product";
-import { deleteProduct } from "@/utils/product";
+import { deleteMeal } from "@/utils/product";
+import { Link } from "@/i18n/routing";
+import { Meal } from "@/types/meal";
+import { useMenu } from "@/context/MenuContext";
+import { prettyDate } from "@/utils/common";
 
 type Props = {
-  product: Product;
+  meal: Meal;
 };
 
-const ProductsRow = ({ product }: Props) => {
+const MealsRow = ({ meal }: Props) => {
   const locale = useLocale();
   const isArabic = locale === "ar";
   const t = useTranslations("admin");
+  const { refreshMeals } = useMenu();
 
-  const handleDeleteProduct = () => {
+  const handleDeleteMeal = () => {
     Swal.fire({
       title: t("sure"),
       text: t("deleteProductWarning"),
@@ -30,10 +30,10 @@ const ProductsRow = ({ product }: Props) => {
       cancelButtonColor: "#4682b4",
       cancelButtonText: t("cancel"),
       confirmButtonText: t("yesDelete"),
-    }).then((result) => {
+    }).then(async (result) => {
       if (result.isConfirmed) {
-        deleteProduct(product);
-        toast.success(t("productDeleted"));
+        await deleteMeal(meal);
+        await refreshMeals();
         setTimeout(() => {
           location.reload();
         }, 5000);
@@ -42,60 +42,57 @@ const ProductsRow = ({ product }: Props) => {
   };
 
   return (
-    <>
-      <ToastContainer />
-      <tr className="my-4">
-        <td
-          className={`text-gray-400 text-center py-4 flex items-center justify-center`}
-        >
-          <Image
-            src={product.image || "/images/demo.png"}
-            alt={isArabic ? product?.nameAr : product?.nameEn}
-            height={500}
-            width={500}
-            className={`object-scale-down h-12 w-fit rounded-md shadow-md`}
-          />
-        </td>
-        <td className={`text-gray-400 text-center py-3 w-fit`}>
-          {isArabic ? product?.nameAr : product?.nameEn}
-        </td>
-        <td className={`text-gray-400 text-center py-3 w-fit`}>
-          {product.categories
-            ?.map((category) =>
-              isArabic ? category?.nameAr : category?.nameEn
-            )
-            .join(", ")}
-        </td>
-        <td className={`text-gray-400 text-center py-3 w-fit`}>
-          {isArabic ? product?.descriptionAr : product?.descriptionEn}
-        </td>
-        <td className={`text-gray-400 text-center py-3 w-fit`}>
-          {product?.createdAt.toDate().toLocaleDateString()}
-        </td>
-        <td className={`text-gray-400 text-center py-3 w-fit`}>
-          {product?.isActive ? <p>{t("active")}</p> : <p>{t("notActive")}</p>}
-        </td>
-        <td
-          className={`flex flex-row justify-center items-center gap-1 text-gray-400 py-[35px]`}
-        >
+    <tr className={`border-b border-gray-300 last:border-none`}>
+      <td
+        className={`h-32 w-32 text-gray-400 text-center flex items-center justify-center`}
+      >
+        <Image
+          src={meal.photo || "/images/demo.png"}
+          alt={isArabic ? meal?.name_ar : meal?.name_en}
+          height={500}
+          width={500}
+          className={`object-scale-down h-28 w-fit rounded-md shadow-m`}
+        />
+      </td>
+      <td className={`text-gray-400 text-sm text-center w-fit`}>
+        {isArabic ? meal?.name_ar : meal?.name_en}
+      </td>
+      <td className={`text-gray-400 text-sm text-center w-fit`}>
+        {meal.categories
+          ?.map((category) =>
+            isArabic ? category?.name_ar : category?.name_en,
+          )
+          .join(", ")}
+      </td>
+      <td className={`text-gray-400 text-sm text-center w-fit`}>
+        {isArabic ? meal?.description_ar : meal?.description_en}
+      </td>
+      <td className={`text-gray-400 text-sm text-center w-fit`}>
+        {prettyDate(meal?.created_at)}
+      </td>
+      <td className={`text-gray-400 text-sm text-center w-fit`}>
+        {meal?.is_available ? <p>{t("active")}</p> : <p>{t("notActive")}</p>}
+      </td>
+      <td>
+        <span className={`hFlex gap-1 text-gray-400`}>
           <Link
-            href={`/admin/product/edit/${product?.productId}`}
+            href={`/admin/product/edit/${meal?.id}`}
             locale={locale}
-            className={`bg-primary/20 border border-primary p-1 rounded-md`}
+            className={`bg-primary/10 border border-primary/50 p-1 rounded-lg cursor-pointer`}
           >
             {svgEdit}
           </Link>
 
           <button
-            onClick={handleDeleteProduct}
-            className={`bg-primary/20 border border-primary p-1 rounded-md`}
+            onClick={handleDeleteMeal}
+            className={`bg-primary/10 border border-primary/50 p-1 rounded-lg cursor-pointer`}
           >
             {svgDelete}
           </button>
-        </td>
-      </tr>
-    </>
+        </span>
+      </td>
+    </tr>
   );
 };
 
-export default ProductsRow;
+export default MealsRow;

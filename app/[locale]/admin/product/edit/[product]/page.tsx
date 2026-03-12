@@ -3,107 +3,66 @@
 import firebase from "@/firebase";
 import Card from "@/components/Card";
 import { svgAddImage, svgLoadingWhite } from "@/components/svgPaths";
-import { EditProduct, toggleIsActive } from "@/utils/product";
-import {
-  Input,
-  Select,
-  Selection,
-  SelectItem,
-  Switch,
-  Textarea,
-} from "@nextui-org/react";
+import { getMealById, toggleIsActive, updateMeal } from "@/utils/product";
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
-import { Product } from "@/types/product";
 import Loading from "@/components/Common/Loading";
 import "react-toastify/dist/ReactToastify.css";
 import { Category } from "@/types/category";
+import { Input, TextArea, Select, ListBox, Switch, Label } from "@heroui/react";
+import type { Key } from "@heroui/react";
+import CustomHead from "@/components/Common/CustomHead";
+import { Meal } from "@/types/meal";
+import { useMenu } from "@/context/MenuContext";
+import { getCurrentDateTime } from "@/utils/common";
 
-type Props = {
-  params: { product: string };
-};
-
-const AdminEditProdcut = ({ params }: Props) => {
-  const id = params.product;
+const AdminEditProdcut = () => {
+  const { product } = useParams();
+  const meal_id = product as string;
   const locale = useLocale();
   const isArabic = locale === "ar";
   const t = useTranslations("admin");
-  const [product, setProduct] = useState<Product | null>(null);
-  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [currentMeal, setCurrentMeal] = useState<Meal | null>(null);
+  const [loadingMeals, setLoadingMeals] = useState(true);
   const [image, setImage] = useState<File>();
   const [imageUrl, setImageUrl] = useState<string>();
   const [nameAr, setNameAr] = useState("");
   const [nameEn, setNameEn] = useState("");
-  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set());
+  const [selectedKeys, setSelectedKeys] = useState<Key[]>([]);
   const [SelectedCategories, setSelectedCategories] = useState<Category[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
   const [descriptionEn, setDescriptionEn] = useState("");
   const [descriptionAr, setDescriptionAr] = useState("");
   const [price, setPrice] = useState("");
   const [isPosting, setIsPosting] = useState(false);
   const router = useRouter();
+  const { categories, refreshMeals } = useMenu();
 
   useEffect(() => {
-    const unsubscribe = firebase
-      .firestore()
-      .collection("categories")
-      .onSnapshot((snapshot) => {
-        const newCategories: Category[] = []; // Create a new array to hold updated categories
-        snapshot?.forEach((doc) => {
-          newCategories.push({
-            categoryId: doc.id,
-            ...doc.data(),
-          } as Category);
-        });
+    const FetchCurrentMeal = async () => {
+      const currentMeal = await getMealById(Number(meal_id));
 
-        setCategories(newCategories);
-      });
-
-    // Unsubscribe from Firestore listener when component unmounts
-    return () => unsubscribe();
-  }, []);
-
-  useEffect(() => {
-    const unsubscribe = firebase
-      .firestore()
-      .collection("products")
-      .onSnapshot((snapshot) => {
-        const newProducts: Product[] = []; // Create a new array to hold updated Products
-        snapshot.forEach((doc) => {
-          newProducts.push({
-            productId: doc.id,
-            ...doc.data(),
-          } as Product);
-        });
-
-        // Set a tip based on productId
-        const productId = id; // Replace with your productId
-        const productFiltered = newProducts.find(
-          (product) => product.productId === productId
-        );
-        if (productFiltered) {
-          setProduct(productFiltered);
-          setImageUrl(productFiltered.image);
-          setNameAr(productFiltered.nameAr);
-          setNameEn(productFiltered.nameEn);
-          setSelectedCategories(productFiltered.categories);
+      if (currentMeal) {
+        setCurrentMeal(currentMeal);
+        setImageUrl(currentMeal.photo);
+        setNameAr(currentMeal.name_ar);
+        setNameEn(currentMeal.name_en);
+        if (currentMeal.categories) {
+          setSelectedCategories(currentMeal.categories);
           setSelectedKeys(
-            new Set(
-              productFiltered.categories.map((category) => category.categoryId)
-            )
+            currentMeal.categories.map((category) => category.id),
           );
-          setDescriptionEn(productFiltered.descriptionEn);
-          setDescriptionAr(productFiltered.descriptionAr);
-          setPrice(productFiltered.price);
-          setLoadingProducts(false);
         }
-      });
+        setDescriptionEn(currentMeal.description_en);
+        setDescriptionAr(currentMeal.description_ar);
+        setPrice(currentMeal.price);
+        setLoadingMeals(false);
+      }
+    };
 
-    // Unsubscribe from Firestore listener when component unmounts
-    return () => unsubscribe();
-  }, [id]);
+    FetchCurrentMeal();
+  }, [meal_id]);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -114,16 +73,16 @@ const AdminEditProdcut = ({ params }: Props) => {
   };
 
   const handleToggleIsActive = async (isSelected: boolean) => {
-    if (product) {
+    if (currentMeal) {
       try {
-        await toggleIsActive(product.productId, isSelected);
+        await toggleIsActive(currentMeal.id.toString(), isSelected);
       } catch (error) {
-        console.error("Failed to toggle admin status:", error);
+        console.error("Failed to toggle active status:", error);
       }
     }
   };
 
-  if (loadingProducts) {
+  if (loadingMeals) {
     return (
       <div
         className={`flex flex-col justify-center items-center pb-20 pt-10 px-2 md:px-10 lg:px-20 ${
@@ -135,195 +94,252 @@ const AdminEditProdcut = ({ params }: Props) => {
     );
   }
 
-  if (!product) {
-    return <p>No product found.</p>;
+  if (!currentMeal) {
+    return <p>No meal found.</p>;
   }
 
   return (
     <>
       <ToastContainer />
-      <div
-        className={`flex flex-col justify-start items-center gap-5 w-full h-screen pt-20 px-5 overflow-y-scroll`}
-      >
-        <head>
-          <title>{`${t("luren")} | ${t("editProduct")}`}</title>
-          <meta content="width=device-width, initial-scale=1" name="viewport" />
-          <meta name="description" content={t("description")} />
-          <link rel="icon" href="/images/logo-icon.ico" sizes="any" />
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link
-            rel="preconnect"
-            href="https://fonts.gstatic.com"
-            crossOrigin=""
-          />
-          {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-          <link
-            href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Marhey:wght@300..700&family=Noto+Kufi+Arabic:wght@100..900&display=swap"
-            rel="stylesheet"
-          />
-        </head>
 
+      <CustomHead title={t("editProduct")} description={t("description")} />
+
+      <div
+        className={`vFlex justify-between gap-5 h-screen py-10 px-5 overflow-y-scroll`}
+      >
         <p className={`text-primary text-2xl md:text-4xl font-bold`}>
-          {t("addProduct")}
+          {t("editProduct")}
         </p>
 
-        {/* Name in Arabic */}
-        <Input
-          label={t("nameAr")}
-          labelPlacement="inside"
-          dir="rtl"
-          value={nameAr}
-          onValueChange={setNameAr}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
-
-        {/* Name in English */}
-        <Input
-          label={t("nameEn")}
-          labelPlacement="inside"
-          dir="ltr"
-          value={nameEn}
-          onValueChange={setNameEn}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
-
-        {/* Description in Arabic */}
-        <Textarea
-          label={t("descriptionAr")}
-          labelPlacement="inside"
-          dir="rtl"
-          value={descriptionAr}
-          onValueChange={setDescriptionAr}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
-
-        {/* Description in Arabic */}
-        <Textarea
-          label={t("descriptionEn")}
-          labelPlacement="inside"
-          dir="ltr"
-          value={descriptionEn}
-          onValueChange={setDescriptionEn}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
-
-        {/* Category */}
-        <Select
-          label={t("category")}
-          dir={isArabic ? "rtl" : "ltr"}
-          selectedKeys={selectedKeys}
-          selectionMode="multiple"
-          onSelectionChange={(key) => {
-            setSelectedKeys(key);
-            const filteredCategories = categories.filter((category) =>
-              key === "all"
-                ? true
-                : Array.from(key).includes(category.categoryId)
-            );
-            setSelectedCategories(filteredCategories);
-          }}
-          className="rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%]"
-        >
-          {categories
-            .sort((a, b) => a.rank - b.rank)
-            .map((data) => (
-              <SelectItem
-                key={data.categoryId}
-                textValue={isArabic ? data.nameAr : data.nameEn}
-                className="mx-0"
+        <div className={`vFlex md:hFlex`}>
+          <div className={`vFlex gap-2`}>
+            {/* Name in Arabic */}
+            <div className={`vFlex gap-px`}>
+              <Label
+                className={`hFlex justify-start sm:w-[70%] text-third text-xs ps-2`}
               >
-                {isArabic ? data.nameAr : data.nameEn}
-              </SelectItem>
-            ))}
-        </Select>
-
-        {/* Price */}
-        <Input
-          label={t("price")}
-          labelPlacement="inside"
-          dir="ltr"
-          value={price}
-          onValueChange={setPrice}
-          className={`rounded-xl border dark:border-transparent w-full sm:w-[70%] md:w-[50%] lg:w-[30%] ${
-            isArabic ? "rtl" : "ltr"
-          }`}
-        />
-
-        <div className={`flex flex-row justify-center items-center gap-2`}>
-          {product.isActive ? <p>{t("active")}</p> : <p>{t("notActive")}</p>}
-          <Switch
-            className="ltr"
-            isSelected={product.isActive}
-            onValueChange={handleToggleIsActive}
-          ></Switch>
-        </div>
-
-        {/* Add image */}
-        <button className="flex flex-col items-center justify-center cursor-default w-full">
-          <label htmlFor={`imageInput`} className="cursor-pointer">
-            <div
-              className={`flex flex-row justify-center items-center gap-2 bg-primary/30 dark:bg-primary/10 btn hover:px-6
-                border border-primary shadow-md`}
-            >
-              <span>{svgAddImage}</span>
-              <p className={`text-primary`}>{t("editImage")}</p>
+                {t("nameAr")}
+              </Label>
+              <Input
+                placeholder={t("nameAr")}
+                variant="secondary"
+                dir="rtl"
+                value={nameAr}
+                onChange={(e) => setNameAr(e.target.value)}
+                className={`rounded-xl border border-gray-300 focus:ring-primary focus:ring-1 dark:border-transparent w-full sm:w-[70%] ${
+                  !isArabic && "text-right placeholder:text-left"
+                }`}
+              />
             </div>
-          </label>
-          <input
-            aria-label="tipImage"
-            type="file"
-            id={`imageInput`}
-            accept="image/*"
-            className="absolute -top-10"
-            onChange={(e) => handleImageChange(e)}
-          />
-        </button>
 
-        {/* Preview */}
-        <div
-          className={`flex flex-col justify-center items-center mt-20 w-full`}
-        >
-          <Card
-            image={imageUrl || "/images/demo.png"}
-            nameAr={nameAr}
-            nameEn={nameEn}
-            descriptionAr={descriptionAr}
-            descriptionEn={descriptionEn}
-            categories={SelectedCategories}
-            price={price}
-          />
+            {/* Description in Arabic */}
+            <div className={`vFlex gap-px`}>
+              <Label
+                className={`hFlex justify-start sm:w-[70%] text-third text-xs ps-2`}
+              >
+                {t("descriptionAr")}
+              </Label>
+              <TextArea
+                placeholder={t("descriptionAr")}
+                variant="secondary"
+                rows={3}
+                dir="rtl"
+                value={descriptionAr}
+                onChange={(e) => setDescriptionAr(e.target.value)}
+                className={`rounded-xl border border-gray-300 focus:ring-primary focus:ring-1 dark:border-transparent w-full sm:w-[70%]
+              resize-none ${!isArabic && "text-right placeholder:text-left"}`}
+              />
+            </div>
+
+            {/* Name in English */}
+            <div className={`vFlex gap-px`}>
+              <Label
+                className={`hFlex justify-start sm:w-[70%] text-third text-xs ps-2`}
+              >
+                {t("nameEn")}
+              </Label>
+              <Input
+                placeholder={t("nameEn")}
+                variant="secondary"
+                value={nameEn}
+                dir="ltr"
+                onChange={(e) => setNameEn(e.target.value)}
+                className={`rounded-xl border border-gray-300 focus:ring-primary focus:ring-1 dark:border-transparent w-full sm:w-[70%] ${
+                  isArabic && "placeholder:text-right"
+                }`}
+              />
+            </div>
+
+            {/* Description in Arabic */}
+            <div className={`vFlex gap-px`}>
+              <Label
+                className={`hFlex justify-start sm:w-[70%] text-third text-xs ps-2`}
+              >
+                {t("descriptionEn")}
+              </Label>
+              <TextArea
+                placeholder={t("descriptionEn")}
+                variant="secondary"
+                rows={3}
+                dir="ltr"
+                value={descriptionEn}
+                onChange={(e) => setDescriptionEn(e.target.value)}
+                className={`rounded-xl border border-gray-300 focus:ring-primary focus:ring-1 dark:border-transparent w-full sm:w-[70%]
+              resize-none ${isArabic && "placeholder:text-right"}`}
+              />
+            </div>
+
+            {/* Category */}
+            <div className={`vFlex gap-px`}>
+              <Label
+                className={`hFlex justify-start sm:w-[70%] text-third text-xs ps-2`}
+              >
+                {t("category")}
+              </Label>
+              <Select
+                placeholder={t("category")}
+                variant="secondary"
+                dir={isArabic ? "rtl" : "ltr"}
+                selectionMode="multiple"
+                value={selectedKeys}
+                onChange={(keys) => {
+                  const values = keys as Key[];
+                  setSelectedKeys(values);
+
+                  const filteredCategories = categories.filter((category) =>
+                    values.includes(category.id),
+                  );
+
+                  setSelectedCategories(filteredCategories);
+                }}
+                className="w-full sm:w-[70%] border border-gray-300 focus:ring-primary focus:ring-1 rounded-xl"
+              >
+                <Select.Trigger>
+                  <Select.Value />
+                  <Select.Indicator />
+                </Select.Trigger>
+
+                <Select.Popover
+                  className={`rounded-2xl p-1 shadow-2xl ${isArabic ? "rtl" : "ltr"}`}
+                >
+                  <ListBox
+                    className="max-h-60 overflow-auto"
+                    selectionMode="multiple"
+                  >
+                    {categories
+                      .sort((a, b) => a.sort_order - b.sort_order)
+                      .map((data) => (
+                        <ListBox.Item
+                          key={data.id}
+                          id={data.id}
+                          textValue={isArabic ? data.name_ar : data.name_en}
+                        >
+                          {isArabic ? data.name_ar : data.name_en}
+                          <ListBox.ItemIndicator />
+                        </ListBox.Item>
+                      ))}
+                  </ListBox>
+                </Select.Popover>
+              </Select>
+            </div>
+
+            {/* Price */}
+            <div className={`vFlex gap-px`}>
+              <Label
+                className={`hFlex justify-start sm:w-[70%] text-third text-xs ps-2`}
+              >
+                {t("price")}
+              </Label>
+              <Input
+                placeholder={t("price")}
+                variant="secondary"
+                dir="ltr"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                className={`rounded-xl border border-gray-300 focus:ring-primary focus:ring-1 dark:border-transparent w-full sm:w-[70%] ${
+                  isArabic ? "rtl" : "ltr"
+                }`}
+              />
+            </div>
+
+            <div className={`flex flex-row justify-center items-center gap-2`}>
+              {currentMeal.is_available === 1 ? (
+                <p>{t("active")}</p>
+              ) : (
+                <p>{t("notActive")}</p>
+              )}
+              <Switch
+                isSelected={currentMeal.is_available === 1}
+                onChange={handleToggleIsActive}
+              >
+                <Switch.Control>
+                  <Switch.Thumb />
+                </Switch.Control>
+              </Switch>
+            </div>
+
+            {/* Add image */}
+            <button className="flex flex-col items-center justify-center cursor-default w-full">
+              <label htmlFor={`imageInput`} className="cursor-pointer">
+                <div
+                  className={`flex flex-row justify-center items-center gap-2 bg-primary/30 dark:bg-primary/10 btn hover:px-6
+                border border-primary shadow-md`}
+                >
+                  <span>{svgAddImage}</span>
+                  <p className={`text-primary`}>{t("editImage")}</p>
+                </div>
+              </label>
+              <input
+                aria-label="tipImage"
+                type="file"
+                id={`imageInput`}
+                accept="image/*"
+                className="absolute -top-10"
+                onChange={(e) => handleImageChange(e)}
+              />
+            </button>
+          </div>
+
+          {/* Preview */}
+          <div
+            className={`flex flex-col justify-center items-center mt-20 md:mt-0 w-full`}
+          >
+            <Card
+              image={imageUrl || "/images/demo.png"}
+              nameAr={nameAr}
+              nameEn={nameEn}
+              descriptionAr={descriptionAr}
+              descriptionEn={descriptionEn}
+              categories={SelectedCategories}
+              price={price}
+            />
+          </div>
         </div>
 
         {/* Submit button */}
         <button
-          className={`btn px-4 mx-auto bg-primary my-20 shadow-Card hover:px-6`}
-          onClick={() => {
+          className={`btn px-4 mx-auto bg-primary my-7 md:my-0 hover:bg-primary/70 transition-all duration-300 ease-linear`}
+          onClick={async () => {
             setIsPosting(true);
-            EditProduct({
-              productId: product?.productId,
+            await updateMeal(
+              {
+                id: Number(meal_id),
+                name_ar: nameAr,
+                name_en: nameEn,
+                description_ar: descriptionAr,
+                description_en: descriptionEn,
+                photo: currentMeal.photo || "",
+                price,
+                created_at: getCurrentDateTime(),
+              },
+              SelectedCategories.map((c) => c.id),
               image,
-              oldImage: product?.image,
-              nameAr,
-              nameEn,
-              descriptionAr,
-              descriptionEn,
-              categories: SelectedCategories,
-              price,
-            })
-              .then(() => {
-                setTimeout(() => {
-                  toast.success(t("editSuccess"));
-                  setIsPosting(false);
-                  router.push(`/${locale}/admin/product`);
-                }, 5000);
+            )
+              .then(async () => {
+                await refreshMeals();
+                toast.success(t("editSuccess"));
+                setIsPosting(false);
+                router.push(`/${locale}/admin/product`);
               })
               .catch(() => {
                 alert(t("error"));

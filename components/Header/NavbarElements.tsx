@@ -1,75 +1,54 @@
 "use client";
 
-import firebase from "@/firebase";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Menu from "./Menu";
 import ThemeSwitcher from "../Common/ThemeSwitcher";
 import MobileLocale from "./MobileLocale";
 import { svgDownGreen, svgUpGreen } from "../svgPaths";
-import { Category } from "@/types/category";
 import { convertToKebabCase } from "@/utils/common";
+import { useMenu } from "@/context/MenuContext";
 
 const NavbarElements = () => {
   const t = useTranslations("nav");
   const locale = useLocale();
   const isArabic = locale === "ar";
   const [isMenuOpen, setMenuOpen] = useState(false);
-  const [categories, setCategories] = useState<Category[]>([]);
+  const { categories } = useMenu();
 
   const toggleMenu = () => {
     setMenuOpen(!isMenuOpen);
   };
-
-  useEffect(() => {
-    const unsubscribe = firebase
-      .firestore()
-      .collection("categories")
-      .onSnapshot((snapshot) => {
-        const newCategories: Category[] = []; // Create a new array to hold updated Categorys
-        snapshot.forEach((doc) => {
-          newCategories.push({
-            categoryId: doc.id,
-            ...doc.data(),
-          } as Category);
-        });
-
-        setCategories(newCategories);
-      });
-
-    // Unsubscribe from Firestore listener when component unmounts
-    return () => unsubscribe();
-  }, []);
 
   return (
     <div>
       <button
         id="navbarToggler"
         onClick={toggleMenu}
-        className={`absolute block -translate-y-1/2 rounded-lg px-3 py-[6px] ring-primary focus:ring-2 w-fit lg:hidden ${
+        className={`absolute block -translate-y-1/2 rounded-lg px-3 py-1.5 ring-primary focus:ring-2 w-fit lg:hidden ${
           locale === "ar" ? "right-2 lg:right-20" : "left-2 lg:left-20"
         }`}
       >
         <span
-          className={`relative my-[6px] block h-[2px] w-[30px] bg-primary ${
-            isMenuOpen && "top-[7px] rotate-45"
+          className={`relative my-1.5 block h-0.5 w-7.5 bg-primary ${
+            isMenuOpen && "top-1.75 rotate-45"
           }`}
         ></span>
         <span
-          className={`relative my-[6px] block h-[2px] w-[30px] bg-primary ${
+          className={`relative my-1.5 block h-0.5 w-7.5 bg-primary ${
             isMenuOpen && "opacity-0"
           }`}
         ></span>
         <span
-          className={`relative my-[6px] block h-[2px] w-[30px] bg-primary ${
-            isMenuOpen && "top-[-8px] -rotate-45"
+          className={`relative my-1.5 block h-0.5 w-7.5 bg-primary ${
+            isMenuOpen && "-top-2 -rotate-45"
           }`}
         ></span>
       </button>
       <button
         id="navbarToggler"
         onClick={toggleMenu}
-        className={`absolute lg:flex flex-row justify-center items-center gap-2 -translate-y-1/2 rounded-lg px-3 py-[6px] ring-primary
+        className={`absolute lg:flex flex-row justify-center items-center gap-2 -translate-y-1/2 rounded-lg px-3 py-1.5 ring-primary
           focus:ring-2 w-fit hidden text-primary ${
             locale === "ar" ? "right-2 lg:right-20" : "left-2 lg:left-20"
           } ${isMenuOpen && "dark:text-third"}`}
@@ -80,7 +59,7 @@ const NavbarElements = () => {
 
       <nav
         id="navbarCollapse"
-        className={`absolute top-[58px] lg:top-[70px] ${
+        className={`absolute top-14.5 lg:top-17.5 ${
           locale === "ar" ? "right-1 lg:right-20" : "left-1 lg:left-20"
         } ${
           isMenuOpen ? "block" : "hidden"
@@ -98,7 +77,7 @@ const NavbarElements = () => {
           </div>
 
           <div
-            className={`w-full bg-gradient-to-r from-transparent via-primary to-transparent h-[1px] lg:hidden`}
+            className={`w-full bg-linear-to-r from-transparent via-primary to-transparent h-px lg:hidden`}
           ></div>
 
           <div
@@ -107,12 +86,12 @@ const NavbarElements = () => {
             }`}
           >
             {categories
-              .sort((a, b) => a.rank - b.rank)
+              .sort((a, b) => a.sort_order - b.sort_order)
               .map((category, index) => (
                 <Menu
                   key={index}
-                  text={isArabic ? category.nameAr : category.nameEn}
-                  href={`/category/${convertToKebabCase(category.nameEn)}`}
+                  text={isArabic ? category.name_ar : category.name_en}
+                  href={`/category/${convertToKebabCase(category.name_en)}`}
                 />
               ))}
           </div>

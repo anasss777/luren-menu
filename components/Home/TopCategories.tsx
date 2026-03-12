@@ -1,9 +1,6 @@
+import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import React from "react";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
-const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
 
 const TopCategories = () => {
   const t = useTranslations("home");
@@ -43,7 +40,7 @@ const TopCategories = () => {
             <Link href={category.link} locale={locale} className="block group">
               {/* Category title overlay */}
               <div
-                className="absolute top-0 left-0 w-full h-full bg-black bg-opacity-40 flex justify-center items-center text-white
+                className="absolute top-0 left-0 w-full h-full bg-black/40 flex justify-center items-center text-white
               text-lg md:text-2xl font-bold transition-opacity duration-300 group-hover:opacity-100 opacity-0 z-10"
               >
                 {category.title}
@@ -54,7 +51,7 @@ const TopCategories = () => {
                 alt={category.title}
                 height={1024}
                 width={1024}
-                className="object-cover h-fit w-full sm:h-full transition-all duration-300 ease-linear grayscale-[20%] hover:scale-[1.03]
+                className="object-cover h-fit w-full sm:h-full transition-all duration-300 ease-linear grayscale-20 hover:scale-[1.03]
                 hover:grayscale-0"
               />
             </Link>

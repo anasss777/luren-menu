@@ -1,34 +1,19 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { createSharedPathnamesNavigation } from "next-intl/navigation";
-import { useEffect, useState } from "react";
-import firebase from "@/firebase";
 import { useRouter } from "next/navigation";
 import { handleSignOut } from "@/utils/auth";
 import Image from "next/image";
-import { Profile } from "@/types/profile";
 import { svgUser } from "../svgPaths";
-
-export const locales = ["ar", "en"];
-const { Link } = createSharedPathnamesNavigation({ locales });
+import { Link } from "@/i18n/routing";
+import { useAuthContext } from "@/context/AuthContext";
 
 const Account = () => {
   const t = useTranslations("accountHeader");
   const locale = useLocale();
   const isArabic = locale === "ar";
-  const [user, setUser] = useState<firebase.User | null>(null);
-  const [userData, setUserData] = useState<Profile | null>(null);
   const router = useRouter();
-
-  useEffect(() => {
-    const unsubscribe = firebase.auth().onAuthStateChanged((user) => {
-      setUser(user);
-    });
-
-    // Cleanup subscription on unmount
-    return () => unsubscribe();
-  }, []);
+  const { user, authedUser } = useAuthContext();
 
   const signOut = async () => {
     const isSignedOut = await handleSignOut();
@@ -38,41 +23,16 @@ const Account = () => {
     }
   };
 
-  useEffect(() => {
-    if (user) {
-      const docRef = firebase.firestore().collection("profiles").doc(user.uid);
-
-      const unsubscribe = docRef.onSnapshot(
-        (doc) => {
-          if (doc.exists) {
-            setUserData({
-              userId: doc.id,
-              ...doc.data(),
-            } as Profile);
-          } else {
-            console.log("No such profile!");
-          }
-        },
-        (error) => {
-          console.log("Error getting profile:", error);
-        }
-      );
-
-      // Cleanup function to unsubscribe from the snapshot listener
-      return () => unsubscribe();
-    }
-  }, [user]);
-
-  if (!userData) {
+  if (!authedUser) {
     return (
       <div
-        className={`group relative hidden lg:block lg:hover:contrast-[110%] contrast-[95%] py-1 ${
+        className={`group relative hidden lg:block lg:hover:contrast-110 contrast-95 py-1 ${
           locale === "ar" && "rtl"
         }`}
       >
         {svgUser}
         <div
-          className={`border border-primary relative top-full hidden w-[125px] rounded-md bg-white py-2 transition-[top] duration-300
+          className={`border border-primary relative top-full hidden w-31.25 rounded-md bg-white py-2 transition-[top] duration-300
           group-hover:opacity-100 lg:invisible lg:absolute lg:top-[110%] lg:block lg:opacity-0 lg:shadow-lg lg:group-hover:visible
           lg:group-hover:top-full dark:bg-gray-800 ${
             locale === "ar" ? "left-0" : "right-0"
@@ -81,7 +41,7 @@ const Account = () => {
           <Link
             locale={locale}
             href="/sign-in"
-            className={`block rounded py-2 px-3 text-sm hover:opacity-50 w-full ${
+            className={`block rounded py-2 px-3 text-xs hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
           >
@@ -90,7 +50,7 @@ const Account = () => {
           <Link
             locale={locale}
             href="/sign-up"
-            className={`block rounded py-2 px-3 text-sm hover:opacity-50 w-full ${
+            className={`block rounded py-2 px-3 text-xs hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
           >
@@ -104,24 +64,25 @@ const Account = () => {
   return (
     <div className="hidden justify-end pr-16 lg:flex lg:pr-0">
       <div
-        className={`group relative hidden lg:block lg:hover:contrast-[110%] contrast-[95%] py-1 ${
+        className={`group relative hidden lg:block py-1 ${
           locale === "ar" && "rtl"
         }`}
       >
-        {user && userData.profileImage ? (
+        {user && authedUser.photo && authedUser.photo.startsWith("https") ? (
           <Image
-            src={userData.profileImage}
-            alt="Poster profile image"
+            src={authedUser.photo}
+            alt={`${authedUser.name}'s profile photo}`}
             height={400}
             width={400}
-            className="object-cover h-10 w-10 rounded-full shadow-lg"
+            className="object-cover h-10 w-10 rounded-full border border-green-300/50 p-0.5 bg-green-300/10 shadow-Card
+            shadow-green-300/10"
           />
         ) : (
           <span>{svgUser}</span>
         )}
 
         <div
-          className={`border border-primary relative top-full hidden w-[125px] rounded-md bg-white py-2 transition-[top] duration-300
+          className={`border border-primary relative top-full hidden w-32 rounded-md bg-white py-2 transition-[top] duration-300
           group-hover:opacity-100 lg:invisible lg:absolute lg:top-[110%] lg:block lg:opacity-0 lg:shadow-lg lg:group-hover:visible 
           lg:group-hover:top-full dark:bg-gray-800 ${
             locale === "ar" ? "left-0" : "right-0"
@@ -129,8 +90,8 @@ const Account = () => {
         >
           <Link
             locale={locale}
-            href={`/${userData.userId}`}
-            className={`block rounded py-2 px-3 text-sm hover:opacity-50 w-full ${
+            href={`/${authedUser.username}`}
+            className={`block rounded py-2 px-3 text-xs text-primary hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
           >
@@ -139,14 +100,14 @@ const Account = () => {
           <Link
             locale={locale}
             href="/change-password"
-            className={`block rounded py-2 px-3 text-sm hover:opacity-50 w-full ${
+            className={`block rounded py-2 px-3 text-xs text-primary hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
           >
             {t("changePassword")}
           </Link>
           <button
-            className={`block rounded py-2 px-3 text-sm hover:opacity-50 w-full ${
+            className={`block rounded py-2 px-3 text-xs text-primary hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
             onClick={signOut}

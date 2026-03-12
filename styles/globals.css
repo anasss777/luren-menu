@@ -1,17 +1,91 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Marhey:wght@300..700&family=Noto+Kufi+Arabic:wght@100..900&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap");
+@import "tailwindcss";
+@import "@heroui/styles";
+@custom-variant dark (&:is(.dark *));
 
-@layer components {
-  .btn {
-    @apply h-fit w-fit px-4 py-1 text-white rounded-md cursor-pointer hover:bg-opacity-70 transition-all duration-300 ease-linear;
-  }
-  .vFlex {
-    @apply flex flex-col justify-center items-center w-full;
-  }
-  .hFlex {
-    @apply flex flex-row justify-center items-center w-full;
-  }
+@theme {
+  /* Colors */
+  --color-primary: #355651;
+  --color-secondary: #f5f5f5;
+  --color-darkBg: #091209;
+  --color-third: #65a69c;
+  --color-thirdLight: #d5e9e7;
+  --color-lightDark: #3b3b3f;
+  --color-silver: #c0c0c0;
+
+  /* Shadows */
+  --shadow-pShadow: 0px 0px 15px rgba(191, 19, 54, 0.7);
+  --shadow-sShadow: 0px 0px 15px rgba(249, 0, 50, 0.7);
+  --shadow-sShadowLight: 0px 0px 15px rgba(249, 0, 50, 0.3);
+  --shadow-redShadow: 0px 0px 15px rgba(250, 0, 0, 0.7);
+  --shadow-greenShadow: 0px 0px 15px rgba(0, 250, 0, 0.3);
+  --shadow-lightWarning: 0px 0px 15px rgba(227, 153, 33, 0.3);
+  --shadow-grayShadow: 0px 0px 15px rgba(189, 189, 189, 0.3);
+  --shadow-largeGrayShadow: 0px 0px 15px rgba(189, 189, 189, 0.5);
+  --shadow-tShadowSm: -1px -1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-Card: 0px 0px 15px 5px rgba(0, 0, 0, 0.1);
+  --shadow-Card2: rgba(0, 0, 0, 0.1) 0px 4px 16px;
+  --shadow-Card2Dark: rgba(0, 0, 0, 0.5) 0px 4px 16px;
+  --shadow-Card3Dark: rgba(0, 0, 0, 0.3) 0px 4px 16px;
+
+  /* Fonts */
+  --font-marhey: "Marhey", sans-serif;
+  --font-noto-kufi-arabic: "Noto Kufi Arabic", sans-serif;
+  --font-aref-ruqaa: "Aref Ruqaa", sans-serif;
+  --font-tajawal: "Tajawal", sans-serif;
+}
+
+@utility btn {
+  @apply h-fit w-fit px-4 py-1 text-white rounded-2xl! cursor-pointer transition-all duration-300 ease-linear;
+}
+
+@utility btn2 {
+  @apply h-fit w-fit px-4 py-1 text-white rounded-3xl shadow-md cursor-pointer hover:rounded-md hover:scale-[0.95] hover:shadow-none
+  transition-all duration-300 ease-linear;
+}
+
+@utility btn3 {
+  @apply h-fit w-fit px-1 py-1 text-white rounded-3xl shadow-md cursor-pointer hover:shadow-none transition-all duration-300 ease-linear;
+}
+
+@utility hFlex {
+  @apply flex flex-row justify-center items-center w-full;
+}
+
+@utility vFlex {
+  @apply flex flex-col justify-center items-center w-full;
+}
+
+@utility grid2c {
+  @apply grid grid-cols-2 justify-center items-center w-full;
+}
+
+@utility grid3c {
+  @apply grid grid-cols-3 justify-center items-center w-full;
+}
+
+@utility grid4c {
+  @apply grid grid-cols-4 justify-center items-center w-full;
+}
+
+@utility grid5c {
+  @apply grid grid-cols-5 justify-center items-center w-full;
+}
+
+@utility grid6c {
+  @apply grid grid-cols-6 justify-center items-center w-full;
+}
+
+@utility animate-shine {
+  background: #eee;
+  background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+  border-radius: 12px;
+  background-size: 200% 100%;
+  animation: 1.5s shine linear infinite;
+}
+
+@utility loadingCard {
+  @apply animate-shine dark:!bg-[linear-gradient(110deg,_#44444455_8%,_#66666655_18%,_#44444455_33%)];
 }
 
 .rtl {
@@ -20,6 +94,22 @@
 
 .ltr {
   direction: ltr !important;
+}
+
+.swal2-popup.success-toast {
+  background-color: #d1f4e0 !important; /* success-100 */
+  color: #45d483 !important;
+  border-width: 1px !important;
+  border-radius: 12px;
+  padding: 0 !important;
+  height: 70px;
+}
+
+/****** Start Scroll Bar ******/
+
+/* Handle */
+.no-scroll::-webkit-scrollbar-thumb {
+  display: none;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -41,17 +131,34 @@
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #355651aa;
+  background: #d1d5dc99;
   border-radius: 5px;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #355651ee;
+  background: #d1d5dc;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #6a728255; /* Handle */
+  border-radius: 5px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6a728277; /* Handle on hover */
 }
 
 .invisible-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/****** End Scroll Bar ******/
+
+@keyframes shine {
+  to {
+    background-position-x: -200%;
+  }
 }
 
 /* Slow spin */

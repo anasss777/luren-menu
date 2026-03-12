@@ -1,131 +1,131 @@
 import firebase from "@/firebase";
 import { Category } from "@/types/category";
 
-export const getCategories = (onChange: (categories: Category[]) => void) => {
-  return firebase
-    .firestore()
-    .collection("categories")
-    .onSnapshot((snapshot) => {
-      const categories: Category[] = snapshot.docs.map(
-        (doc) =>
-          ({
-            categoryId: doc.id,
-            ...doc.data(),
-          }) as Category,
-      );
+const API_URL = "https://luren-api.vercel.app/categories";
+// const API_URL = "http://localhost:3001/categories";
 
-      onChange(categories);
-    });
-};
-
-type Props = {
-  nameAr: string;
-  nameEn: string;
-};
-
-export const addCategory = async ({ nameAr, nameEn }: Props) => {
-  const categoriesRef = firebase.firestore().collection("categories");
-
-  // Get the current number of documents in the collection
-  const snapshot = await categoriesRef.get();
-  const count = snapshot.size; // The number of documents in the collection
-
-  const categoryRef = categoriesRef.doc();
-
-  await categoryRef.set({
-    categoryId: categoryRef.id,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    nameAr,
-    nameEn,
-    rank: count + 1, // Set the rank as the number of documents + 1
+// Fetch all categories
+export async function getCategories(): Promise<Category[]> {
+  const res = await fetch(API_URL, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_TOKEN}`,
+    },
   });
-};
 
-type EditProps = {
-  categoryId: string;
-  nameAr: string;
-  nameEn: string;
-};
-
-export const EditCategory = async ({
-  categoryId,
-  nameAr,
-  nameEn,
-}: EditProps) => {
-  const categoryRef = firebase
-    .firestore()
-    .collection("categories")
-    .doc(categoryId);
-
-  // Fetch the current data of the category
-  const doc = await categoryRef.get();
-  if (!doc.exists) {
-    console.log("Category does not exist!");
-    return;
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
   }
 
-  // update data
-  categoryRef
-    .update({
-      nameAr,
-      nameEn,
-    })
-    .then(() => {
-      console.log("Category updated successfully.");
-    })
-    .catch((error) => {
-      console.error("Error updating Category: ", error);
-    });
-};
+  return res.json();
+}
 
-export const EditCategories = async (categories: Category[]) => {
-  const db = firebase.firestore();
-  const batch = db.batch();
+// Fetch category by ID
+export async function getCategoryById(id: number): Promise<Category> {
+  const token = await firebase.auth().currentUser?.getIdToken();
 
-  categories.forEach(({ categoryId, nameAr, nameEn, rank }) => {
-    const categoryRef = db.collection("categories").doc(categoryId);
-
-    // Update the document with the new data
-    batch.update(categoryRef, {
-      nameAr,
-      nameEn,
-      rank,
-    });
+  const res = await fetch(`${API_URL}/id/${id}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
   });
 
-  // Commit the batch
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}
+
+// Create a new category
+export async function createCategory(newCategory: Omit<Category, "id">) {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(newCategory),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}
+
+export async function updateCategory(data: {
+  id: number;
+  name_ar?: string;
+  name_en?: string;
+  sort_order?: number;
+}) {
   try {
-    await batch.commit();
-    console.log("Categories updated successfully.");
-  } catch (error) {
-    console.error("Error updating categories: ", error);
-  }
-};
+    const token = await firebase.auth().currentUser?.getIdToken();
+    const { id, name_ar, name_en, sort_order } = data;
 
-export const deleteCategory = (category: Category) => {
-  const categoryRef = firebase
-    .firestore()
-    .collection("categories")
-    .doc(category.categoryId);
-
-  categoryRef
-    .get()
-    .then(async (doc: firebase.firestore.DocumentSnapshot) => {
-      if (doc.exists) {
-        // Delete category from Firestore
-        categoryRef
-          .delete()
-          .then(() => {
-            console.log("Category deleted successfully.");
-          })
-          .catch((error: any) => {
-            console.error("Error deleting category: ", error);
-          });
-      } else {
-        console.log("No such document!");
-      }
-    })
-    .catch((error: any) => {
-      console.log("Error getting document:", error);
+    const res = await fetch(`${API_URL}/id/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ name_ar, name_en, sort_order }),
     });
-};
+
+    if (!res.ok) {
+      throw new Error("Failed to update category");
+    }
+
+    return await res.json();
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+
+// Delete a category by ID
+export async function deleteCategory(
+  category: Category,
+): Promise<{ message: string }> {
+  // 1. Delete the image from firebase Storage
+  // if (
+  //   category.photo &&
+  //   category.photo?.startsWith("https://firebasestorage.googleapis.com/")
+  // ) {
+  //   firebase
+  //     .storage()
+  //     .refFromURL(category.photo)
+  //     .delete()
+  //     .then(() => {
+  //       console.log(
+  //         "Category's image deleted successfully from Firebase Storage!"
+  //       );
+  //     })
+  //     .catch((error: unknown) => {
+  //       console.log("Error deleting image from Firebase Storage: ", error);
+  //     });
+  // }
+
+  // 2. Delete the category from DB
+
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(`${API_URL}/${category.id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}

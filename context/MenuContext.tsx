@@ -7,84 +7,70 @@ import {
   useEffect,
   useState,
 } from "react";
-import firebase from "@/firebase";
-import { Product } from "@/types/product";
 import { Category } from "@/types/category";
 import { convertToKebabCase } from "@/utils/common";
+import { getCategories } from "@/utils/category";
+import { Meal } from "@/types/meal";
+import { getMeals } from "@/utils/product";
 
 type MenuContextType = {
-  products: Product[];
-  isProductsLoading: boolean;
+  meals: Meal[];
+  refreshMeals: () => Promise<void>;
+  isMealsLoading: boolean;
 
   categories: Category[];
+  refreshCategories: () => Promise<void>;
   isCategoriesLoading: boolean;
 
-  getProductsByCategory: (categoryNameEn: string) => Product[];
+  getMealsByCategory: (categoryNameEn: string) => Meal[];
   getCategoryByNameEn: (categoryNameEn: string) => Category | undefined;
 };
 
 const MenuContext = createContext<MenuContextType | undefined>(undefined);
 
 export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
-  const [products, setProducts] = useState<Product[]>([]);
+  const [meals, setMeals] = useState<Meal[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [isProductsLoading, setIsProductsLoading] = useState(true);
+  const [isMealsLoading, setIsMealsLoading] = useState(true);
   const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
 
+  const refreshCategories = async () => {
+    setIsCategoriesLoading(true);
+    const fetchedCategories = await getCategories();
+    setCategories(fetchedCategories);
+    setIsCategoriesLoading(false);
+  };
+
+  const refreshMeals = async () => {
+    setIsMealsLoading(true);
+    const fetchedMeals = await getMeals();
+    setMeals(fetchedMeals);
+    setIsMealsLoading(false);
+  };
+
   useEffect(() => {
-    const unsubscribeCategories = firebase
-      .firestore()
-      .collection("categories")
-      .onSnapshot((snapshot) => {
-        setCategories(
-          snapshot.docs.map(
-            (doc) =>
-              ({
-                categoryId: doc.id,
-                ...doc.data(),
-              }) as Category,
-          ),
-        );
-        setIsCategoriesLoading(false);
-      });
-
-    const unsubscribeProducts = firebase
-      .firestore()
-      .collection("products")
-      .onSnapshot((snapshot) => {
-        setProducts(
-          snapshot.docs.map(
-            (doc) =>
-              ({
-                productId: doc.id,
-                ...doc.data(),
-              }) as Product,
-          ),
-        );
-        setIsProductsLoading(false);
-      });
-
-    return () => {
-      unsubscribeCategories();
-      unsubscribeProducts();
-    };
+    refreshCategories();
   }, []);
 
-  const getProductsByCategory = useCallback(
+  useEffect(() => {
+    refreshMeals();
+  }, []);
+
+  const getMealsByCategory = useCallback(
     (categoryNameEn: string) => {
-      return products.filter((product) =>
-        product.categories.some(
-          (category) => convertToKebabCase(category.nameEn) === categoryNameEn,
+      return meals.filter((meal) =>
+        meal?.categories?.some(
+          (category) => convertToKebabCase(category.name_en) === categoryNameEn,
         ),
       );
     },
-    [products],
+    [meals],
   );
 
   const getCategoryByNameEn = useCallback(
     (categoryNameEn: string) => {
       return categories.find(
-        (category) => convertToKebabCase(category.nameEn) === categoryNameEn,
+        (category) => convertToKebabCase(category.name_en) === categoryNameEn,
       );
     },
     [categories],
@@ -93,13 +79,15 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <MenuContext.Provider
       value={{
-        products,
-        isProductsLoading,
+        meals,
+        refreshMeals,
+        isMealsLoading,
 
         categories,
+        refreshCategories,
         isCategoriesLoading,
 
-        getProductsByCategory,
+        getMealsByCategory,
         getCategoryByNameEn,
       }}
     >

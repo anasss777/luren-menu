@@ -44,7 +44,7 @@ export default function RootLayout({ children, params }: RootLayoutProps) {
             {/* <Providers> */}
             <NextIntlClientProvider locale={locale} messages={messages}>
               <Header />
-              <main className="flex-grow">{children}</main>
+              <main className="grow">{children}</main>
               <Footer />
             </NextIntlClientProvider>
             {/* </Providers> */}

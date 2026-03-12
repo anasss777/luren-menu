@@ -5,3 +5,95 @@ export const convertToKebabCase = (str: string): string => {
     .replace(/ /g, "-") // Replace spaces with hyphens
     .replace(/[^\w\-]+/g, ""); // Remove any non-word characters except for hyphens
 };
+
+export function getCurrentDateTime() {
+  const now = new Date();
+
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0"); // Months are zero-based
+  const day = String(now.getDate()).padStart(2, "0");
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+  const seconds = String(now.getSeconds()).padStart(2, "0");
+
+  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+}
+
+export function prettyDate(isoString: string): string {
+  const date = new Date(isoString); // Parse the ISO string into a Date object
+
+  // Format the Date object to a string
+  const pad = (num: number): string => String(num).padStart(2, "0"); // Helper function to pad single digits
+  const year = date.getUTCFullYear();
+  const month = pad(date.getUTCMonth() + 1); // Months are zero-indexed
+  const day = pad(date.getUTCDate());
+
+  return `${year}-${month}-${day}`;
+}
+
+export function prettyDateAndTime(isoString: string): string {
+  const date = new Date(isoString); // Parse the ISO string into a Date object
+
+  // Format the Date object to a string
+  const pad = (num: number): string => String(num).padStart(2, "0"); // Helper function to pad single digits
+  const year = date.getUTCFullYear();
+  const month = pad(date.getUTCMonth() + 1); // Months are zero-indexed
+  const day = pad(date.getUTCDate());
+  const hours = pad(date.getUTCHours());
+  const minutes = pad(date.getUTCMinutes());
+  const seconds = pad(date.getUTCSeconds());
+
+  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+}
+
+export function prettyDateAndTime2(isoString: string): string {
+  const date = new Date(isoString); // Parse the ISO string into a Date object
+
+  // Format the Date object to a string
+  const pad = (num: number): string => String(num).padStart(2, "0"); // Helper function to pad single digits
+  const year = date.getFullYear();
+  const month = pad(date.getMonth() + 1); // Months are zero-indexed
+  const day = pad(date.getDate());
+  const hours = pad(date.getHours());
+  const minutes = pad(date.getMinutes());
+  const seconds = pad(date.getSeconds());
+
+  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+}
+
+export const compressImage = async (file: File): Promise<File> => {
+  // Skip compression if file is already under 200KB
+  const fileSizeKB = file.size / 1024;
+  if (fileSizeKB <= 200) {
+    return file;
+  }
+
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+
+  await new Promise((resolve) => (img.onload = resolve));
+
+  const canvas = document.createElement("canvas");
+  const maxDim = 800;
+  const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+
+  canvas.width = img.width * scale;
+  canvas.height = img.height * scale;
+
+  const ctx = canvas.getContext("2d");
+  ctx?.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+  return new Promise((resolve) => {
+    canvas.toBlob(
+      (blob) => {
+        resolve(
+          new File([blob!], file.name.replace(/\.\w+$/, ".webp"), {
+            type: "image/webp",
+          }),
+        );
+      },
+      "image/webp", // Use webp for better compression
+      0.9,
+    );
+  });
+};
