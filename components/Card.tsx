@@ -6,8 +6,10 @@ import Popup from "reactjs-popup";
 import React, { useState } from "react";
 import ProductDetails from "./ProductDetails";
 import { Category } from "@/types/category";
+import AddToCart from "./Cart/AddToCart";
 
 type Props = {
+  meal_id: number;
   image?: string;
   nameAr: string;
   nameEn: string;
@@ -18,6 +20,7 @@ type Props = {
 };
 
 const Card = ({
+  meal_id,
   image,
   nameAr,
   nameEn,
@@ -34,7 +37,7 @@ const Card = ({
     <Popup
       trigger={
         <div
-          className={`flex flex-col justify-start items-start gap-5 shadow-Card rounded-md overflow-hidden dark:border dark:border-primary
+          className={`vFlex justify-start items-start gap-5 shadow-Card rounded-md overflow-hidden dark:border dark:border-primary
           sm:w-72 md:w-60 lg:w-80 sm:h-125 w-full h-full cursor-pointer group`}
         >
           <div className={`h-fit w-full sm:h-80 sm:w-80 overflow-hidden`}>
@@ -46,9 +49,7 @@ const Card = ({
               className={`object-cover h-fit w-full sm:h-80 sm:w-80 group-hover:scale-105 transition-all duration-300 ease-linear`}
             />
           </div>
-          <div
-            className={`flex flex-col justify-between items-start h-40 px-6 pb-5`}
-          >
+          <div className={`vFlex justify-between items-start h-40 px-6 pb-5`}>
             <p className={`text-third font-light -mt-3`}>
               {categories
                 ?.map((category) =>
@@ -57,9 +58,13 @@ const Card = ({
                 .join(", ")}
             </p>
             <p className={`font-bold my-3`}>{isArabic ? nameAr : nameEn}</p>
-            <p className={`text-gray-400`}>
-              {price} {isArabic ? "د.ك" : "KWD"}
-            </p>
+            <div className={`hFlex justify-between`}>
+              <p className={`text-gray-400`}>
+                {price} {isArabic ? "د.ك" : "KWD"}
+              </p>
+
+              <AddToCart meal_id={meal_id} />
+            </div>
           </div>
         </div>
       }
@@ -78,6 +83,7 @@ const Card = ({
       <ProductDetails
         openImage={openImage}
         setOpenImage={setOpenImage}
+        meal_id={meal_id}
         image={image}
         nameAr={nameAr}
         nameEn={nameEn}

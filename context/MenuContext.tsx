@@ -12,18 +12,25 @@ import { convertToKebabCase } from "@/utils/common";
 import { getCategories } from "@/utils/category";
 import { Meal } from "@/types/meal";
 import { getMeals } from "@/utils/product";
+import { CartItem } from "@/types/cart";
+import { getCartItemsByUserId } from "@/utils/cart";
+import { useAuthContext } from "./AuthContext";
 
 type MenuContextType = {
   meals: Meal[];
-  refreshMeals: () => Promise<void>;
   isMealsLoading: boolean;
+  refreshMeals: () => Promise<void>;
 
   categories: Category[];
-  refreshCategories: () => Promise<void>;
   isCategoriesLoading: boolean;
+  refreshCategories: () => Promise<void>;
 
   getMealsByCategory: (categoryNameEn: string) => Meal[];
   getCategoryByNameEn: (categoryNameEn: string) => Category | undefined;
+
+  cartItems: CartItem[];
+  isCartItemsLoading: boolean;
+  refreshUserCartItems: () => Promise<void>;
 };
 
 const MenuContext = createContext<MenuContextType | undefined>(undefined);
@@ -31,8 +38,11 @@ const MenuContext = createContext<MenuContextType | undefined>(undefined);
 export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isMealsLoading, setIsMealsLoading] = useState(true);
   const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
+  const [isCartItemsLoading, setIsCartItemsLoading] = useState(true);
+  const { authedUser } = useAuthContext();
 
   const refreshCategories = async () => {
     setIsCategoriesLoading(true);
@@ -48,6 +58,18 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
     setIsMealsLoading(false);
   };
 
+  const refreshUserCartItems = async () => {
+    if (authedUser) {
+      setIsCartItemsLoading(true);
+      const fetchedCartItems = await getCartItemsByUserId(
+        authedUser?.id,
+        authedUser?.auth_id,
+      );
+      setCartItems(fetchedCartItems);
+      setIsCartItemsLoading(false);
+    }
+  };
+
   useEffect(() => {
     refreshCategories();
   }, []);
@@ -55,6 +77,11 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     refreshMeals();
   }, []);
+
+  useEffect(() => {
+    refreshUserCartItems();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authedUser]);
 
   const getMealsByCategory = useCallback(
     (categoryNameEn: string) => {
@@ -89,6 +116,10 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
 
         getMealsByCategory,
         getCategoryByNameEn,
+
+        cartItems,
+        isCartItemsLoading,
+        refreshUserCartItems,
       }}
     >
       {children}

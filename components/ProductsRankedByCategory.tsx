@@ -118,6 +118,7 @@ const ProductsRankedByCategory = () => {
             {item.meals.map((meal, index) => (
               <Card
                 key={index}
+                meal_id={meal.id}
                 image={meal.photo}
                 nameAr={meal.name_ar}
                 nameEn={meal.name_en}

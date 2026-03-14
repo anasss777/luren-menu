@@ -261,6 +261,7 @@ const AdminAddProdcut = () => {
           {/* Preview */}
           <div className={`vFlex justify-start mt-20 md:mt-0 h-full`}>
             <Card
+              meal_id={-1}
               image={imageUrl}
               nameAr={nameAr}
               nameEn={nameEn}

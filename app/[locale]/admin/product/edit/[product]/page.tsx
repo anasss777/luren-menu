@@ -305,6 +305,7 @@ const AdminEditProdcut = () => {
             className={`flex flex-col justify-center items-center mt-20 md:mt-0 w-full`}
           >
             <Card
+              meal_id={-1}
               image={imageUrl || "/images/demo.png"}
               nameAr={nameAr}
               nameEn={nameEn}

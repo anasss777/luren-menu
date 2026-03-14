@@ -3,10 +3,12 @@ import { svgClose } from "./svgPaths";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { Category } from "@/types/category";
+import AddToCart from "./Cart/AddToCart";
 
 type Props = {
   openImage: boolean;
   setOpenImage: React.Dispatch<React.SetStateAction<boolean>>;
+  meal_id: number;
   image?: string;
   nameAr: string;
   nameEn: string;
@@ -19,6 +21,7 @@ type Props = {
 const ProductDetails = ({
   openImage,
   setOpenImage,
+  meal_id,
   image,
   nameAr,
   nameEn,
@@ -54,7 +57,7 @@ const ProductDetails = ({
         />
 
         <div
-          className={`flex flex-col justify-start items-start w-full lg:w-[40vw] h-[35vh] px-6 py-5 overflow-y-scroll`}
+          className={`flex flex-col justify-start items-start w-full lg:w-[40vw] lg:h-[35vh] px-6 py-5 overflow-y-scroll`}
         >
           <p className={`text-third font-light mb-3 -mt-3`}>
             {categories
@@ -65,9 +68,14 @@ const ProductDetails = ({
           </p>
           <p className={`font-bold`}>{isArabic ? nameAr : nameEn}</p>
           <p className={`my-10`}>{isArabic ? descriptionAr : descriptionEn}</p>
-          <p className={`text-gray-400`}>
-            {price} {isArabic ? "د.ك" : "KWD"}
-          </p>
+
+          <div className={`hFlex justify-between`}>
+            <p className={`text-gray-400`}>
+              {price} {isArabic ? "د.ك" : "KWD"}
+            </p>
+
+            <AddToCart meal_id={meal_id} />
+          </div>
         </div>
       </div>
     </div>
