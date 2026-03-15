@@ -46,7 +46,7 @@ const ProductsRankedByCategory = () => {
   }, [categories, meals]);
 
   // Sort the valid categorized meals by sort_order
-  const sortedProducts = useMemo(() => {
+  const sortedMeals = useMemo(() => {
     return categorizedProducts.sort((a, b) => a.sort_order - b.sort_order);
   }, [categorizedProducts]);
 
@@ -68,7 +68,7 @@ const ProductsRankedByCategory = () => {
         className={`sticky top-14 md:top-20 vFlex gap-2 py-2 bg-thirdLight mb-10 z-10`}
       >
         <div
-          className={`hFlex justify-start gap-2 p-1 w-[90%] lg:w-4/5 overflow-x-scroll invisible-scrollbar`}
+          className={`hFlex justify-start gap-2 p-1 w-full sm:w-[97%] lg:w-4/5 overflow-x-scroll invisible-scrollbar`}
         >
           {categories
             .filter((c) => nonEmptyCategories.includes(c.name_en))
@@ -87,18 +87,18 @@ const ProductsRankedByCategory = () => {
         </div>
       </div>
 
-      {sortedProducts.map((item, index) => (
+      {sortedMeals.map((meal, index) => (
         <div
-          id={item.sort_order.toString()}
+          id={meal.sort_order.toString()}
           key={index}
           className={`vFlex gap-4 px-3`}
         >
-          {item.link && (
+          {meal.link && (
             <div
-              className={`flex justify-start items-start w-4/5 md:w-160 lg:w-240 xl:w-260`}
+              className={`flex justify-start items-start w-full sm:w-[90%] md:w-full lg:w-240 xl:w-260`}
             >
               <Link
-                href={`/category/${item.link}`}
+                href={`/category/${meal.link}`}
                 locale={locale}
                 className={`text-primary text-2xl md:text-4xl font-extralight p-2 cursor-pointer hover:ps-3 border-b border-transparent
                   hover:text-third hover:border-b-third transition-all duration-300 ease-linear ${
@@ -107,15 +107,15 @@ const ProductsRankedByCategory = () => {
                       : "border-l-2 border-l-third"
                   }`}
               >
-                {isArabic ? item.categoryNameAr : item.categoryNameEn}
+                {isArabic ? meal.categoryNameAr : meal.categoryNameEn}
               </Link>
             </div>
           )}
 
           <div
-            className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 justify-center items-center gap-4 lg:gap-4 xl:gap-10`}
+            className={`grid grid-cols-2 md:grid-cols-3 justify-center items-center gap-y-4 gap-x-2 lg:gap-4 xl:gap-10 w-full lg:w-fit`}
           >
-            {item.meals.map((meal, index) => (
+            {meal.meals.map((meal, index) => (
               <Card
                 key={index}
                 meal_id={meal.id}
