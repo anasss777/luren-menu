@@ -30,6 +30,7 @@ const AddToCart = ({ meal_id }: Props) => {
     e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   ) => {
     e.stopPropagation();
+    e.preventDefault();
     setIsAdding(true);
 
     if (authedUser) {
@@ -51,6 +52,7 @@ const AddToCart = ({ meal_id }: Props) => {
     quantity: number,
   ) => {
     e.stopPropagation();
+    e.preventDefault();
     quantity > 0 ? setIsIncrementing(true) : setIsDecrementing(true);
 
     if (authedUser && currentItem) {
@@ -77,7 +79,7 @@ const AddToCart = ({ meal_id }: Props) => {
           <button
             disabled={isDecrementing || currentItem?.quantity <= 1}
             onClick={(e) => updateQuantity(e, -1)}
-            className={`w-fit h-fit p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear ${
+            className={`w-fit h-fit p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear touch-manipulation ${
               isDecrementing || currentItem?.quantity <= 1
                 ? "bg-primary/30 cursor-not-allowed"
                 : "bg-primary border-primary hover:bg-third hover:border-third"
@@ -91,7 +93,7 @@ const AddToCart = ({ meal_id }: Props) => {
           <button
             disabled={isIncrementing}
             onClick={(e) => updateQuantity(e, 1)}
-            className={`w-fit h-fit p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear ${
+            className={`w-fit h-fit p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear touch-manipulation ${
               isIncrementing
                 ? "bg-primary/30 cursor-not-allowed"
                 : "bg-primary border-primary hover:bg-third hover:border-third"
@@ -103,7 +105,7 @@ const AddToCart = ({ meal_id }: Props) => {
       ) : (
         <button
           onClick={(e) => handleAddToCart(e)}
-          className={`w-fit h-fit p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear ${
+          className={`w-fit h-fit p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear touch-manipulation ${
             isAdding
               ? "bg-primary/30 cursor-not-allowed"
               : "bg-primary border-primary hover:bg-third hover:border-third"

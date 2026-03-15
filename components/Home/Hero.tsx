@@ -35,7 +35,7 @@ const Hero = () => {
         />
 
         <div
-          className="flex flex-col justify-center items-center gap-10 h-full md:w-1/2 w-full px-5 md:px-0 py-10 md:py-0 dark:bg-darkBg
+          className="flex flex-col justify-center items-center gap-10 h-full md:w-1/2 w-full px-5 md:px-0 dark:bg-darkBg
         bg-gray-50 z-10"
         >
           <p className="text-3xl text-primary text-center">
