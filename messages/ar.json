@@ -71,7 +71,9 @@
     "verifyPhone": "إطلب رمز تأكيد رقم الهاتف",
     "resendAfter": "يمكنك إعادة الإرسال بعد: ",
     "phoneError": "يوجد خطأ في الرقم",
-    "isPhoneKuwaiti": "تأكد من أن الرقم كويتي"
+    "isPhoneKuwaiti": "تأكد من أن الرقم كويتي",
+    "signInRequired": "تسجيل الدخول مطلوب",
+    "pleaseSignIn": "يرجى تسجيل الدخول لإضافة عناصر إلى السلة"
   },
   "profile": {
     "manageWebsite": "إدارة الموقع",

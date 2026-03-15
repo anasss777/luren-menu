@@ -71,7 +71,9 @@
     "verifyPhone": "Request phone verification code",
     "resendAfter": "You can resend after: ",
     "phoneError": "Incorrect phone number",
-    "isPhoneKuwaiti": "Make sure that the phone number is Kuwaiti"
+    "isPhoneKuwaiti": "Make sure that the phone number is Kuwaiti",
+    "signInRequired": "Sign in required",
+    "pleaseSignIn": "Please sign in to add items to cart"
   },
   "profile": {
     "manageWebsite": "Manage Website",

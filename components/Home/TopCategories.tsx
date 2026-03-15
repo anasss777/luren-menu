@@ -25,7 +25,7 @@ const TopCategories = () => {
   ];
 
   return (
-    <div className="vFlex gap-16 h-full md:h-screen pb-20 sm:pb-0 sm:px-20 md:px-10 lg:px-32">
+    <div className="vFlex gap-16 h-full md:h-screen pb-40 sm:pb-0 sm:px-20 md:px-10 lg:px-32">
       <p className="text-third text-2xl md:text-4xl font-bold">
         {t("exploreMenu")}
       </p>

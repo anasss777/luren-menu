@@ -10,12 +10,16 @@ import { createCart, updateCart } from "@/utils/cart";
 import { getCurrentDateTime } from "@/utils/common";
 import { useAuthContext } from "@/context/AuthContext";
 import { useMenu } from "@/context/MenuContext";
+import { Button, Modal } from "@heroui/react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
 
 type Props = {
   meal_id: number;
 };
 
 const AddToCart = ({ meal_id }: Props) => {
+  const t = useTranslations("signUp");
   const { authedUser } = useAuthContext();
   const { cartItems, refreshUserCartItems } = useMenu();
   const [isAdding, setIsAdding] = useState(false);
@@ -65,6 +69,53 @@ const AddToCart = ({ meal_id }: Props) => {
     }
     quantity > 0 ? setIsIncrementing(false) : setIsDecrementing(false);
   };
+
+  if (!authedUser) {
+    return (
+      <Modal key="blur">
+        <Button
+          onClick={(e) => e.stopPropagation()}
+          className={`w-5.5 h-5.5 p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear touch-manipulation ${
+            isAdding
+              ? "bg-primary/30 cursor-not-allowed"
+              : "bg-primary border-primary hover:bg-third hover:border-third"
+          }`}
+        >
+          <span>{isAdding ? svgLoadingWhiteSmall : svgAddSmall}</span>
+        </Button>
+
+        <Modal.Backdrop variant="blur">
+          <Modal.Container>
+            <Modal.Dialog className="sm:max-w-90">
+              <Modal.CloseTrigger />
+
+              <Modal.Header>
+                <Modal.Heading
+                  className={`text-primary text-xl font-bold text-center mt-4`}
+                >
+                  {t("signInRequired")}
+                </Modal.Heading>
+              </Modal.Header>
+
+              <Modal.Body className={`mt-5 mb-2 overflow-hidden mx-auto`}>
+                <p>{t("pleaseSignIn")}</p>
+              </Modal.Body>
+
+              <Modal.Footer className={`mx-auto`}>
+                <Link
+                  onClick={(e) => e.stopPropagation()}
+                  href={`/sign-in`}
+                  className={`btn bg-third`}
+                >
+                  {t("signIn")}
+                </Link>
+              </Modal.Footer>
+            </Modal.Dialog>
+          </Modal.Container>
+        </Modal.Backdrop>
+      </Modal>
+    );
+  }
 
   if (!cartItems || meal_id === -1) {
     return <span></span>;
