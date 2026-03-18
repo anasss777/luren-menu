@@ -3,10 +3,11 @@
 import React, { useState } from "react";
 import {
   svgAddSmall,
+  svgDeleteWhite,
   svgLoadingWhiteSmall,
   svgSubtractSmall,
 } from "../svgPaths";
-import { createCart, updateCart } from "@/utils/cart";
+import { createCart, deleteCartItem, updateCart } from "@/utils/cart";
 import { getCurrentDateTime } from "@/utils/common";
 import { useAuthContext } from "@/context/AuthContext";
 import { useMenu } from "@/context/MenuContext";
@@ -16,15 +17,18 @@ import { Link } from "@/i18n/routing";
 
 type Props = {
   meal_id: number;
+  cart_id?: number;
+  isCartPage?: boolean;
 };
 
-const AddToCart = ({ meal_id }: Props) => {
+const AddToCart = ({ meal_id, cart_id, isCartPage }: Props) => {
   const t = useTranslations("signUp");
   const { authedUser } = useAuthContext();
   const { cartItems, refreshUserCartItems } = useMenu();
   const [isAdding, setIsAdding] = useState(false);
   const [isDecrementing, setIsDecrementing] = useState(false);
   const [isIncrementing, setIsIncrementing] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const currentItem = cartItems.find(
     (cartItem) => cartItem.meal_id === meal_id,
@@ -70,6 +74,16 @@ const AddToCart = ({ meal_id }: Props) => {
     quantity > 0 ? setIsIncrementing(false) : setIsDecrementing(false);
   };
 
+  const handleDeleteCart = async () => {
+    setIsDeleting(true);
+    if (cart_id && authedUser) {
+      await deleteCartItem(cart_id, authedUser?.auth_id).then(
+        async () => await refreshUserCartItems(),
+      );
+    }
+    setIsDeleting(false);
+  };
+
   if (!authedUser) {
     return (
       <Modal key="blur">
@@ -85,7 +99,7 @@ const AddToCart = ({ meal_id }: Props) => {
         </Button>
 
         <Modal.Backdrop variant="blur">
-          <Modal.Container>
+          <Modal.Container placement="center">
             <Modal.Dialog className="sm:max-w-90">
               <Modal.CloseTrigger />
 
@@ -127,17 +141,31 @@ const AddToCart = ({ meal_id }: Props) => {
         <div
           className={`hFlex gap-2 rounded-3xl border border-third/50 bg-third/5 py-px px-0.5`}
         >
-          <button
-            disabled={isDecrementing || currentItem?.quantity <= 1}
-            onClick={(e) => updateQuantity(e, -1)}
-            className={`w-fit h-fit p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear touch-manipulation ${
-              isDecrementing || currentItem?.quantity <= 1
-                ? "bg-primary/30 cursor-not-allowed"
-                : "bg-primary border-primary hover:bg-third hover:border-third"
-            }`}
-          >
-            {isDecrementing ? svgLoadingWhiteSmall : svgSubtractSmall}
-          </button>
+          {isCartPage && currentItem?.quantity <= 1 ? (
+            <button
+              disabled={isDeleting}
+              onClick={handleDeleteCart}
+              className={`w-fit h-fit p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear touch-manipulation ${
+                isDeleting
+                  ? "bg-red-600/30 cursor-not-allowed"
+                  : "bg-red-600 border-red-600 hover:bg-red-600/80 hover:border-red-600/80"
+              }`}
+            >
+              {isDeleting ? svgLoadingWhiteSmall : svgDeleteWhite}
+            </button>
+          ) : (
+            <button
+              disabled={isDecrementing || currentItem?.quantity <= 1}
+              onClick={(e) => updateQuantity(e, -1)}
+              className={`w-fit h-fit p-1 rounded-full gap-2 cursor-pointer transition-all duration-300 ease-linear touch-manipulation ${
+                isDecrementing || currentItem?.quantity <= 1
+                  ? "bg-primary/30 cursor-not-allowed"
+                  : "bg-primary border-primary hover:bg-third hover:border-third"
+              }`}
+            >
+              {isDecrementing ? svgLoadingWhiteSmall : svgSubtractSmall}
+            </button>
+          )}
 
           <p className={`text-third font-bold`}>{currentItem?.quantity}</p>
 

@@ -2,10 +2,8 @@
 
 import { useAuthContext } from "@/context/AuthContext";
 import { Link } from "@/i18n/routing";
-import Image from "next/image";
 import { useParams, usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "use-intl";
-import { svgBigUser } from "../svgPaths";
 import ProfileImage from "./ProfileImage";
 
 const ProfileSidebar = () => {
@@ -37,10 +35,10 @@ const ProfileSidebar = () => {
   })();
 
   return (
-    <div className={`vFlex justify-start gap-4 h-full w-full md:w-1/5`}>
-      <div
-        className={`vFlex p-2 border border-gray-200 bg-white rounded-full shadow-Card2 shadow-gray-200/70`}
-      >
+    <div
+      className={`vFlex justify-start gap-4 h-fit w-full md:w-1/5 md:sticky md:top-22`}
+    >
+      <div className={`vFlex p-2`}>
         <ProfileImage />
 
         <p className={`text-primary text-lg font-medium text-center uppercase`}>

@@ -3,6 +3,7 @@ import { AddCartPayload } from "@/types/cart";
 
 const API_URL = "https://luren-api.vercel.app/carts";
 
+// Get cart items by user ID
 export const getCartItemsByUserId = async (id: number, auth_id: string) => {
   const token = await firebase.auth().currentUser?.getIdToken();
 
@@ -26,6 +27,7 @@ export const getCartItemsByUserId = async (id: number, auth_id: string) => {
   return data;
 };
 
+// Create a cart item
 export const createCart = async (cart: AddCartPayload) => {
   const token = await firebase.auth().currentUser?.getIdToken();
 
@@ -47,6 +49,7 @@ export const createCart = async (cart: AddCartPayload) => {
   return data;
 };
 
+// Update a cart item
 export const updateCart = async (
   id: number,
   cart: {
@@ -72,4 +75,23 @@ export const updateCart = async (
   }
 
   return data;
+};
+
+// Delete a cart item
+export const deleteCartItem = async (
+  id: number,
+  auth_id: string,
+): Promise<{ message: string }> => {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(`${API_URL}/id/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ auth_id }),
+  });
+  if (!res.ok) throw new Error("Failed to delete cart item");
+  return res.json();
 };

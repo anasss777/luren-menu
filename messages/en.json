@@ -108,7 +108,24 @@
     "finalDelete": "Profile picture will be deleted permanently",
     "delete": "Delete",
     "imageDeleted": "Profile picture deleted successfully",
-    "saving": "Saving"
+    "saving": "Saving",
+    "checkOut": "Check Out",
+    "totalPrice": "Total Price",
+    "proceed": "Proceed",
+    "changeAddress": "Change Address",
+    "saveAddressOnce": "Only for this order",
+    "delivery": "Delivery",
+    "pickup": "Pick Up",
+    "NoPayAtDoor": "Pay on delivery is currently unavailable",
+    "deliveryMethod": "Delivery Method",
+    "paymentMethod": "Payment Method",
+    "paymentOptions": "Payment Options",
+    "cash": "Cash",
+    "creditCard": "Card",
+    "orderCreated": "✅ Order created successfully!",
+    "orderFailed": "❌ Something went wrong. Please try again later",
+    "cartEmpty": "Your cart is empty",
+    "shop": "Explore our diverse menu"
   },
   "admin": {
     "Description": "Welcome to Luren Restaurant, where we offer you a unique and diverse dining experience. Discover our comprehensive menu that includes delicious breakfast dishes, a variety of appetizers, fresh salads, and flavorful soups. In addition, we offer delicious pizzas and baked goods, main courses that suit all tastes, and special desserts to complete your meal. Don’t miss out on trying our cold drinks and refreshing beverages, cold and hot coffee, as well as fresh sandwiches. At Luren Restaurant, we provide you with an unforgettable experience with our distinctive dishes and excellent service.",
@@ -167,5 +184,24 @@
     "ordering": "Ordering",
     "setting": "Setting",
     "noProductForCategory": "No products found under category:"
+  },
+  "ordersPage": {
+    "title": "Luren",
+    "description": "Luren",
+    "thankYou": "Thank you for your purchase from Luren",
+    "orderNumber": "Your order number: ",
+    "orderNotFound": "No order found with the number: ",
+    "orderSummary": "Order Summary",
+    "totalPrice": "Total Price:",
+    "backHome": "Back to home",
+    "goToOrdersPage": "Go to orders page",
+    "failure": "Payment unsuccessful. Order not placed.",
+    "failedOrder": "Please try again or contact our support team for assistance.",
+    "incompletePayment": "Payment Incomplete",
+    "incompletePayment2": "Unfortunately, your payment wasn’t completed, and your order hasn’t been processed.",
+    "incompletePayment3": "Please try again or choose a different payment method.",
+    "paymentLink": "Payment Link",
+    "incompletePayment4": "If you believe this is an error or need help, contact our support team",
+    "phones": "Contact Numbers:"
   }
 }

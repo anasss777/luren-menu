@@ -1,0 +1,61 @@
+import firebase from "@/firebase";
+import { OrderItem } from "@/types/orderItems";
+import { CreateOrderPayload, FullOrder, Order } from "@/types/orders";
+
+const API_URL_ORDERS = "https://luren-api.vercel.app/orders";
+const API_URL_ORDER_ITEMS = "https://luren-api.vercel.app/order_items";
+
+// Get order by order's number
+export async function getOrdersByOrderNumber(
+  orderNumber: string,
+  auth_id: string,
+): Promise<FullOrder[]> {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(`${API_URL_ORDERS}/order_number/${orderNumber}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ auth_id }),
+  });
+  if (!res.ok) throw new Error("Failed to fetch orders by order number");
+  return res.json();
+}
+
+// Create new order
+export async function createOrder(order: CreateOrderPayload): Promise<Order> {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(API_URL_ORDERS, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(order),
+  });
+  if (!res.ok) throw new Error("Failed to create order");
+  return res.json();
+}
+
+// Create a new order item
+export const createOrderItem = async (
+  item: Omit<OrderItem, "id" | "updated_at">,
+  auth_id: string,
+  customer_id: number,
+): Promise<OrderItem> => {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(API_URL_ORDER_ITEMS, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ ...item, auth_id, customer_id }),
+  });
+  if (!res.ok) throw new Error("Failed to create order item");
+  return res.json();
+};

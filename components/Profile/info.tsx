@@ -3,21 +3,45 @@
 import { useAuthContext } from "@/context/AuthContext";
 import { useLocale, useTranslations } from "next-intl";
 import Heading from "../Common/Heading";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
+import { useParams } from "next/navigation";
+import Loading from "../Common/Loading";
 
 type Props = {
   setIsEditing: (value: React.SetStateAction<boolean>) => void;
 };
 
 const ProfileInfo = ({ setIsEditing }: Props) => {
+  const { profile } = useParams();
+  const parsedProfile = profile as string;
   const t = useTranslations("profile");
-  const { authedUser } = useAuthContext();
-  const locale = useLocale();
+  const { authedUser, user, isUserLoading } = useAuthContext();
   const router = useRouter();
 
+  if (!isUserLoading && !user) {
+    router.push("/sign-in");
+  }
+
   if (!authedUser) {
-    router.push(`/${locale}/sign-in`);
+    router.push("/sign-in");
     return;
+  }
+
+  if (
+    !isUserLoading &&
+    parsedProfile.toLocaleLowerCase() !==
+      authedUser?.username.toLocaleLowerCase()
+  ) {
+    router.push(`/${authedUser?.username}/profile`);
+  }
+
+  if (isUserLoading) {
+    return (
+      <div className={`vFlex justify-start gap-10 h-full w-[95%] md:w-3/4`}>
+        <Heading title={t("profile")} />
+        <Loading style="" />
+      </div>
+    );
   }
 
   return (

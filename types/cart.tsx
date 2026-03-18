@@ -17,6 +17,8 @@ export type CartItem = {
   meal_name_en: string;
   meal_description_ar: string;
   meal_description_en: string;
+  price: number;
+  photo: string;
   meal_categories_ar: string;
   meal_categories_en: string;
   quantity: number;

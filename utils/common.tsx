@@ -97,3 +97,19 @@ export const compressImage = async (file: File): Promise<File> => {
     );
   });
 };
+
+export const slugify = (term: string) => {
+  return term.toLocaleLowerCase().split(" ").join("-");
+};
+
+export const getOrderNumber = (): string => {
+  // Get the current Unix timestamp in seconds
+  const timestamp = Math.floor(Date.now() / 1000);
+
+  // Convert the timestamp to base36 (0–9 + A–Z)
+  const base36 = timestamp.toString(36).toUpperCase();
+  const random = Math.random().toString(36).substring(2, 4).toUpperCase(); // 2 random chars
+
+  // Add the prefix 'O'
+  return `O${base36}${random}`;
+};

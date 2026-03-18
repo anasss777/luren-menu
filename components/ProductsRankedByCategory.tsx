@@ -60,7 +60,7 @@ const ProductsRankedByCategory = () => {
 
   return (
     <div className={`vFlex gap-4 lg:gap-10`}>
-      <p className="text-third text-2xl md:text-4xl font-bold">
+      <p id="categories" className="text-third text-2xl md:text-4xl font-bold">
         {t("allCategories")}
       </p>
 

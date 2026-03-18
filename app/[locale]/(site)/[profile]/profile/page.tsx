@@ -28,7 +28,7 @@ const ProfilePage = () => {
 
   return (
     <div
-      className={`vFlex md:hFlex justify-start py-4 px-2 gap-4 h-fit md:h-screen`}
+      className={`vFlex md:hFlex justify-start items-start! py-4 px-2 gap-4 h-fit md:h-full md:min-h-screen`}
     >
       <ProfileSidebar />
 

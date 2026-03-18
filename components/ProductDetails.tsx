@@ -39,7 +39,7 @@ const ProductDetails = ({
         w-fit mx-auto`}
     >
       <button
-        className={`absolute top-0 lg:right-10 -right-3 z-10 bg-[#ff0000] rounded-full w-7.5 h-7.5`}
+        className={`absolute top-0 lg:right-10 -right-3 z-10 bg-[#ff0000] rounded-full w-7.5 h-7.5 cursor-pointer`}
         onClick={() => setOpenImage(!openImage)}
       >
         {svgClose}
@@ -69,7 +69,7 @@ const ProductDetails = ({
           <p className={`font-bold`}>{isArabic ? nameAr : nameEn}</p>
           <p className={`my-10`}>{isArabic ? descriptionAr : descriptionEn}</p>
 
-          <div className={`hFlex justify-between`}>
+          <div className={`hFlex lg:justify-start justify-between gap-8`}>
             <p className={`text-gray-400`}>
               {price} {isArabic ? "د.ك" : "KWD"}
             </p>

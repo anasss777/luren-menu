@@ -26,7 +26,7 @@ const Account = () => {
   if (!authedUser) {
     return (
       <div
-        className={`group relative hidden lg:block lg:hover:contrast-110 contrast-95 py-1 ${
+        className={`group relative hidden lg:block lg:hover:contrast-110 contrast-95 py-1 cursor-pointer ${
           locale === "ar" && "rtl"
         }`}
       >
@@ -64,7 +64,7 @@ const Account = () => {
   return (
     <div className="hidden justify-end pr-16 lg:flex lg:pr-0">
       <div
-        className={`group relative hidden lg:block py-1 ${
+        className={`group relative hidden lg:block py-1 cursor-pointer ${
           locale === "ar" && "rtl"
         }`}
       >
