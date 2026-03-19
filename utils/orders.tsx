@@ -24,6 +24,25 @@ export async function getOrdersByOrderNumber(
   return res.json();
 }
 
+// Get order by username
+export async function getOrdersByUsername(
+  username: string,
+  auth_id: string,
+): Promise<FullOrder[]> {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(`${API_URL_ORDERS}/username/${username}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ auth_id }),
+  });
+  if (!res.ok) throw new Error("Failed to fetch orders by username");
+  return res.json();
+}
+
 // Create new order
 export async function createOrder(order: CreateOrderPayload): Promise<Order> {
   const token = await firebase.auth().currentUser?.getIdToken();

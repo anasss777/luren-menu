@@ -65,7 +65,7 @@ const Cart = () => {
         <div className={`vFlex w-fit`}>
           <span className="scale-75 md:scale-100!">{svgEmptyCartBig}</span>
 
-          <p className={`text-3xl opacity-60 font-extralight`}>
+          <p className={`text-3xl text-gray-400 font-extralight`}>
             {t("cartEmpty")}
           </p>
         </div>
@@ -94,10 +94,14 @@ const Cart = () => {
         <p className={`text-primary font-bold`}>
           {t("totalPrice")}:{" "}
           <span className={`text-third`}>
-            {cartItems.reduce(
-              (total, item) =>
-                total + Number(item.price) * Number(item.quantity),
-              0,
+            {Number(
+              cartItems
+                .reduce(
+                  (total, item) =>
+                    total + Number(item.price) * Number(item.quantity),
+                  0,
+                )
+                .toFixed(3),
             )}
           </span>
           <span className={`text-[10px] text-gray-400 font-bold`}>

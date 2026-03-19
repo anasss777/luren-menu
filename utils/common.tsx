@@ -1,3 +1,5 @@
+import { FullOrder } from "@/types/orders";
+
 export const convertToKebabCase = (str: string): string => {
   return str
     .trim() // Remove any leading or trailing spaces
@@ -113,3 +115,29 @@ export const getOrderNumber = (): string => {
   // Add the prefix 'O'
   return `O${base36}${random}`;
 };
+
+export function groupByOrderNumber(orderItems: FullOrder[]) {
+  const grouped: { [key: string]: FullOrder[] } = {};
+
+  for (const item of orderItems) {
+    if (!grouped[item.order_number]) {
+      grouped[item.order_number] = [];
+    }
+    grouped[item.order_number].push(item);
+  }
+
+  const groupedArray = Object.entries(grouped).map(([orderId, items]) => {
+    // Sort each group by created_at (latest first)
+    const sortedItems = items.sort(
+      (a, b) =>
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    );
+
+    return {
+      orderId: orderId,
+      orderItem: sortedItems,
+    };
+  });
+
+  return groupedArray;
+}

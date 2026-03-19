@@ -27,11 +27,15 @@ const CheckOut = () => {
     useState<InitiatePaymentRes>();
   const [cardTypeId, setCardTypeId] = useState(-1);
   const [address, setAddress] = useState("");
-  const totalAmount = cartItems.reduce(
-    (total, item) => total + Number(item.price) * Number(item.quantity),
-    0,
+  const totalAmount = Number(
+    cartItems
+      .reduce(
+        (total, item) => total + Number(item.price) * Number(item.quantity),
+        0,
+      )
+      .toFixed(3),
   );
-  const [deliveryMethod, setDeliveryMethod] = useState("");
+  const [deliveryMethod, setDeliveryMethod] = useState("delivery");
   const [isCreatingOrder, setIsCreatingOrder] = useState(false);
   const router = useRouter();
 
@@ -51,9 +55,9 @@ const CheckOut = () => {
     setAddress(value);
   };
 
-  const handleSetDeliveryMethod = (value: string) => {
-    setDeliveryMethod(value);
-  };
+  // const handleSetDeliveryMethod = (value: string) => {
+  //   setDeliveryMethod(value);
+  // };
 
   const handleCreateOrder = async () => {
     setIsCreatingOrder(true);
@@ -183,10 +187,10 @@ const CheckOut = () => {
 
             <Modal.Body className={`vFlex justify-start gap-2`}>
               <CheckOutAddress handleSetAddress={handleSetAddress} />
-              <DeliveryMethod
+              {/* <DeliveryMethod
                 paymentOptions={paymentOptions}
                 handleSetDeliveryMethod={handleSetDeliveryMethod}
-              />
+              /> */}
               <PaymentMethod
                 handleSetPaymentOptions={handleSetPaymentOptions}
                 handleSetInitiatePaymentRes={handleSetInitiatePaymentRes}

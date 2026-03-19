@@ -102,63 +102,63 @@ const InProgressOrder = ({ orders }: Props) => {
 
       {/* Order Summary */}
       <div
-        className={`vFlex justify-start items-start bg-white dark:bg-white/5 pt-2 w-full sm:w-[80%] lg:w-[70%] xl:w-[60%]
-              rounded-xl border border-gray-200 dark:border-gray-500/50 text-start h-110 overflow-y-scroll`}
+        className={`vFlex justify-between items-start bg-white dark:bg-white/5 pt-2 w-full sm:w-[80%] lg:w-[70%] xl:w-[60%]
+        rounded-xl border border-gray-200 dark:border-gray-500/50 text-start`}
       >
         <p className={`text-primary text-xl font-light ps-3`}>
           {t("orderSummary")}
         </p>
 
-        {orders.map((order, index) => (
-          <div
-            key={index}
-            className={`vFlex sm:hFlex md:vFlex xl:hFlex xl:justify-between! gap-2 text-xs md:text-base border-b border-gray-200
-                  dark:border-gray-500/50 last:border-none p-3`}
-          >
-            {/* Photo and name */}
+        <div className={`vFlex justify-start h-90 overflow-y-scroll`}>
+          {orders.map((order, index) => (
             <div
-              className={`hFlex sm:justify-between md:justify-center xl:justify-between gap-2 w-[95%] xl:w-fit xl:min-w-96`}
+              key={index}
+              className={`vFlex sm:hFlex md:vFlex xl:hFlex xl:justify-between! gap-2 text-xs md:text-base border-b border-gray-200
+              dark:border-gray-500/50 last:border-none p-3`}
             >
-              <div className={`w-14`}>
-                <Image
-                  src={
-                    order.photo && order.photo.startsWith("http")
-                      ? order.photo
-                      : "/images/demo"
-                  }
-                  alt={order.meal_name_en}
-                  height={500}
-                  width={500}
-                  className={`object-cover h-12.5 w-12.5 rounded-lg`}
-                />
-              </div>
-
-              <p
-                className={`hFlex justify-start text-gray-400 text-start py-3`}
+              {/* Photo and name */}
+              <div
+                className={`hFlex sm:justify-between md:justify-center xl:justify-between gap-2 w-[95%] xl:w-fit xl:min-w-96`}
               >
-                {isArabic ? order.meal_name_ar : order.meal_name_en}
-              </p>
-            </div>
+                <div className={`w-14`}>
+                  <Image
+                    src={
+                      order.photo && order.photo.startsWith("http")
+                        ? order.photo
+                        : "/images/demo"
+                    }
+                    alt={order.meal_name_en}
+                    height={500}
+                    width={500}
+                    className={`object-cover h-12.5 w-12.5 rounded-lg`}
+                  />
+                </div>
 
-            {/* price */}
-            <div
-              className={`vFlex sm:hFlex md:vFlex lg:hFlex xl:justify-end! gap-4 text-gray-400 font-light mb-2 sm:w-fit xl:w-full`}
-            >
-              <div className={`hFlex gap-1 justify-end w-fit`}>
-                <p className={`w-fit ps-2 whitespace-nowrap`}>
-                  {order.meal_price}
-                  {isArabic ? "د.ك" : "K.D"}
+                <p
+                  className={`hFlex justify-start text-gray-400 text-start py-3`}
+                >
+                  {isArabic ? order.meal_name_ar : order.meal_name_en}
                 </p>
               </div>
+
+              {/* price */}
+              <p className={`text-primary`}>
+                <span className={`text-third`}>{order.meal_price}</span>
+                <span className={`text-[10px] text-gray-400 font-bold`}>
+                  {isArabic ? "د.ك" : "K.D"}
+                </span>
+              </p>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
 
         <p
-          className={`hFlex justify-end items-baseline gap-px text-third sticky bottom-0 bg-white p-4`}
+          className={`hFlex justify-end items-baseline gap-px sticky bottom-0 bg-white p-4`}
         >
           <span className={`text-primary`}>{t("totalPrice")} </span>
-          <span>{orders[0].order_price}</span>
+          <span className={`text-third font-bold`}>
+            {orders[0].order_price}
+          </span>
           <span className={`text-[10px] text-gray-400 font-bold`}>
             {isArabic ? "د.ك" : "K.D"}
           </span>
