@@ -18,6 +18,7 @@ import { useTheme } from "next-themes";
 import { deleteProfileImage, updateProfileImage } from "@/utils/profile";
 import { useAuthContext } from "@/context/AuthContext";
 import { compressImage } from "@/utils/common";
+import LoadingCard from "../Common/LoadingCard";
 
 const ProfileImage = () => {
   const { authedUser, user, refreshUser, isUserLoading } = useAuthContext();
@@ -109,19 +110,11 @@ const ProfileImage = () => {
   };
 
   if (isUserLoading) {
-    return (
-      <div className="flex flex-col justify-center items-center gap-5 h-24 sm:h-40 md:h-32 w-full">
-        <span className={`h-fit`}>{svgProfileMobile}</span>{" "}
-      </div>
-    );
+    return <LoadingCard style={`h-20 w-20 rounded-full`} />;
   }
 
   if (!authedUser) {
-    return (
-      <div className="flex justify-center items-center h-24 sm:h-40 md:h-32 w-full">
-        <span className={`h-fit`}>{svgProfileMobile}</span>
-      </div>
-    );
+    return <LoadingCard style={`h-20 w-20 rounded-full`} />;
   }
 
   return (

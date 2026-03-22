@@ -5,6 +5,7 @@ import { Link } from "@/i18n/routing";
 import { useParams, usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "use-intl";
 import ProfileImage from "./ProfileImage";
+import LoadingCard from "../Common/LoadingCard";
 
 const ProfileSidebar = () => {
   const { profile } = useParams();
@@ -14,7 +15,7 @@ const ProfileSidebar = () => {
   const t = useTranslations("profile");
   const locale = useLocale();
 
-  const { authedUser } = useAuthContext();
+  const { authedUser, isUserLoading } = useAuthContext();
 
   const rawSections = [
     { id: 0, name: t("overview"), pageURL: `/${profile}` },
@@ -35,6 +36,21 @@ const ProfileSidebar = () => {
       ...rawSections.slice(index + 1),
     ];
   })();
+
+  if (isUserLoading) {
+    return (
+      <div
+        className={`vFlex justify-start gap-4 h-fit w-full md:w-1/5 md:sticky md:top-22`}
+      >
+        <div className={`vFlex gap-2 p-2`}>
+          <ProfileImage />
+
+          <LoadingCard style={`h-6 w-32`} />
+          <LoadingCard style={`h-4 w-16`} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

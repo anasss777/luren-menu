@@ -96,20 +96,45 @@ const SuccessfulOrder = ({ orders }: Props) => {
                   />
                 </div>
 
-                <p
-                  className={`hFlex justify-start text-gray-400 text-start py-3`}
-                >
-                  {isArabic ? order.meal_name_ar : order.meal_name_en}
-                </p>
-              </div>
+                <div className={`vFlex justify-start items-start`}>
+                  {/* Product Category */}
+                  <div className={`hFlex w-fit gap-1 text-gray-400 text-xs`}>
+                    {isArabic
+                      ? order.meal_categories_ar
+                      : order.meal_categories_en}
+                  </div>
 
-              {/* price */}
-              <p className={`flex items-baseline justify-end text-primary`}>
-                <span className={`text-third`}>{order.meal_price}</span>
-                <span className={`text-[10px] text-gray-400 font-bold`}>
-                  {isArabic ? "د.ك" : "K.D"}
-                </span>
-              </p>
+                  <p
+                    className={`hFlex justify-start gap-1 font-bold text-primary`}
+                  >
+                    <span className={`text-sm sm:text-xl text-start`}>
+                      {isArabic ? order.meal_name_ar : order.meal_name_en}
+                    </span>
+                  </p>
+
+                  <div className={`hFlex items-baseline gap-1 w-fit!`}>
+                    <p
+                      className={`text-[10px] whitespace-nowrap text-gray-400`}
+                    >
+                      {order.quantity} x {order.meal_price}
+                    </p>
+
+                    {/* price */}
+                    <p className={`font-bold`}>
+                      <span className={`text-third pe-px`}>
+                        {Number(
+                          (
+                            Number(order.meal_price) * Number(order.quantity)
+                          ).toFixed(3),
+                        )}
+                      </span>
+                      <span className={`text-[10px] text-gray-400`}>
+                        {isArabic ? "د.ك" : "K.D"}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           ))}
         </div>

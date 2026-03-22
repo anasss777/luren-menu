@@ -248,56 +248,6 @@ const Orders = () => {
                       {isArabic ? "د.ك" : "K.D"}
                     </span>
                   </p>
-
-                  {/* Payment */}
-                  {/* <div
-                    className={`min-[450px]:hFlex vFlex flex-wrap items-start! min-[450px]:items-center! justify-start! gap-2 w-fit!`}
-                  >
-                    <p className={`text-xs font-light`}>
-                      <span
-                        className={`dark:text-white text-primary font-medium`}
-                      >
-                        {t("paymentMethod")}
-                        {": "}
-                      </span>
-                      {orderFirstItem.payment_method === "cash"
-                        ? t("cash")
-                        : orderFirstItem.payment_method === "KNET"
-                          ? t("knet")
-                          : orderFirstItem.payment_method === "deema"
-                            ? "Deema"
-                            : t("visaOrMaster")}
-                    </p>
-                    <PaymentStatus groupedOrder={groupedOrder} />
-                  </div> */}
-
-                  {/* Delivery */}
-                  {/* <div
-                    className={`min-[450px]:hFlex vFlex flex-wrap items-start! min-[450px]:items-center! justify-start! gap-2 w-fit!`}
-                  >
-                    <p className={`text-xs font-light`}>
-                      <span
-                        className={`dark:text-white text-primary font-medium`}
-                      >
-                        {t("deliveryMethod")}
-                        {": "}
-                      </span>
-                      {orderFirstItem.delivery_method === "pickup"
-                        ? t("pickup")
-                        : t("delivery")}
-                    </p>
-                    <p
-                      className={`h-fit w-fit px-2 p-1 text-xs rounded-full border ${deliveryStatusClasses[deliveryStatus]}`}
-                    >
-                      {deliveryStatus === "pending"
-                        ? t("pending")
-                        : deliveryStatus === "on_the_way"
-                          ? t("onTheWay")
-                          : deliveryStatus === "received"
-                            ? t("received")
-                            : t("canceled")}
-                    </p>
-                  </div> */}
                 </div>
               </div>
 
