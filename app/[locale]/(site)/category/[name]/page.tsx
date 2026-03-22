@@ -77,7 +77,7 @@ const DynamicCategoryPage = () => {
         </p>
 
         {/* Search Bar */}
-        <div className="hFlex">
+        <div className="hFlex ps-10">
           <input
             type="text"
             onChange={handleSearchChange}

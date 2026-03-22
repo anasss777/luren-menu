@@ -26,7 +26,8 @@
     "coldCaffeine": "Cold Caffeine",
     "mainCourse": "Main Course",
     "desserts": "Desserts",
-    "allCategories": "All Categories"
+    "allCategories": "All Categories",
+    "searchProducts": "Search..."
   },
   "footer": {
     "email": "Email",
@@ -213,7 +214,7 @@
     "title": "Luren",
     "description": "Luren",
     "thankYou": "Thank you for your purchase from Luren",
-    "orderNumber": "Your order number: ",
+    "orderNumber": "Order Number",
     "orderNotFound": "No order found with the number: ",
     "orderSummary": "Order Summary",
     "totalPrice": "Total Price:",
@@ -226,6 +227,18 @@
     "incompletePayment3": "Please try again or choose a different payment method.",
     "paymentLink": "Payment Link",
     "incompletePayment4": "If you believe this is an error or need help, contact our support team",
-    "phones": "Contact Numbers:"
+    "phones": "Contact Numbers:",
+    "orderDetails": "Order Details",
+    "address": "Address",
+    "paymentMethod": "Payment Method",
+    "cashOnDelivery": "Cash on delivery",
+    "knet": "Knet",
+    "vORm": "Visa/Mastercard",
+    "status": "Status",
+    "delivered": "Delivered",
+    "shipped": "Shipping",
+    "approved": "Preparing",
+    "created": "Ordered",
+    "canceled": "أُلغي"
   }
 }

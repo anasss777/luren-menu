@@ -25,7 +25,9 @@ const ProfileSidebar = () => {
 
   const sections = (() => {
     const current = currentPage.replace(`/${locale}`, "");
-    const index = rawSections.findIndex((s) => s.pageURL === current);
+    const index = rawSections.findIndex(
+      (s) => s.pageURL === current.split("/", 3).join("/"),
+    );
     if (index === -1) return rawSections;
     return [
       rawSections[index],
@@ -65,7 +67,8 @@ const ProfileSidebar = () => {
               className={`pb-px md:py-2 md:px-4 lg:py-2 lg:px-5 md:rounded-xl cursor-pointer text-sm lg:text-base transition-all duration-300
               ease-linear whitespace-nowrap mx-2 my-0.5
               ${
-                currentPage === `/${locale}${section.pageURL}`
+                currentPage.split("/", 4).join("/") ===
+                `/${locale}${section.pageURL}`
                   ? `text-third md:text-white md:bg-third! border-b-3 border-b-third md:border-none shadow-xl scale-[1.03]
                   dark:shadow-Card2Dark bg-gray-50 dark:bg-darkBg`
                   : "text-gray-400 hover:md:bg-third/50 hover:md:text-white/50 hover:md:shadow-lg hover:md:scale-[1.01]"

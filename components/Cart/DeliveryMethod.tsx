@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { svgDelivery, svgDeliveryMethod, svgStore } from "../svgPaths";
+import { svgDelivery, svgDeliveryMethod, svgStore, white } from "../svgPaths";
 import { useEffect, useState } from "react";
 
 type Props = {
@@ -83,7 +83,7 @@ const DeliveryMethod = ({ paymentOptions, handleSetDeliveryMethod }: Props) => {
                 : "bg-yellow-400/40"
             }`}
           >
-            {svgDelivery}
+            {svgDelivery(40, 40, white)}
           </span>
           <p>{t("delivery")}</p>
 

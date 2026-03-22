@@ -26,7 +26,8 @@
     "coldCaffeine": "كافيين بارد",
     "mainCourse": "الوجبة الرئيسية",
     "desserts": "الحلويات",
-    "allCategories": "كل التصنيفات"
+    "allCategories": "كل التصنيفات",
+    "searchProducts": "بحث..."
   },
   "footer": {
     "email": "البريد الإلكتروني",
@@ -213,7 +214,7 @@
     "title": "لورين",
     "description": "لورين",
     "thankYou": "شكرًا لشرائك من لورين",
-    "orderNumber": "رقم طلبك: ",
+    "orderNumber": "رقم الطلب",
     "orderNotFound": "لا يوجد طلب برقم: ",
     "orderSummary": "ملخص الطلب",
     "totalPrice": "السعر الإجمالي:",
@@ -226,6 +227,18 @@
     "incompletePayment3": "يرجى المحاولة مرة أخرى أو اختيار وسيلة دفع مختلفة.",
     "paymentLink": "رابط الدفع",
     "incompletePayment4": "إذا كنت تعتقد أن هذا خطأ أو تحتاج إلى مساعدة، يرجى التواصل مع فريق الدعم الخاص بنا",
-    "phones": "أرقام التواصل:"
+    "phones": "أرقام التواصل:",
+    "orderDetails": "تفاصيل الطلب",
+    "address": "العنوان",
+    "paymentMethod": "طريقة الدفع",
+    "cashOnDelivery": "الدفع عند الإستلام",
+    "knet": "كي نت",
+    "vORm": "فيزا/ماستر",
+    "status": "الحالة",
+    "delivered": "أُستلم",
+    "shipped": "تم الشحن",
+    "approved": "يُجهز",
+    "created": "تم الطلب",
+    "canceled": "أُلغي"
   }
 }

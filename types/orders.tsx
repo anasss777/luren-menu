@@ -19,6 +19,10 @@ export type Order = {
   payment_method: string;
   created_at: string;
   updated_at: string;
+  accepted_at: string;
+  shipped_at: string;
+  received_at: string;
+  canceled_at: string;
 };
 
 export type FullOrder = {
@@ -39,6 +43,10 @@ export type FullOrder = {
   payment_method: string;
   created_at: string;
   updated_at: string;
+  accepted_at: string;
+  shipped_at: string;
+  received_at: string;
+  canceled_at: string;
 
   meal_id: number;
   meal_name_ar: string;
@@ -54,4 +62,12 @@ export type FullOrder = {
   quantity: number;
 };
 
-export type CreateOrderPayload = Omit<Order, "id" | "updated_at">;
+export type CreateOrderPayload = Omit<
+  Order,
+  | "id"
+  | "updated_at"
+  | "accepted_at"
+  | "shipped_at"
+  | "received_at"
+  | "canceled_at"
+>;

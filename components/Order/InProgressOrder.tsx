@@ -75,7 +75,7 @@ const InProgressOrder = ({ orders }: Props) => {
 
         <div className={`hFlex gap-1`}>
           <Link
-            href={`https://api.whatsapp.com/send/?phone=+96555869971&text=${whatsappMessage}`}
+            href={`https://api.whatsapp.com/send/?phone=+96512345678&text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
             className={`p-1.5 bg-green-500 text-white rounded-full shadow-md hover:bg-green-600 transition-all duration-300
@@ -83,12 +83,12 @@ const InProgressOrder = ({ orders }: Props) => {
           >
             <span>{svgWhatsapp}</span>
           </Link>
-          <a href="tel:55869971">55869971</a> <CopyableText text={"55869971"} />
+          <a href="tel:12345678">12345678</a> <CopyableText text={"12345678"} />
         </div>
 
         <div className={`hFlex gap-1`}>
           <Link
-            href={`https://api.whatsapp.com/send/?phone=+96596990869&text=${whatsappMessage}`}
+            href={`https://api.whatsapp.com/send/?phone=+96511223344&text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
             className={`p-1.5 bg-green-500 text-white rounded-full shadow-md hover:bg-green-600 transition-all duration-300
@@ -96,16 +96,18 @@ const InProgressOrder = ({ orders }: Props) => {
           >
             <span>{svgWhatsapp}</span>
           </Link>
-          <a href="tel:96990869">96990869</a> <CopyableText text={"96990869"} />
+          <a href="tel:11223344">11223344</a> <CopyableText text={"11223344"} />
         </div>
       </div>
 
       {/* Order Summary */}
       <div
-        className={`vFlex justify-between items-start bg-white dark:bg-white/5 pt-2 w-full sm:w-[80%] lg:w-[70%] xl:w-[60%]
+        className={`vFlex justify-between items-start bg-white dark:bg-white/5 w-full sm:w-[80%] lg:w-[70%] xl:w-[60%]
         rounded-xl border border-gray-200 dark:border-gray-500/50 text-start`}
       >
-        <p className={`text-primary text-xl font-light ps-3`}>
+        <p
+          className={`text-primary/80 bg-third/20 w-full text-xl font-bold ps-3 py-1 rounded-t-xl`}
+        >
           {t("orderSummary")}
         </p>
 
@@ -113,14 +115,14 @@ const InProgressOrder = ({ orders }: Props) => {
           {orders.map((order, index) => (
             <div
               key={index}
-              className={`vFlex sm:hFlex md:vFlex xl:hFlex xl:justify-between! gap-2 text-xs md:text-base border-b border-gray-200
-              dark:border-gray-500/50 last:border-none p-3`}
+              className={`hFlex justify-between gap-2 text-xs md:text-base border-b border-gray-200
+              dark:border-gray-500/50 last:border-none px-2 py-3`}
             >
               {/* Photo and name */}
               <div
-                className={`hFlex sm:justify-between md:justify-center xl:justify-between gap-2 w-[95%] xl:w-fit xl:min-w-96`}
+                className={`hFlex sm:justify-between md:justify-center xl:justify-between gap-2`}
               >
-                <div className={`w-14`}>
+                <div className={`w-30`}>
                   <Image
                     src={
                       order.photo && order.photo.startsWith("http")
@@ -130,7 +132,7 @@ const InProgressOrder = ({ orders }: Props) => {
                     alt={order.meal_name_en}
                     height={500}
                     width={500}
-                    className={`object-cover h-12.5 w-12.5 rounded-lg`}
+                    className={`object-cover h-auto w-30 rounded-lg`}
                   />
                 </div>
 
@@ -142,7 +144,7 @@ const InProgressOrder = ({ orders }: Props) => {
               </div>
 
               {/* price */}
-              <p className={`text-primary`}>
+              <p className={`flex items-baseline justify-end text-primary`}>
                 <span className={`text-third`}>{order.meal_price}</span>
                 <span className={`text-[10px] text-gray-400 font-bold`}>
                   {isArabic ? "د.ك" : "K.D"}

@@ -1,19 +1,14 @@
 "use client";
 
-import {
-  svgExternalLinkGray,
-  svgLoading,
-  svgNoImage,
-  svgNoOrders,
-} from "@/components/svgPaths";
+import { svgLoading, svgNoOrders } from "@/components/svgPaths";
 import { Link } from "@/i18n/routing";
-import { groupByOrderNumber, prettyDate, slugify } from "@/utils/common";
+import { groupByOrderNumber, slugify } from "@/utils/common";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { useMenu } from "@/context/MenuContext";
-import PaymentStatus from "../Order/PaymentStatus";
+import Heading from "../Common/Heading";
 
 type DeliveryStatus = "pending" | "on_the_way" | "received" | "canceled";
 
@@ -82,14 +77,18 @@ const Orders = () => {
     groupedOrders.length === 0
   ) {
     return (
-      <div className="vFlex justify-start gap-4 h-96 w-full">
+      <div
+        className={`vFlex justify-start gap-5 pb-10 h-screen w-full md:w-3/4`}
+      >
+        <Heading title={t("orders")} />
+
         <div className={`vFlex`}>
           {/* Filteration by delivery status buttons */}
           <div
-            className={`hFlex justify-start sm:justify-center gap-2 h-full px-2 py-3 whitespace-nowrap overflow-x-auto overflow-y-visible
+            className={`vFlex items-start sm:items-center gap-2 h-full px-2 py-3 whitespace-nowrap overflow-x-auto overflow-y-visible
               no-scrollbar`}
           >
-            <p className={`text-gray-400 text-lg font-light`}>
+            <p className={`text-gray-400 text-xs font-light`}>
               {t("deliveryStatus")}:
             </p>
 
@@ -99,7 +98,7 @@ const Orders = () => {
             >
               <button
                 onClick={() => setSelectedDeliveryStatus(null)}
-                className={`h-fit w-fit px-3 py-0.5 rounded-md text-sm transition-all duration-300 ease-linear cursor-pointer ${
+                className={`h-fit w-fit px-3 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
                   selectedDeliveryStatus === null
                     ? "border-third text-white bg-third scale-105 dark:shadow-third/50"
                     : `text-gray-400 bg-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/50 hover:text-white
@@ -113,7 +112,7 @@ const Orders = () => {
                 <button
                   key={index}
                   onClick={() => setSelectedDeliveryStatus(status)}
-                  className={`h-fit w-fit px-3 py-0.5 rounded-md text-sm transition-all duration-300 ease-linear cursor-pointer ${
+                  className={`h-fit w-fit px-3 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
                     selectedDeliveryStatus === status
                       ? "border-third text-white bg-third scale-105 dark:shadow-third/50"
                       : `text-gray-400 bg-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/50
@@ -148,13 +147,15 @@ const Orders = () => {
 
   return (
     <div className={`vFlex justify-start gap-5 pb-10 h-screen w-full md:w-3/4`}>
+      <Heading title={t("orders")} />
+
       <div className={`vFlex`}>
         {/* Filteration by delivery status buttons */}
         <div
-          className={`hFlex justify-start sm:justify-center gap-2 h-full px-2 py-3 whitespace-nowrap overflow-x-auto overflow-y-visible
+          className={`vFlex items-start sm:items-center gap-2 h-full px-2 py-3 whitespace-nowrap overflow-x-auto overflow-y-visible
             no-scrollbar`}
         >
-          <p className={`text-gray-400 text-lg font-light`}>
+          <p className={`text-gray-400 text-xs font-light`}>
             {t("deliveryStatus")}:
           </p>
 
@@ -164,7 +165,7 @@ const Orders = () => {
           >
             <button
               onClick={() => setSelectedDeliveryStatus(null)}
-              className={`h-fit w-fit px-3 py-0.5 rounded-md text-sm transition-all duration-300 ease-linear cursor-pointer ${
+              className={`h-fit w-fit px-3 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
                 selectedDeliveryStatus === null
                   ? "border-third text-white bg-third scale-105 dark:shadow-third/50"
                   : `text-gray-400 bg-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/50
@@ -178,7 +179,7 @@ const Orders = () => {
               <button
                 key={index}
                 onClick={() => setSelectedDeliveryStatus(status)}
-                className={`h-fit w-fit px-3 py-0.5 rounded-md text-sm transition-all duration-300 ease-linear cursor-pointer ${
+                className={`h-fit w-fit px-3 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
                   selectedDeliveryStatus === status
                     ? "border-third text-white bg-third scale-105 dark:shadow-third/50"
                     : `text-gray-400 bg-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/50
@@ -212,65 +213,44 @@ const Orders = () => {
         const deliveryStatus = orderFirstItem.status as DeliveryStatus;
 
         return (
-          <div key={index} className={`vFlex px-2 last:pb-4`}>
+          <Link
+            key={index}
+            href={`/${orderFirstItem.customer_username}/orders/${orderFirstItem.order_number}`}
+            className={`vFlex px-2 md:px-0 last:pb-4`}
+          >
             <div
               className={`vFlex border border-gray-200 dark:border-gray-500/30 rounded-t-xl rounded-s-xl`}
             >
               {/* Order Info header */}
               <div
-                className={`vFlex gap-3 items-start! bg-gray-100 dark:bg-white/5 text-gray-400 dark:text-gray-500 px-2 sm:px-4
+                className={`vFlex gap-3 items-start! bg-third/20 dark:bg-white/5 text-gray-400 dark:text-gray-500 px-2 sm:px-4
                 py-2 pt-3 lg:pt-2 rounded-t-xl text-sm font-light`}
               >
-                <div
-                  className={`grid2c lg:grid3c items-start justify-start lg:justify-center gap-2`}
-                >
+                <div className={`hFlex items-start justify-between gap-2`}>
                   <div
-                    className={`hFlex flex-wrap justify-start gap-1 text-xs font-light`}
+                    className={`hFlex flex-wrap justify-start gap-1 text-xs font-light w-fit`}
                   >
                     <p className={`dark:text-white text-primary font-medium`}>
                       {t("orderNumber")}:
                     </p>
                     <p>{orderFirstItem.order_number}</p>
-                    <Link
-                      href={`/orders/${orderFirstItem.order_number}`}
-                      target="_blank"
-                      className="p-1 rounded-md border border-gray-200 dark:border-gray-500/50 bg-white/50 hover:bg-black/5
-                      dark:hover:bg-white/20 transition-all duration-300 ease-linear cursor-pointer"
-                    >
-                      {svgExternalLinkGray}
-                    </Link>
                   </div>
 
-                  <p className={`flex w-full gap-1 text-xs font-light`}>
-                    <span
-                      className={`dark:text-white text-primary font-medium`}
-                    >
-                      {t("date")}
+                  {/* Price */}
+                  <p
+                    className={`hFlex flex-wrap items-baseline gap-px text-primary text-xs w-fit`}
+                  >
+                    <span>{t("totalPrice")}: </span>
+                    <span className={`text-third font-bold`}>
+                      {orderFirstItem.order_price}
                     </span>
-                    {prettyDate(orderFirstItem?.created_at)}
-                  </p>
-
-                  {/* <p className={`flex w-full gap-1 text-xs font-light`}>
-                    <span
-                      className={`dark:text-white text-primary font-medium`}
-                    >
-                      {t("productsCount")}
+                    <span className={`text-[10px] text-gray-400`}>
+                      {isArabic ? "د.ك" : "K.D"}
                     </span>
-                    {groupedOrder.orderItem.length}
-                  </p> */}
-
-                  <p className={`text-xs font-light col-span-3`}>
-                    <span
-                      className={`dark:text-white text-primary font-medium`}
-                    >
-                      {t("address")}
-                      {": "}
-                    </span>
-                    {orderFirstItem.address || "-"}
                   </p>
 
                   {/* Payment */}
-                  <div
+                  {/* <div
                     className={`min-[450px]:hFlex vFlex flex-wrap items-start! min-[450px]:items-center! justify-start! gap-2 w-fit!`}
                   >
                     <p className={`text-xs font-light`}>
@@ -289,10 +269,10 @@ const Orders = () => {
                             : t("visaOrMaster")}
                     </p>
                     <PaymentStatus groupedOrder={groupedOrder} />
-                  </div>
+                  </div> */}
 
                   {/* Delivery */}
-                  <div
+                  {/* <div
                     className={`min-[450px]:hFlex vFlex flex-wrap items-start! min-[450px]:items-center! justify-start! gap-2 w-fit!`}
                   >
                     <p className={`text-xs font-light`}>
@@ -317,21 +297,21 @@ const Orders = () => {
                             ? t("received")
                             : t("canceled")}
                     </p>
-                  </div>
+                  </div> */}
                 </div>
               </div>
 
               {/* Order items list */}
               <div
-                className={`vFlex gap-1 p-1 sm:px-4 rounded-b-xl rounded-e-none`}
+                className={`vFlex justify-start gap-1 p-1 rounded-b-xl rounded-e-none h-84 overflow-y-scroll`}
               >
                 {groupedOrder.orderItem
                   .sort((a, b) => a.created_at.localeCompare(b.created_at))
                   .map((oi, idx) => (
                     <div
                       key={idx}
-                      className={`hFlex xl:justify-between! p-2 gap-2 text-xs md:text-base border rounded-md bg-white
-                      border-gray-200 dark:border-gray-500/20 last:border-none`}
+                      className={`hFlex xl:justify-between! p-2 gap-2 text-xs md:text-base border rounded-md bg-gray-100
+                      border-gray-300 dark:border-gray-500/20 last:border-none`}
                     >
                       {/* Photo and name */}
                       <div
@@ -353,59 +333,50 @@ const Orders = () => {
 
                         <div className={`vFlex justify-start items-start`}>
                           {/* Product Category */}
-                          <Link
-                            href={`/category/${slugify(oi.meal_categories_en)}`}
-                            className={`hFlex w-fit gap-1 text-gray-400 hover:text-third transition-colors duration-300 ease-linear`}
+                          <div
+                            className={`hFlex w-fit gap-1 text-gray-400 text-xs`}
                           >
                             {isArabic
                               ? oi.meal_categories_ar
                               : oi.meal_categories_en}
-                          </Link>
+                          </div>
 
                           <p
-                            className={`hFlex justify-start gap-1 font-bold py-3 text-primary`}
+                            className={`hFlex justify-start gap-1 font-bold text-primary`}
                           >
                             <span className={`text-sm sm:text-xl text-start`}>
                               {isArabic ? oi.meal_name_ar : oi.meal_name_en}
                             </span>
                           </p>
-                        </div>
-                      </div>
 
-                      {/* price */}
-                      <div
-                        className={`hFlex justify-end! gap-4 text-gray-500 font-light mb-2 w-fit!`}
-                      >
-                        <p className={`text-primary pb-1 pt-2`}>
-                          <span className={`text-third`}>
-                            {Number(
-                              (
-                                Number(oi.meal_price) * Number(oi.quantity)
-                              ).toFixed(3),
-                            )}
-                          </span>
-                          <span className={`text-[8px] text-gray-400`}>
-                            {isArabic ? "د.ك" : "K.D"}
-                          </span>
-                        </p>
+                          <div className={`hFlex items-baseline gap-1 w-fit!`}>
+                            <p
+                              className={`text-[10px] whitespace-nowrap text-gray-400`}
+                            >
+                              {oi.quantity} x {oi.meal_price}
+                            </p>
+
+                            {/* price */}
+                            <p className={`font-bold`}>
+                              <span className={`text-third pe-px`}>
+                                {Number(
+                                  (
+                                    Number(oi.meal_price) * Number(oi.quantity)
+                                  ).toFixed(3),
+                                )}
+                              </span>
+                              <span className={`text-[10px] text-gray-400`}>
+                                {isArabic ? "د.ك" : "K.D"}
+                              </span>
+                            </p>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   ))}
               </div>
             </div>
-
-            {/* Price */}
-            <div className={`hFlex justify-end`}>
-              <div
-                className={` bg-primary text-white px-2 rounded-b-md shadow-lg dark:shadow-lg`}
-              >
-                <p>
-                  {orderFirstItem.order_price || "-"}
-                  {isArabic ? "د.ك" : "K.D"}
-                </p>
-              </div>
-            </div>
-          </div>
+          </Link>
         );
       })}
 

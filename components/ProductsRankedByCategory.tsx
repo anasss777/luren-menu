@@ -1,7 +1,7 @@
 "use client";
 
 import Card from "@/components/Card";
-import React, { useMemo } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { searchByCategory } from "@/utils/searchByCategory";
 import { useLocale, useTranslations } from "next-intl";
 import { convertToKebabCase } from "@/utils/common";
@@ -9,6 +9,8 @@ import Loading from "./Common/Loading";
 import { useMenu } from "@/context/MenuContext";
 import { Link } from "@/i18n/routing";
 import { Meal } from "@/types/meal";
+import { svgSearch } from "./svgPaths";
+import { searchMeals } from "@/utils/searchMeals";
 
 type MealRank = {
   sort_order: number;
@@ -23,6 +25,15 @@ const ProductsRankedByCategory = () => {
   const { categories, meals, isMealsLoading } = useMenu();
   const locale = useLocale();
   const isArabic = locale === "ar";
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  const handleSearchChange = useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      const { value } = event.target;
+      setSearchTerm(value);
+    },
+    [],
+  );
 
   const categorizedProducts = useMemo(() => {
     return categories
@@ -31,10 +42,12 @@ const ProductsRankedByCategory = () => {
           category.name_en,
           meals.filter((p) => p.is_available),
         );
-        if (mealsByCategory.length > 0) {
+        const searchedMeals = searchMeals(searchTerm, mealsByCategory);
+
+        if (searchedMeals.length > 0) {
           return {
             sort_order: category.sort_order,
-            meals: mealsByCategory,
+            meals: searchedMeals,
             link: convertToKebabCase(category.name_en),
             categoryNameEn: category.name_en,
             categoryNameAr: category.name_ar,
@@ -43,7 +56,7 @@ const ProductsRankedByCategory = () => {
         return null;
       })
       .filter((category) => category !== null) as MealRank[];
-  }, [categories, meals]);
+  }, [categories, meals, searchTerm]);
 
   // Sort the valid categorized meals by sort_order
   const sortedMeals = useMemo(() => {
@@ -85,6 +98,20 @@ const ProductsRankedByCategory = () => {
               </Link>
             ))}
         </div>
+      </div>
+
+      {/* Search Bar */}
+      <div className="hFlex ps-10">
+        <input
+          type="text"
+          onChange={handleSearchChange}
+          placeholder={t("searchProducts")}
+          className={`pt-2.5 pb-2 px-5 rounded-3xl focus:outline-primary/50 min-[425px]:w-75 sm:w-1/2 lg:w-1/4 w-4/5 bg-white
+          dark:bg-third/5 border dark:border-none`}
+        />
+        <button className="relative inset-e-10 bg-primary p-[9.5px] rounded-full">
+          {svgSearch}
+        </button>
       </div>
 
       {sortedMeals.map((meal, index) => (
