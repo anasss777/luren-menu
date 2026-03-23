@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuthContext } from "@/context/AuthContext";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Heading from "../Common/Heading";
 import { useRouter } from "@/i18n/routing";
 import { useParams } from "next/navigation";

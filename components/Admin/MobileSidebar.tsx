@@ -3,10 +3,10 @@
 import React, { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import ThemeSwitcher from "../Common/ThemeSwitcher";
-import MobileLocale from "../Header/MobileLocale";
 import SidebarContent from "./SidebarContent";
 import Image from "next/image";
 import { Link } from "@heroui/react";
+import LocaleSwitcher from "../Header/LocaleSwitcher";
 
 const MobileSidebar = () => {
   const locale = useLocale();
@@ -99,7 +99,7 @@ const MobileSidebar = () => {
               <ThemeSwitcher />
 
               {/* Mobile locale switcher */}
-              <MobileLocale />
+              <LocaleSwitcher />
             </div>
 
             <div className={`${isArabic ? "pr-3" : "pl-3"}`}>

@@ -10,12 +10,12 @@ const ThemeSwitcher = () => {
 
   useEffect(() => setMounted(true), []);
   if (!mounted)
-    return <div className={`text-transparent h-[17px] w-[17px]`}>.</div>;
+    return <div className={`text-transparent h-4.25 w-4.25`}>.</div>;
 
   if (resolvedTheme === "dark") {
     return (
       <div
-        className="cursor-pointer p-[6px] w-fit h-fit rounded-full flex justify-center bg-primary hover:shadow-Card hover:bg-primary/90
+        className="cursor-pointer p-1.5 w-fit h-fit rounded-full flex justify-center bg-primary hover:shadow-Card hover:bg-primary/90
         border border-primary-50"
         onClick={() => setTheme("light")}
       >
@@ -27,7 +27,7 @@ const ThemeSwitcher = () => {
   if (resolvedTheme === "light") {
     return (
       <div
-        className="cursor-pointer p-[6px] w-fit h-fit rounded-full flex justify-center bg-primary hover:shadow-Card hover:bg-primary/90
+        className="cursor-pointer p-1.5 w-fit h-fit rounded-full flex justify-center bg-primary hover:shadow-Card hover:bg-primary/90
         border border-primary-50"
         onClick={() => setTheme("dark")}
       >

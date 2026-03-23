@@ -1,5 +1,5 @@
-import { Noto_Kufi_Arabic } from "next/font/google";
 import "@/styles/globals.css";
+import { Noto_Kufi_Arabic } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { AuthProvider } from "@/context/AuthContext";

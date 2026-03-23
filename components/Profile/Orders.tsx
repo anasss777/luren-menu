@@ -1,7 +1,7 @@
 "use client";
 
 import { svgLoading, svgNoOrders } from "@/components/svgPaths";
-import { Link } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { groupByOrderNumber, slugify } from "@/utils/common";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { useMenu } from "@/context/MenuContext";
 import Heading from "../Common/Heading";
+import { useAuthContext } from "@/context/AuthContext";
 
 type DeliveryStatus = "pending" | "on_the_way" | "received" | "canceled";
 
@@ -28,6 +29,8 @@ const Orders = () => {
     string | null
   >(null);
   const deliveryStatuses = ["pending", "on_the_way", "received", "canceled"];
+  const { authedUser, user, isUserLoading } = useAuthContext();
+  const router = useRouter();
 
   const groupedOrders = useMemo(() => {
     if (!orders) return [];
@@ -61,6 +64,15 @@ const Orders = () => {
       setVisibleCount(groupedOrders.length);
     }
   }, [selectedDeliveryStatus, groupedOrders.length]);
+
+  if (!isUserLoading && !user) {
+    router.push("/sign-in");
+  }
+
+  if (!authedUser) {
+    router.push("/sign-in");
+    return;
+  }
 
   if (isOrdersLoading) {
     return (

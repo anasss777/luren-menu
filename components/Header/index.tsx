@@ -4,16 +4,29 @@ import { useLocale } from "next-intl";
 import React, { useEffect, useState } from "react";
 import NavbarElements from "./NavbarElements";
 import ThemeSwitcher from "../Common/ThemeSwitcher";
-import LocaleSwitcher from "./LocaleSwitcher";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import Account from "./Account";
 import { usePathname } from "next/navigation";
+import NavbarElementsMobile from "./NavbarElementsMobile";
 
 const Header = () => {
   const currentPage = usePathname();
   const locale = useLocale();
   const [scrolling, setScrolling] = useState(false);
+  const [windowWidth, setWindowWidth] = useState(0);
+
+  useEffect(() => {
+    const updateWidth = () => {
+      const width = window.innerWidth;
+      setWindowWidth(width);
+    };
+
+    updateWidth(); // Set initial value
+    window.addEventListener("resize", updateWidth); // Update on resize
+
+    return () => window.removeEventListener("resize", updateWidth); // Cleanup
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,12 +52,12 @@ const Header = () => {
 
   return (
     <div
-      className={`sticky top-0 transition-all z-40 flex flex-row justify-between items-center w-full h-fit py-0 lg:py-0 px-2 md:px-10
-      lg:px-20 bg-gray-50 dark:bg-darkBg border-b border-primary ${
-        scrolling ? "bg-gray-50/95 dark:bg-darkBg/95" : "bg-gray-50"
-      }`}
+      className={`sticky top-0 transition-all z-40 hFlex justify-between h-fit py-0 lg:py-0 px-2 md:px-10 lg:px-20 bg-gray-50
+        dark:bg-darkBg border-b border-primary ${
+          scrolling ? "bg-gray-50/95 dark:bg-darkBg/95" : "bg-gray-50"
+        }`}
     >
-      <NavbarElements />
+      {windowWidth > 1024 ? <NavbarElements /> : <NavbarElementsMobile />}
 
       <div className={`flex flex-row gap-5 justify-center items-center`}>
         <Link
@@ -62,14 +75,15 @@ const Header = () => {
         </Link>
       </div>
 
-      <div className={`lg:flex flex-row items-center gap-3 hidden`}>
-        <div className={`hidden lg:block`}>
-          <ThemeSwitcher />
-        </div>
+      {windowWidth > 1024 && (
+        <div className={`lg:flex flex-row items-center gap-3 hidden`}>
+          <div className={`hidden lg:block`}>
+            <ThemeSwitcher />
+          </div>
 
-        <Account />
-        <LocaleSwitcher />
-      </div>
+          <Account />
+        </div>
+      )}
     </div>
   );
 };

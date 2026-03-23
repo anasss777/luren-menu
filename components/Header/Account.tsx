@@ -7,13 +7,15 @@ import Image from "next/image";
 import { svgUser } from "../svgPaths";
 import { Link } from "@/i18n/routing";
 import { useAuthContext } from "@/context/AuthContext";
+import LocaleSwitcher from "./LocaleSwitcher";
+import LoadingCard from "../Common/LoadingCard";
 
 const Account = () => {
   const t = useTranslations("accountHeader");
   const locale = useLocale();
   const isArabic = locale === "ar";
   const router = useRouter();
-  const { user, authedUser } = useAuthContext();
+  const { user, authedUser, isUserLoading } = useAuthContext();
 
   const signOut = async () => {
     const isSignedOut = await handleSignOut();
@@ -22,6 +24,10 @@ const Account = () => {
       router.push("/sign-in");
     }
   };
+
+  if (isUserLoading) {
+    return <LoadingCard style="h-10 w-10 rounded-full" />;
+  }
 
   if (!authedUser) {
     return (
@@ -38,10 +44,12 @@ const Account = () => {
             locale === "ar" ? "left-0" : "right-0"
           }`}
         >
+          <LocaleSwitcher />
+
           <Link
             locale={locale}
             href="/sign-in"
-            className={`block rounded py-2 px-3 text-xs hover:opacity-50 w-full cursor-pointer ${
+            className={`block rounded py-2 ps-3 text-xs hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
           >
@@ -50,7 +58,7 @@ const Account = () => {
           <Link
             locale={locale}
             href="/sign-up"
-            className={`block rounded py-2 px-3 text-xs hover:opacity-50 w-full cursor-pointer ${
+            className={`block rounded py-2 ps-3 text-xs hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
           >
@@ -88,26 +96,30 @@ const Account = () => {
             locale === "ar" ? "left-0" : "right-0"
           }`}
         >
+          <LocaleSwitcher />
+
           <Link
             locale={locale}
             href={`/${authedUser.username}`}
-            className={`block rounded py-2 px-3 text-xs text-primary hover:opacity-50 w-full cursor-pointer ${
+            className={`block rounded py-2 ps-3 text-xs text-primary hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
           >
             {t("profile")}
           </Link>
+
           <Link
             locale={locale}
-            href="/change-password"
-            className={`block rounded py-2 px-3 text-xs text-primary hover:opacity-50 w-full cursor-pointer ${
+            href={`/${authedUser.username}/orders`}
+            className={`block rounded py-2 ps-3 text-xs text-primary hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
           >
-            {t("changePassword")}
+            {t("orders")}
           </Link>
+
           <button
-            className={`block rounded py-2 px-3 text-xs text-primary hover:opacity-50 w-full cursor-pointer ${
+            className={`block rounded py-2 ps-3 text-xs text-red-400 hover:opacity-50 w-full cursor-pointer ${
               isArabic ? "text-right" : "text-left"
             }`}
             onClick={signOut}

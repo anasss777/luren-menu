@@ -22,10 +22,6 @@ const Cart = () => {
   const { cartItems, isCartItemsLoading } = useMenu();
   const router = useRouter();
 
-  if (!isUserLoading && !user) {
-    router.push("/sign-in");
-  }
-
   if (
     !isUserLoading &&
     parsedProfile.toLocaleLowerCase() !==
@@ -43,7 +39,7 @@ const Cart = () => {
     );
   }
 
-  if (isCartItemsLoading) {
+  if (isCartItemsLoading && isUserLoading) {
     return (
       <div className={`vFlex justify-start gap-10 h-96 w-full md:w-3/4`}>
         <Heading title={t("cart")} />
@@ -78,6 +74,15 @@ const Cart = () => {
         </Link>
       </div>
     );
+  }
+
+  if (!isUserLoading && !user) {
+    router.push("/sign-in");
+  }
+
+  if (!authedUser) {
+    router.push("/sign-in");
+    return;
   }
 
   return (
