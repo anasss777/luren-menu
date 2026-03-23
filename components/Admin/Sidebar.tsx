@@ -20,7 +20,7 @@ const Sidebar = () => {
     >
       {/* Logo */}
       <Link
-        href="/admin"
+        href={`/${locale}/admin`}
         className={`flex flex-row justify-center items-center gap-1`}
       >
         <Image
@@ -38,7 +38,7 @@ const Sidebar = () => {
         className={`flex flex-row justify-center items-center gap-2 w-full mt-2`}
       >
         {/* Locale switcher */}
-        <LocaleSwitcher onAdmin />
+        <LocaleSwitcher />
 
         {/* Theme Switcher */}
         <ThemeSwitcher />

@@ -42,7 +42,7 @@ const MobileSidebar = () => {
     >
       {/* Logo */}
       <Link
-        href="/admin"
+        href={`/${locale}/admin`}
         className={`flex flex-row justify-center items-center gap-1`}
       >
         <Image
