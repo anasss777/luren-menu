@@ -103,7 +103,7 @@ const CheckOut = () => {
         throw new Error("Missing payment ID from response");
 
       if (authedUser) {
-        const ddOrder = await createOrder({
+        const newOrder = await createOrder({
           order_number: orderNumber,
           note: "",
           payment_status: "pending",
@@ -129,7 +129,7 @@ const CheckOut = () => {
         for (const meal of cartItems) {
           await createOrderItem(
             {
-              order_id: ddOrder.id,
+              order_id: newOrder?.id,
               meal_id: meal.meal_id,
               price: meal.price as number,
               quantity: meal.quantity,

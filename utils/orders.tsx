@@ -47,7 +47,7 @@ export async function getOrdersByUsername(
 export async function getAllOrders(): Promise<FullOrder[]> {
   const token = await firebase.auth().currentUser?.getIdToken();
 
-  const res = await fetch(API_URL_ORDERS, {
+  const res = await fetch(`${API_URL_ORDERS}/all`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
