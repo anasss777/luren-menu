@@ -1,6 +1,5 @@
 "use client";
 
-import firebase from "@/firebase";
 import Card from "@/components/Card";
 import { svgAddImage, svgLoadingWhite } from "@/components/svgPaths";
 import { getMealById, toggleIsActive, updateMeal } from "@/utils/product";
@@ -9,7 +8,6 @@ import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import Loading from "@/components/Common/Loading";
-import "react-toastify/dist/ReactToastify.css";
 import { Category } from "@/types/category";
 import { Input, TextArea, Select, ListBox, Switch, Label } from "@heroui/react";
 import type { Key } from "@heroui/react";

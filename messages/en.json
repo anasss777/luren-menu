@@ -150,7 +150,19 @@
     "authorized": "Authorized",
     "fullyRefunded": "Fully Refunded",
     "partiallyRefunded": "Partially Refunded",
-    "unknown": "Unknown"
+    "unknown": "Unknown",
+    "delivered": "Delivered",
+    "shipped": "Shipping",
+    "approved": "Preparing",
+    "created": "Ordered",
+    "cashOnDelivery": "Cash on delivery",
+    "vORm": "Visa/Mastercard",
+    "status": "Status",
+    "orderReceived": "Order Received",
+    "shipOrder": "Ship Order",
+    "acceptOrder": "Accept Order",
+    "cancelOrder": "Cancel Order",
+    "accepted": "Preparing"
   },
   "admin": {
     "Description": "Welcome to Luren Restaurant, where we offer you a unique and diverse dining experience. Discover our comprehensive menu that includes delicious breakfast dishes, a variety of appetizers, fresh salads, and flavorful soups. In addition, we offer delicious pizzas and baked goods, main courses that suit all tastes, and special desserts to complete your meal. Don’t miss out on trying our cold drinks and refreshing beverages, cold and hot coffee, as well as fresh sandwiches. At Luren Restaurant, we provide you with an unforgettable experience with our distinctive dishes and excellent service.",
@@ -161,6 +173,7 @@
     "showAll": "Show All",
     "overview": "Overview",
     "category": "Category",
+    "orders": "Orders",
     "allCategories": "All Categories",
     "productOf": "Products of",
     "nameAr": "Name in Arabic",
@@ -239,6 +252,6 @@
     "shipped": "Shipping",
     "approved": "Preparing",
     "created": "Ordered",
-    "canceled": "أُلغي"
+    "canceled": "Canceled"
   }
 }

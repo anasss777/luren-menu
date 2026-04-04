@@ -14,46 +14,51 @@ import {
   white,
 } from "../svgPaths";
 import PaymentStatus from "./PaymentStatus";
-import { groupByOrderNumber } from "@/utils/common";
+import { groupByOrderNumber, prettyDate } from "@/utils/common";
 import { useMemo } from "react";
 import { useAuthContext } from "@/context/AuthContext";
 import { useRouter } from "@/i18n/routing";
+import { FullOrder } from "@/types/orders";
 
 const OrderDetails = () => {
   const { order_number } = useParams();
   const t = useTranslations("ordersPage");
   const locale = useLocale();
   const isArabic = locale === "ar";
-  const { orders, isOrdersLoading } = useMenu();
+  const { userOrders, isUserOrdersLoading } = useMenu();
   const { authedUser, user, isUserLoading } = useAuthContext();
   const router = useRouter();
 
+  const currentOrder = userOrders?.find(
+    (order) => order.order_number === order_number,
+  );
+
   const groupedOrders = useMemo(() => {
-    if (!orders) return [];
+    if (!userOrders) return [];
 
     const filteredOrders =
-      orders[0]?.status === null
-        ? orders
-        : orders.filter((order) => order?.status === orders[0]?.status);
+      currentOrder?.status === null
+        ? userOrders
+        : userOrders.filter((order) => order?.status === currentOrder?.status);
 
     return groupByOrderNumber(filteredOrders);
-  }, [orders]);
+  }, [currentOrder?.status, userOrders]);
 
-  const orderStatus = () => {
-    if (orders[0]?.received_at) {
-      return t("delivered");
-    } else if (orders[0]?.shipped_at) {
-      return t("shipped");
-    } else if (orders[0]?.accepted_at) {
-      return t("approved");
-    } else if (orders[0]?.created_at) {
-      return t("created");
-    } else if (orders[0]?.canceled_at) {
-      return t("canceled");
+  const orderStatus = (orderFirstItem: FullOrder) => {
+    if (orderFirstItem.status === "received") {
+      return { status: t("delivered"), time: orderFirstItem.received_at };
+    } else if (orderFirstItem.status === "shipped") {
+      return { status: t("shipped"), time: orderFirstItem.shipped_at };
+    } else if (orderFirstItem.status === "accepted") {
+      return { status: t("approved"), time: orderFirstItem.accepted_at };
+    } else if (orderFirstItem.status === "pending") {
+      return { status: t("created"), time: orderFirstItem.created_at };
+    } else if (orderFirstItem.status === "canceled") {
+      return { status: t("canceled"), time: orderFirstItem.canceled_at };
     }
   };
 
-  if (isOrdersLoading && isUserLoading) {
+  if (isUserOrdersLoading && isUserLoading) {
     return (
       <div className="flex flex-col justify-start items-center gap-5 h-screen w-full md:w-3/4">
         <Heading title={t("orderDetails")} />
@@ -63,7 +68,7 @@ const OrderDetails = () => {
     );
   }
 
-  if (!orders) {
+  if (!userOrders || !currentOrder) {
     return (
       <div
         className={`vFlex justify-start gap-40 pb-10 h-screen w-full md:w-3/4`}
@@ -95,8 +100,8 @@ const OrderDetails = () => {
 
       <div className={`hFlex`}>
         <span
-          className={`rounded-full p-1 ${
-            orders[0]?.created_at
+          className={`rounded-full p-1 ${currentOrder?.status === "canceled" && "bg-red-800/30! shadow-none"} ${
+            currentOrder?.created_at
               ? "bg-green-400 shadow-Card2 shadow-green-300/70"
               : "bg-gray-200"
           }`}
@@ -105,18 +110,18 @@ const OrderDetails = () => {
         </span>
 
         <span
-          className={`h-1! w-1/6 sm:w-20 ${
-            orders[0]?.accepted_at && orders[0]?.created_at
+          className={`h-1! w-1/6 sm:w-20 ${currentOrder?.status === "canceled" && "bg-red-800/30! shadow-none"} ${
+            currentOrder?.accepted_at && currentOrder?.created_at
               ? "bg-green-400 shadow-Card2 shadow-green-300/70"
-              : orders[0]?.created_at
+              : currentOrder?.created_at && currentOrder?.status !== "canceled"
                 ? `from-green-400 to-gray-200 shadow-Card2 shadow-green-300/70 ${isArabic ? `bg-linear-to-l` : `bg-linear-to-r`}`
                 : "bg-gray-200"
           } `}
         ></span>
 
         <span
-          className={`rounded-full p-1 ${
-            orders[0]?.accepted_at
+          className={`rounded-full p-1 ${currentOrder?.status === "canceled" && "bg-red-800/30! shadow-none"} ${
+            currentOrder?.accepted_at
               ? "bg-green-400 shadow-Card2 shadow-green-300/70"
               : "bg-gray-200"
           }`}
@@ -125,18 +130,18 @@ const OrderDetails = () => {
         </span>
 
         <span
-          className={`h-1! w-1/6 sm:w-20 ${
-            orders[0]?.shipped_at && orders[0]?.accepted_at
+          className={`h-1! w-1/6 sm:w-20 ${currentOrder?.status === "canceled" && "bg-red-800/30! shadow-none"} ${
+            currentOrder?.shipped_at && currentOrder?.accepted_at
               ? "bg-green-400 shadow-Card2 shadow-green-300/70"
-              : orders[0]?.accepted_at
+              : currentOrder?.accepted_at && currentOrder?.status !== "canceled"
                 ? `from-green-400 to-gray-200 shadow-Card2 shadow-green-300/70 ${isArabic ? `bg-linear-to-l` : `bg-linear-to-r`}`
                 : "bg-gray-200"
           } `}
         ></span>
 
         <span
-          className={`rounded-full p-1 ${
-            orders[0]?.shipped_at
+          className={`rounded-full p-1 ${currentOrder?.status === "canceled" && "bg-red-800/30! shadow-none"} ${
+            currentOrder?.shipped_at
               ? "bg-green-400 shadow-Card2 shadow-green-300/70"
               : "bg-gray-200"
           }`}
@@ -145,26 +150,24 @@ const OrderDetails = () => {
         </span>
 
         <span
-          className={`h-1! w-1/6 sm:w-20 ${
-            orders[0]?.received_at && orders[0]?.shipped_at
+          className={`h-1! w-1/6 sm:w-20 ${currentOrder?.status === "canceled" && "bg-red-800/30! shadow-none"} ${
+            currentOrder?.received_at && currentOrder?.shipped_at
               ? "bg-green-400 shadow-Card2 shadow-green-300/70"
-              : orders[0]?.shipped_at
+              : currentOrder?.shipped_at && currentOrder?.status !== "canceled"
                 ? `from-green-400 to-gray-200 shadow-Card2 shadow-green-300/70 ${isArabic ? `bg-linear-to-l` : `bg-linear-to-r`}`
                 : "bg-gray-200"
           }`}
         ></span>
 
         <span
-          className={`rounded-full p-1 ${
-            orders[0]?.received_at
+          className={`rounded-full p-1 ${currentOrder?.status === "canceled" && "bg-red-800/30! shadow-none"} ${
+            currentOrder?.received_at
               ? "bg-green-400 shadow-Card2 shadow-green-300/70"
               : "bg-gray-200"
           }`}
         >
           {svgDelivered(30, 30, white)}
         </span>
-
-        {/* <span onClick={refreshUserOrders}>Refresh</span> */}
       </div>
 
       <div
@@ -177,12 +180,14 @@ const OrderDetails = () => {
             <span className={`text-primary font-bold`}>
               {t("orderNumber")}:{" "}
             </span>
-            <span className={`text-gray-400`}>{orders[0]?.order_number}</span>
+            <span className={`text-gray-400`}>
+              {currentOrder?.order_number}
+            </span>
           </p>
 
           <p>
             <span className={`text-primary font-bold`}>{t("address")}: </span>
-            <span className={`text-gray-400`}>{orders[0]?.address}</span>
+            <span className={`text-gray-400`}>{currentOrder?.address}</span>
           </p>
 
           <div className={`hFlex gap-1 justify-start w-fit`}>
@@ -190,21 +195,30 @@ const OrderDetails = () => {
               {t("paymentMethod")}:{" "}
             </span>
             <span className={`text-gray-400`}>
-              {orders[0]?.payment_method === "cash"
+              {currentOrder?.payment_method === "cash"
                 ? t("cashOnDelivery")
-                : orders[0]?.payment_method === "KNET"
+                : currentOrder?.payment_method === "KNET"
                   ? t("knet")
                   : t("vORm")}
             </span>
             <PaymentStatus groupedOrder={groupedOrders[0]} />
           </div>
 
-          <p className={`hFlex gap-1 justify-start w-fit`}>
+          <p className={`hFlex gap-1 justify-start items-baseline w-fit`}>
             <span className={`text-primary font-bold`}>{t("status")}: </span>
             <span
-              className={`${orders[0]?.received_at ? "text-green-400" : orders[0]?.canceled_at ? "text-red-700" : "text-gray-400"}`}
+              className={`font-bold ${
+                currentOrder?.received_at
+                  ? "text-green-400"
+                  : currentOrder?.canceled_at
+                    ? "text-red-700"
+                    : "text-gray-400"
+              }`}
             >
-              {orderStatus()}
+              {orderStatus(currentOrder)?.status}
+            </span>
+            <span className={`text-xs text-third font-bold`}>
+              {prettyDate(orderStatus(currentOrder)?.time || "")}
             </span>
           </p>
         </div>
@@ -221,7 +235,7 @@ const OrderDetails = () => {
           </p>
 
           <div className={`vFlex justify-start h-90 overflow-y-scroll`}>
-            {orders.map((order, index) => (
+            {userOrders.map((order, index) => (
               <div
                 key={index}
                 className={`hFlex justify-between gap-2 text-xs md:text-base border-b border-gray-200
@@ -293,7 +307,7 @@ const OrderDetails = () => {
           >
             <span className={`text-primary`}>{t("totalPrice")} </span>
             <span className={`text-third font-bold`}>
-              {orders[0]?.order_price}
+              {currentOrder?.order_price}
             </span>
             <span className={`text-[10px] text-gray-400 font-bold`}>
               {isArabic ? "د.ك" : "K.D"}

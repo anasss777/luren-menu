@@ -2,7 +2,7 @@
 
 import { svgLoading, svgNoOrders } from "@/components/svgPaths";
 import { Link, useRouter } from "@/i18n/routing";
-import { groupByOrderNumber, slugify } from "@/utils/common";
+import { groupByOrderNumber, prettyDate, slugify } from "@/utils/common";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
@@ -11,37 +11,49 @@ import { useMenu } from "@/context/MenuContext";
 import Heading from "../Common/Heading";
 import { useAuthContext } from "@/context/AuthContext";
 
-type DeliveryStatus = "pending" | "on_the_way" | "received" | "canceled";
+type DeliveryStatus =
+  | "pending"
+  | "accepted"
+  | "shipped"
+  | "received"
+  | "canceled";
 
 const deliveryStatusClasses: Record<DeliveryStatus, string> = {
   pending: "border-yellow-500 bg-yellow-500/20 text-yellow-600",
+  accepted: "border-green-500 bg-green-500/20 text-green-500",
   received: "border-green-500 bg-green-500/20 text-green-500",
   canceled: "border-red-500 bg-red-500/20 text-red-500",
-  on_the_way: "border-blue-500! bg-blue-500/20 text-blue-500",
+  shipped: "border-blue-500! bg-blue-500/20 text-blue-500",
 };
 
 const Orders = () => {
   const t = useTranslations("profile");
   const locale = useLocale();
   const isArabic = locale === "ar";
-  const { orders, isOrdersLoading } = useMenu();
+  const { userOrders, isUserOrdersLoading } = useMenu();
   const [selectedDeliveryStatus, setSelectedDeliveryStatus] = useState<
     string | null
   >(null);
-  const deliveryStatuses = ["pending", "on_the_way", "received", "canceled"];
+  const deliveryStatuses = [
+    "pending",
+    "accepted",
+    "shipped",
+    "received",
+    "canceled",
+  ];
   const { authedUser, user, isUserLoading } = useAuthContext();
   const router = useRouter();
 
   const groupedOrders = useMemo(() => {
-    if (!orders) return [];
+    if (!userOrders) return [];
 
     const filteredOrders =
       selectedDeliveryStatus === null
-        ? orders
-        : orders.filter((order) => order.status === selectedDeliveryStatus);
+        ? userOrders
+        : userOrders.filter((order) => order.status === selectedDeliveryStatus);
 
     return groupByOrderNumber(filteredOrders);
-  }, [orders, selectedDeliveryStatus]);
+  }, [userOrders, selectedDeliveryStatus]);
 
   // Infinite Scroll Logic
   const [visibleCount, setVisibleCount] = useState(10); // Initial number of products
@@ -74,7 +86,7 @@ const Orders = () => {
     return;
   }
 
-  if (isOrdersLoading) {
+  if (isUserOrdersLoading) {
     return (
       <div className="flex flex-col justify-center items-center gap-5 h-96 w-full">
         <span>{svgLoading}</span>
@@ -83,9 +95,9 @@ const Orders = () => {
   }
 
   if (
-    !orders ||
+    !userOrders ||
     !groupedOrders ||
-    orders.length === 0 ||
+    userOrders.length === 0 ||
     groupedOrders.length === 0
   ) {
     return (
@@ -133,11 +145,13 @@ const Orders = () => {
                 >
                   {status === "pending"
                     ? t("pending")
-                    : status === "on_the_way"
-                      ? t("onTheWay")
-                      : status === "received"
-                        ? t("received")
-                        : t("canceled")}
+                    : status === "accepted"
+                      ? t("accepted")
+                      : status === "shipped"
+                        ? t("onTheWay")
+                        : status === "received"
+                          ? t("received")
+                          : t("canceled")}
                 </button>
               ))}
             </div>
@@ -200,11 +214,13 @@ const Orders = () => {
               >
                 {status === "pending"
                   ? t("pending")
-                  : status === "on_the_way"
-                    ? t("onTheWay")
-                    : status === "received"
-                      ? t("received")
-                      : t("canceled")}
+                  : status === "accepted"
+                    ? t("accepted")
+                    : status === "shipped"
+                      ? t("onTheWay")
+                      : status === "received"
+                        ? t("received")
+                        : t("canceled")}
               </button>
             ))}
           </div>
@@ -221,8 +237,6 @@ const Orders = () => {
 
       {groupedOrders.slice(0, visibleCount).map((groupedOrder, index) => {
         const orderFirstItem = groupedOrder.orderItem[0];
-
-        const deliveryStatus = orderFirstItem.status as DeliveryStatus;
 
         return (
           <Link
@@ -247,6 +261,10 @@ const Orders = () => {
                     </p>
                     <p>{orderFirstItem.order_number}</p>
                   </div>
+
+                  <p className={`text-xs text-third font-bold`}>
+                    {prettyDate(orderFirstItem.created_at)}
+                  </p>
 
                   {/* Price */}
                   <p

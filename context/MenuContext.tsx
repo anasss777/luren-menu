@@ -16,7 +16,8 @@ import { CartItem } from "@/types/cart";
 import { getCartItemsByUserId } from "@/utils/cart";
 import { useAuthContext } from "./AuthContext";
 import { FullOrder } from "@/types/orders";
-import { getOrdersByUsername } from "@/utils/orders";
+import { getAllOrders, getOrdersByUsername } from "@/utils/orders";
+import useSWR, { KeyedMutator } from "swr";
 
 type MenuContextType = {
   meals: Meal[];
@@ -34,9 +35,13 @@ type MenuContextType = {
   isCartItemsLoading: boolean;
   refreshUserCartItems: () => Promise<void>;
 
-  orders: FullOrder[];
-  isOrdersLoading: boolean;
-  refreshUserOrders: () => Promise<void>;
+  userOrders: FullOrder[] | undefined;
+  isUserOrdersLoading: boolean;
+  mutateUserOrders: KeyedMutator<FullOrder[]>;
+
+  allOrders: FullOrder[];
+  isAllOrdersLoading: boolean;
+  refreshAllOrders: () => Promise<void>;
 };
 
 const MenuContext = createContext<MenuContextType | undefined>(undefined);
@@ -45,11 +50,11 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [orders, setOrders] = useState<FullOrder[]>([]);
+  const [allOrders, setAllOrders] = useState<FullOrder[]>([]);
   const [isMealsLoading, setIsMealsLoading] = useState(true);
   const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
   const [isCartItemsLoading, setIsCartItemsLoading] = useState(true);
-  const [isOrdersLoading, setIsOrdersLoading] = useState(true);
+  const [isAllOrdersLoading, setIsAllOrdersLoading] = useState(true);
   const { authedUser } = useAuthContext();
 
   const refreshCategories = async () => {
@@ -78,16 +83,27 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const refreshUserOrders = async () => {
-    if (authedUser) {
-      setIsOrdersLoading(true);
-      const fetchedOrders = await getOrdersByUsername(
-        authedUser?.username,
-        authedUser?.auth_id,
-      );
-      setOrders(fetchedOrders);
-      setIsOrdersLoading(false);
-    }
+  const {
+    data: userOrders,
+    isLoading: isUserOrdersLoading,
+    mutate: mutateUserOrders,
+  } = useSWR(
+    // Only trigger the request if the user is authenticated
+    authedUser
+      ? `https://luren-api.vercel.app/orders/username/${authedUser?.username}`
+      : null,
+    () =>
+      getOrdersByUsername(
+        authedUser?.username as string,
+        authedUser?.auth_id || "",
+      ),
+  );
+
+  const refreshAllOrders = async () => {
+    setIsAllOrdersLoading(true);
+    const fetchedOrders = await getAllOrders();
+    setAllOrders(fetchedOrders);
+    setIsAllOrdersLoading(false);
   };
 
   useEffect(() => {
@@ -99,12 +115,11 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   useEffect(() => {
-    refreshUserCartItems();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    refreshAllOrders();
   }, [authedUser]);
 
   useEffect(() => {
-    refreshUserOrders();
+    refreshUserCartItems();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authedUser]);
 
@@ -146,9 +161,13 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
         isCartItemsLoading,
         refreshUserCartItems,
 
-        orders,
-        isOrdersLoading,
-        refreshUserOrders,
+        userOrders,
+        isUserOrdersLoading,
+        mutateUserOrders,
+
+        allOrders,
+        isAllOrdersLoading,
+        refreshAllOrders,
       }}
     >
       {children}

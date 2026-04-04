@@ -43,6 +43,21 @@ export async function getOrdersByUsername(
   return res.json();
 }
 
+// Get order by username
+export async function getAllOrders(): Promise<FullOrder[]> {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(API_URL_ORDERS, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+  });
+  if (!res.ok) throw new Error("Failed to fetch all orders");
+  return res.json();
+}
+
 // Create new order
 export async function createOrder(order: CreateOrderPayload): Promise<Order> {
   const token = await firebase.auth().currentUser?.getIdToken();
@@ -78,3 +93,29 @@ export const createOrderItem = async (
   if (!res.ok) throw new Error("Failed to create order item");
   return res.json();
 };
+
+// Update order
+export async function updateOrder(data: Partial<Order>) {
+  try {
+    const token = await firebase.auth().currentUser?.getIdToken();
+    const { id } = data;
+
+    const res = await fetch(`${API_URL_ORDERS}/id/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    });
+
+    if (!res.ok) {
+      throw new Error("Failed to update order");
+    }
+
+    return await res.json();
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}

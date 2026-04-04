@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import CheckOutAddress from "./CheckOutAddress";
 import PaymentMethod from "./PaymentMethod";
 import { useState } from "react";
-import DeliveryMethod from "./DeliveryMethod";
 import { getCurrentDateTime, getOrderNumber } from "@/utils/common";
 import { InitiatePaymentRes } from "@/types/myFatoorahRes";
 import { executePayment } from "@/utils/myFatoorah";

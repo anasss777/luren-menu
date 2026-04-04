@@ -1,4 +1,9 @@
-export type OrderStatus = "pending" | "on_the_way" | "received" | "canceled";
+export type OrderStatus =
+  | "pending"
+  | "accepted"
+  | "shipped"
+  | "received"
+  | "canceled";
 export type PaymentStatus = "pending" | "paid" | "refunded" | "failed";
 
 export type Order = {

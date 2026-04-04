@@ -8,7 +8,6 @@ import { createMeal } from "@/utils/product";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import Loading from "@/components/Common/Loading";
 import { Input, TextArea, Select, ListBox, Switch, Label } from "@heroui/react";
 import type { Key } from "@heroui/react";

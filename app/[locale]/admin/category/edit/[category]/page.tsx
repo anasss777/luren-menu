@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState, useCallback } from "react";
 import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { Category } from "@/types/category";
 import Loading from "@/components/Common/Loading";
 import { Input, Label } from "@heroui/react";
