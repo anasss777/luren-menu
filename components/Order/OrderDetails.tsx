@@ -208,11 +208,15 @@ const OrderDetails = () => {
             <span className={`text-primary font-bold`}>{t("status")}: </span>
             <span
               className={`font-bold ${
-                currentOrder?.received_at
+                currentOrder?.status === "received"
                   ? "text-green-400"
-                  : currentOrder?.canceled_at
-                    ? "text-red-700"
-                    : "text-gray-400"
+                  : currentOrder?.status === "accepted"
+                    ? "text-blue-400"
+                    : currentOrder?.status === "shipped"
+                      ? "text-yellow-400"
+                      : currentOrder?.status === "canceled"
+                        ? "text-red-700"
+                        : "text-gray-400"
               }`}
             >
               {orderStatus(currentOrder)?.status}

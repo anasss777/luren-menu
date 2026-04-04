@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  lightGray,
   svgChefHat,
   svgDelivered,
   svgDelivery,
@@ -8,6 +9,7 @@ import {
   svgLoadingWhiteSmall,
   svgNoOrders,
   svgOrder,
+  svgReload,
   white,
 } from "@/components/svgPaths";
 import { Link } from "@/i18n/routing";
@@ -339,6 +341,14 @@ const OrdersPage = () => {
               dark:border-gray-500/20 dark:shadow-Card2Dark`}
           >
             <button
+              onClick={refreshAllOrders}
+              className={`p-1 rounded-full bg-gray-200 border border-gray-300 hover:bg-gray-200/50 hover:border-gray-300/70
+                transition-all duration-300 ease-linear cursor-pointer`}
+            >
+              {svgReload(17, 17, lightGray)}
+            </button>
+
+            <button
               onClick={() => setSelectedDeliveryStatus(null)}
               className={`h-fit w-fit px-3 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
                 selectedDeliveryStatus === null
@@ -433,11 +443,15 @@ const OrdersPage = () => {
                 </span>
                 <span
                   className={`font-bold ${
-                    orderFirstItem.received_at
+                    orderFirstItem.status === "received"
                       ? "text-green-400"
-                      : orderFirstItem.canceled_at
-                        ? "text-red-700"
-                        : "text-gray-400"
+                      : orderFirstItem.status === "accepted"
+                        ? "text-blue-400"
+                        : orderFirstItem.status === "shipped"
+                          ? "text-yellow-400"
+                          : orderFirstItem.status === "canceled"
+                            ? "text-red-700"
+                            : "text-gray-400"
                   }`}
                 >
                   {orderStatus(orderFirstItem)?.status}
@@ -525,7 +539,7 @@ const OrdersPage = () => {
                 {orderFirstItem?.status !== "received" &&
                   orderFirstItem?.status !== "canceled" && (
                     <button
-                      className={`btn bg-primary border-primary hFlex w-fit gap-1`}
+                      className={`btn bg-primary border-primary hFlex w-fit gap-1 text-sm`}
                       onClick={() =>
                         handleUpdateOrderStatus(orderFirstItem, index)
                       }
@@ -540,7 +554,7 @@ const OrdersPage = () => {
                 {orderFirstItem?.status !== "received" &&
                   orderFirstItem?.status !== "canceled" && (
                     <button
-                      className={`btn bg-gray-500 border-gray-500 hFlex w-fit gap-1`}
+                      className={`btn bg-red-700/20 border border-red-700 text-red-700  hFlex w-fit gap-1 text-sm`}
                       onClick={() => handleCancelOrder(orderFirstItem, index)}
                     >
                       <span>
@@ -555,7 +569,7 @@ const OrdersPage = () => {
             {/* Order Summary */}
             <div className={`vFlex px-2 md:px-0 last:pb-4 md:w-3/4`}>
               <div
-                className={`vFlex border border-gray-200 dark:border-gray-500/30 rounded-t-xl rounded-s-xl`}
+                className={`vFlex border border-gray-200 dark:border-gray-500/30 rounded-xl`}
               >
                 {/* Order Info header */}
                 <div
@@ -608,7 +622,7 @@ const OrdersPage = () => {
                       <div
                         key={idx}
                         className={`hFlex xl:justify-between! p-2 gap-2 text-xs md:text-base border rounded-md bg-gray-100
-                      border-gray-300 dark:border-gray-500/20 last:border-none`}
+                        border-gray-300 dark:border-gray-500/20 last:mb-1`}
                       >
                         {/* Photo and name */}
                         <div
