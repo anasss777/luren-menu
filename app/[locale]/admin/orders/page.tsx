@@ -343,7 +343,7 @@ const OrdersPage = () => {
             <button
               onClick={refreshAllOrders}
               className={`p-1 rounded-full bg-gray-200 border border-gray-300 hover:bg-gray-200/50 hover:border-gray-300/70
-                transition-all duration-300 ease-linear cursor-pointer`}
+                transition-all duration-300 ease-linear cursor-pointer ${isAllOrdersLoading && "animate-spin"}`}
             >
               {svgReload(17, 17, lightGray)}
             </button>
