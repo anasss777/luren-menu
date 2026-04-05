@@ -8,6 +8,7 @@ import {
   svgMenu,
   svgOrder,
   svgOverview,
+  svgUsers,
   third,
 } from "../svgPaths";
 import { Link } from "@/i18n/routing";
@@ -21,6 +22,24 @@ const SidebarContent = () => {
     <div
       className={`flex flex-col gap-1 items-start justify-start h-full w-full overflow-y-scroll`}
     >
+      {/* Users button */}
+      <Link
+        href="/admin/users"
+        locale={locale}
+        className={`w-full py-2 text-third hover:text-gray-50 hover:bg-primary/50 transition-all duration-300 ease-linear px-2 
+          rounded-md flex flex-row justify-start items-center gap-2 ${
+            currentPage === `/${locale}/admin/users` &&
+            "bg-primary hover:bg-primary/90 text-white font-semibold transition-all ease-linear"
+          }`}
+      >
+        <span
+          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-1.5`}
+        >
+          {svgUsers}
+        </span>
+        {t("users")}
+      </Link>
+
       {/* Menu button */}
       <Link
         href="/admin/product"

@@ -144,7 +144,6 @@ const CartOnHeader = () => {
                     <p
                       className={`hFlex gap-0.5 items-baseline w-fit px-1.5 text-sm text-gray-400 whitespace-nowrap`}
                     >
-                      <span>{cartItem?.quantity}</span> x{" "}
                       <span className={`text-third font-bold`}>
                         {cartItem?.price}
                       </span>

@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import firebase from "@/firebase";
 import { User } from "@/types/user";
-import { getCurrentUser } from "@/utils/profile";
+import { getAllUsers, getCurrentUser } from "@/utils/profile";
 
 export interface AuthContextType {
   authedUser: User | null;
@@ -16,6 +16,10 @@ export interface AuthContextType {
   isAdmin: boolean;
   isChef: boolean;
   refreshUser: () => Promise<void>;
+
+  allUsers: User[];
+  isAllUsersLoading: boolean;
+  refreshAllUsers: () => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(
@@ -24,10 +28,12 @@ export const AuthContext = createContext<AuthContextType | undefined>(
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [authedUser, setAuthedUser] = useState<User | null>(null);
+  const [allUsers, setAllUsers] = useState<User[]>([]);
   const [user, setUser] = useState<firebase.User | null | undefined>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isChef, setIsChef] = useState(false);
   const [isUserLoading, setIsUserLoading] = useState(true);
+  const [isAllUsersLoading, setIsAllUsersLoading] = useState(true);
 
   const refreshUser = async () => {
     try {
@@ -39,6 +45,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setIsUserLoading(false);
     }
   };
+
+  const refreshAllUsers = async () => {
+    try {
+      const data = await getAllUsers();
+      setAllUsers(data);
+    } catch {
+      setAllUsers([]);
+    } finally {
+      setIsAllUsersLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    refreshAllUsers();
+  }, [authedUser]);
 
   useEffect(() => {
     const unsubscribeAuth = firebase.auth().onAuthStateChanged(async (user) => {
@@ -90,6 +111,9 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         isAdmin,
         isChef,
         refreshUser,
+        allUsers,
+        isAllUsersLoading,
+        refreshAllUsers,
       }}
     >
       {children}

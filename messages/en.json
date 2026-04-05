@@ -194,6 +194,7 @@
     "addProduct": "Add to Menu",
     "editProduct": "Edit Product",
     "add": "Add",
+    "users": "Users",
     "menu": "Menu",
     "addToMenu": "Add to Menu",
     "categories": "Categories",
@@ -226,7 +227,8 @@
     "save": "Saving",
     "ordering": "Ordering",
     "setting": "Setting",
-    "noProductForCategory": "No products found under category:"
+    "noProductForCategory": "No products found under category:",
+    "of": "Of"
   },
   "ordersPage": {
     "title": "Luren",

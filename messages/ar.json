@@ -194,6 +194,7 @@
     "addProduct": "إضافة إلى القائمة",
     "editProduct": "تعديل منتج",
     "add": "إضافة",
+    "users": "المستخدمين",
     "menu": "قائمة الطعام",
     "addToMenu": "إضافة إلى القائمة",
     "categories": "التصنيفات",
@@ -226,7 +227,8 @@
     "save": "جاري الحفظ",
     "ordering": "ترتيب",
     "setting": "تعديل",
-    "noProductForCategory": "لم يتم العثور على أي منتجات ضمن الفئة:"
+    "noProductForCategory": "لم يتم العثور على أي منتجات ضمن الفئة:",
+    "of": "من"
   },
   "ordersPage": {
     "title": "لورين",

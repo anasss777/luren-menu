@@ -8,8 +8,8 @@ export type User = {
   is_phone_verified: number;
   address: string;
   auth_id: string;
-  is_admin: boolean;
-  is_chef: boolean;
+  is_admin: number;
+  is_chef: number;
   created_at: string;
 };
 
@@ -21,8 +21,8 @@ export type CreateUser = {
   address: string;
   password: string;
   confirmPassword: string;
-  is_admin?: boolean;
-  is_chef?: boolean;
+  is_admin?: number;
+  is_chef?: number;
 };
 
 export type CreateUserError = {
@@ -50,6 +50,8 @@ export type EditUserPayload = {
   phone?: number;
   is_phone_verified?: number;
   address?: string;
+  is_admin?: number;
+  is_chef?: number;
 };
 
 export type EditUserError = {
