@@ -22,6 +22,7 @@ export type CartItem = {
   meal_categories_ar: string;
   meal_categories_en: string;
   quantity: number;
+  created_at: string;
 };
 
 export type AddCartPayload = {

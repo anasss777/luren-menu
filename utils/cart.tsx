@@ -95,3 +95,22 @@ export const deleteCartItem = async (
   if (!res.ok) throw new Error("Failed to delete cart item");
   return res.json();
 };
+
+// Clear all items from a cart
+export const clearCart = async (
+  customerId: number,
+  auth_id: string,
+): Promise<{ message: string }> => {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(`${API_URL}/clear_cart/${customerId}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ auth_id }),
+  });
+  if (!res.ok) throw new Error("Failed to clear cart");
+  return res.json();
+};

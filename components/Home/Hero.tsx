@@ -40,7 +40,10 @@ const Hero = () => {
         >
           <p className="text-3xl text-primary text-center">
             {t("tagline")}
-            <span className="font-marhey text-third"> {t("fancyWord")}</span>
+            <span className="font-imperial-script text-third text-4xl">
+              {" "}
+              {t("fancyWord")}
+            </span>
           </p>
 
           <button className="btn bg-third shadow-lg hover:px-6">

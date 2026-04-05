@@ -29,6 +29,11 @@
     "allCategories": "كل التصنيفات",
     "searchProducts": "بحث..."
   },
+  "header": {
+    "goToCart": "الذهاب إلى السلة",
+    "cartempty": "سلة التسوق فارغة",
+    "shop": "تصفح منتجاتنا"
+  },
   "footer": {
     "email": "البريد الإلكتروني",
     "phoneNumber": "الهاتف",

@@ -23,10 +23,10 @@ const NavbarElements = () => {
       <button
         id="navbarToggler"
         onClick={toggleMenu}
-        className={`absolute lg:flex flex-row justify-center items-center gap-2 -translate-y-1/2 rounded-lg px-3 py-1.5 ring-primary
-          focus:ring-2 w-fit hidden text-primary ${
-            locale === "ar" ? "right-2 lg:right-20" : "left-2 lg:left-20"
-          } ${isMenuOpen && "dark:text-third"}`}
+        className={`lg:flex flex-row justify-center items-center gap-2 rounded-lg px-3 py-1.5 ring-primary focus:ring-2 w-fit hidden
+        text-primary ${
+          locale === "ar" ? "right-2 lg:right-20" : "left-2 lg:left-20"
+        } ${isMenuOpen && "dark:text-third"}`}
       >
         {t("categories")}
         <span>{isMenuOpen ? svgUpGreen : svgDownGreen}</span>
@@ -34,8 +34,10 @@ const NavbarElements = () => {
 
       <nav
         id="navbarCollapse"
-        className={`absolute top-14.5 lg:top-17.5 ${
-          locale === "ar" ? "right-1 lg:right-20" : "left-1 lg:left-20"
+        className={`absolute top-14.5 lg:top-16 ${
+          locale === "ar"
+            ? "right-1 lg:right-10 xl:right-20"
+            : "left-1 lg:left-10 xl:left-20"
         } ${
           isMenuOpen ? "block" : "hidden"
         } w-60 rounded-lg bg-white shadow-lg`}

@@ -29,6 +29,11 @@
     "allCategories": "All Categories",
     "searchProducts": "Search..."
   },
+  "header": {
+    "goToCart": "Go To Cart",
+    "cartempty": "Your cart is empty",
+    "shop": "Browser our products"
+  },
   "footer": {
     "email": "Email",
     "phoneNumber": "Phone",

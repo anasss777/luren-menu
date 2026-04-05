@@ -2,7 +2,7 @@
 
 import { svgLoading, svgNoOrders } from "@/components/svgPaths";
 import { Link, useRouter } from "@/i18n/routing";
-import { groupByOrderNumber, prettyDate, slugify } from "@/utils/common";
+import { groupByOrderNumber, prettyDate } from "@/utils/common";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
@@ -245,7 +245,7 @@ const Orders = () => {
             className={`vFlex px-2 md:px-0 last:pb-4`}
           >
             <div
-              className={`vFlex border border-gray-200 dark:border-gray-500/30 rounded-t-xl rounded-s-xl`}
+              className={`vFlex border border-gray-200 dark:border-gray-500/30 rounded-xl`}
             >
               {/* Order Info header */}
               <div
@@ -283,7 +283,7 @@ const Orders = () => {
 
               {/* Order items list */}
               <div
-                className={`vFlex justify-start gap-1 p-1 rounded-b-xl rounded-e-none h-84 overflow-y-scroll`}
+                className={`vFlex justify-start gap-1 p-1 rounded-b-xl rounded-e-none h-fit max-h-84 overflow-y-scroll`}
               >
                 {groupedOrder.orderItem
                   .sort((a, b) => a.created_at.localeCompare(b.created_at))
@@ -291,7 +291,7 @@ const Orders = () => {
                     <div
                       key={idx}
                       className={`hFlex xl:justify-between! p-2 gap-2 text-xs md:text-base border rounded-md bg-gray-100
-                      border-gray-300 dark:border-gray-500/20 last:border-none`}
+                      border-gray-300 dark:border-gray-500/20`}
                     >
                       {/* Photo and name */}
                       <div

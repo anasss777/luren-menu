@@ -230,7 +230,7 @@ const OrderDetails = () => {
         {/* Order Summary */}
         <div
           className={`vFlex justify-between items-start bg-white dark:bg-white/5 w-full sm:w-[80%] lg:w-[70%] xl:w-[60%]
-          rounded-xl border border-gray-200 dark:border-gray-500/50 text-start`}
+          rounded-xl border border-gray-200 dark:border-gray-500/50 text-start overflow-clip`}
         >
           <p
             className={`text-primary/80 bg-third/20 w-full text-xl font-bold ps-3 py-1 rounded-t-xl`}
@@ -307,7 +307,7 @@ const OrderDetails = () => {
             ))}
           </div>
           <p
-            className={`hFlex justify-end items-baseline gap-px sticky bottom-0 bg-white p-4`}
+            className={`hFlex justify-end items-baseline gap-px sticky bottom-0 bg-third/10 p-4`}
           >
             <span className={`text-primary`}>{t("totalPrice")} </span>
             <span className={`text-third font-bold`}>

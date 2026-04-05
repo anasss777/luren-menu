@@ -119,7 +119,12 @@ export const getOrderNumber = (): string => {
 export function groupByOrderNumber(orderItems: FullOrder[]) {
   const grouped: { [key: string]: FullOrder[] } = {};
 
-  for (const item of orderItems) {
+  const sortedItems = orderItems.sort(
+    (a, b) =>
+      new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  );
+
+  for (const item of sortedItems) {
     if (!grouped[item.order_number]) {
       grouped[item.order_number] = [];
     }
@@ -127,15 +132,9 @@ export function groupByOrderNumber(orderItems: FullOrder[]) {
   }
 
   const groupedArray = Object.entries(grouped).map(([orderId, items]) => {
-    // Sort each group by created_at (latest first)
-    const sortedItems = items.sort(
-      (a, b) =>
-        new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-    );
-
     return {
       orderId: orderId,
-      orderItem: sortedItems,
+      orderItem: items,
     };
   });
 
