@@ -47,6 +47,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const refreshAllUsers = async () => {
+    setIsAllUsersLoading(true);
     try {
       const data = await getAllUsers();
       setAllUsers(data);

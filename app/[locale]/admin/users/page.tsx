@@ -1,8 +1,10 @@
 "use client";
 
 import {
+  lightGray,
   svgLoading,
   svgLoadingWhite,
+  svgReload,
   svgSearch,
   svgTick,
   third,
@@ -24,7 +26,6 @@ const UsersPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const { authedUser, allUsers, isAllUsersLoading, refreshAllUsers } =
     useAuthContext();
-  const [isNoUser, setIsNoUser] = useState(false);
 
   const searchedUsers = useMemo(
     () =>
@@ -114,18 +115,6 @@ const UsersPage = () => {
     }
   }, [searchTerm, searchedUsers.length]);
 
-  useEffect(() => {
-    if (searchedUsers.length === 0) {
-      setTimeout(() => {
-        if (!isAllUsersLoading && authedUser) {
-          setIsNoUser(true);
-        }
-      }, 1000);
-    }
-
-    setIsNoUser(false);
-  }, [authedUser, isAllUsersLoading, searchedUsers.length, allUsers]);
-
   if (isAllUsersLoading || !authedUser) {
     return (
       <div className="vFlex justify-start gap-5 pt-5 px-7 h-screen overflow-y-auto">
@@ -134,6 +123,14 @@ const UsersPage = () => {
         {/* Search Bar */}
         <div className="vFlex">
           <div className="hFlex ps-10">
+            <button
+              onClick={() => refreshAllUsers()}
+              className={`p-1 rounded-full bg-gray-200 border border-gray-300 hover:bg-gray-200/50 hover:border-gray-300/70
+            transition-all duration-300 ease-linear cursor-pointer me-1 ${isAllUsersLoading && "animate-spin"}`}
+            >
+              {svgReload(17, 17, lightGray)}
+            </button>
+
             <input
               type="text"
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -184,6 +181,14 @@ const UsersPage = () => {
       {/* Search Bar */}
       <div className="vFlex">
         <div className="hFlex ps-10">
+          <button
+            onClick={() => refreshAllUsers()}
+            className={`p-1 rounded-full bg-gray-200 border border-gray-300 hover:bg-gray-200/50 hover:border-gray-300/70
+            transition-all duration-300 ease-linear cursor-pointer me-1 ${isAllUsersLoading && "animate-spin"}`}
+          >
+            {svgReload(17, 17, lightGray)}
+          </button>
+
           <input
             type="text"
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -288,7 +293,7 @@ const UsersPage = () => {
             )}
           </div>
 
-          {isNoUser && searchedUsers.length === 0 && (
+          {searchedUsers.length === 0 && (
             <div className="flex justify-center items-center w-full h-40 text-gray-400 text-xl font-medium font-tajawal">
               No user found
             </div>

@@ -31,8 +31,8 @@ const SignUp = () => {
     address: "-",
     password: "",
     confirmPassword: "",
-    is_admin: false,
-    is_chef: false,
+    is_admin: 0,
+    is_chef: 0,
   });
 
   const [addDataError, setAddDataError] = useState<CreateUserError>({
