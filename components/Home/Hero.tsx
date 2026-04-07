@@ -17,7 +17,7 @@ const Hero = () => {
   const t = useTranslations("home");
   const locale = useLocale();
   const isArabic = locale === "ar";
-  const { meals, refreshUserCartItems } = useMenu();
+  const { meals, mutateUserCart } = useMenu();
   const { authedUser } = useAuthContext();
   const [heroIndex, setHeroIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -41,7 +41,7 @@ const Hero = () => {
         created_at: getCurrentDateTime(),
         auth_id: authedUser?.auth_id,
       });
-      await refreshUserCartItems();
+      await mutateUserCart();
       setIsAdding(false);
       router.push(`/${authedUser.username}/cart`);
     }

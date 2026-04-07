@@ -24,15 +24,13 @@ type Props = {
 const AddToCart = ({ meal_id, cart_id, isCartPage }: Props) => {
   const t = useTranslations("signUp");
   const { authedUser } = useAuthContext();
-  const { cartItems, refreshUserCartItems } = useMenu();
+  const { userCart, mutateUserCart } = useMenu();
   const [isAdding, setIsAdding] = useState(false);
   const [isDecrementing, setIsDecrementing] = useState(false);
   const [isIncrementing, setIsIncrementing] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const currentItem = cartItems.find(
-    (cartItem) => cartItem.meal_id === meal_id,
-  );
+  const currentItem = userCart.find((cartItem) => cartItem.meal_id === meal_id);
 
   const handleAddToCart = async (
     e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
@@ -50,7 +48,7 @@ const AddToCart = ({ meal_id, cart_id, isCartPage }: Props) => {
         created_at: getCurrentDateTime(),
         auth_id: authedUser?.auth_id,
       });
-      await refreshUserCartItems();
+      await mutateUserCart();
     }
     setIsAdding(false);
   };
@@ -68,7 +66,7 @@ const AddToCart = ({ meal_id, cart_id, isCartPage }: Props) => {
         quantity: currentItem?.quantity + quantity,
         auth_id: authedUser?.auth_id,
       }).then(async () => {
-        await refreshUserCartItems();
+        await mutateUserCart();
       });
     }
     quantity > 0 ? setIsIncrementing(false) : setIsDecrementing(false);
@@ -78,7 +76,7 @@ const AddToCart = ({ meal_id, cart_id, isCartPage }: Props) => {
     setIsDeleting(true);
     if (cart_id && authedUser) {
       await deleteCartItem(cart_id, authedUser?.auth_id).then(
-        async () => await refreshUserCartItems(),
+        async () => await mutateUserCart(),
       );
     }
     setIsDeleting(false);
@@ -131,7 +129,7 @@ const AddToCart = ({ meal_id, cart_id, isCartPage }: Props) => {
     );
   }
 
-  if (!cartItems || meal_id === -1) {
+  if (!userCart || meal_id === -1) {
     return <span></span>;
   }
 

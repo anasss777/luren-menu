@@ -23,7 +23,7 @@ const PaymentMethod = ({
   const [paymentOptions, setPaymentOptions] = useState("");
   const [initiatePaymentRes, setInitiatePaymentRes] =
     useState<InitiatePaymentRes>();
-  const { cartItems } = useMenu();
+  const { userCart } = useMenu();
 
   const getCardTypeId = (value: number) => {
     handleSetCardTypeId(value);
@@ -33,7 +33,7 @@ const PaymentMethod = ({
     setPaymentOptions("card");
     handleSetPaymentOptions("card");
     const result = await initiatePayment(
-      cartItems.reduce(
+      userCart.reduce(
         (total, item) => total + parseFloat(item.price.toString()),
         0,
       ),

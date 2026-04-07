@@ -23,7 +23,7 @@ const CartOnHeader = () => {
   const isArabic = locale === "ar";
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
-  const { cartItems, refreshUserCartItems } = useMenu();
+  const { userCart, mutateUserCart } = useMenu();
   const { authedUser } = useAuthContext();
 
   const cartRef = useRef<HTMLDivElement | null>(null);
@@ -58,10 +58,10 @@ const CartOnHeader = () => {
   };
 
   useEffect(() => {
-    if (cartItems && cartItems.length > 0) {
-      debounce(() => refreshUserCartItems(), 500); // Debounce with a delay of 500ms
+    if (userCart && userCart.length > 0) {
+      debounce(() => mutateUserCart(), 500); // Debounce with a delay of 500ms
     }
-  }, [cartItems, refreshUserCartItems]);
+  }, [userCart, mutateUserCart]);
 
   return (
     <>
@@ -74,11 +74,11 @@ const CartOnHeader = () => {
           className={`absolute -top-2 text-xs text-white bg-third rounded-full min-w-4 min-h-4 flex items-center
             justify-center px-1 ${isArabic ? "-left-2" : "-right-2"}`}
         >
-          {cartItems?.length ?? 0}
+          {userCart?.length ?? 0}
         </span>
         <span onClick={() => setIsCartOpen(!isCartOpen)}>{svgCartBig}</span>
 
-        {cartItems && cartItems.length > 0 ? (
+        {userCart && userCart.length > 0 ? (
           <div
             className={`border border-gray-200 dark:border-gray-500/50 w-[90vw] lg:w-125 rounded-md  transition-[top]
               duration-500 bg-white dark:bg-lightDark absolute shadow-lg h-auto max-h-96 overflow-auto no-scrollbar ${
@@ -89,7 +89,7 @@ const CartOnHeader = () => {
                 locale === "ar" ? "-left-2 lg:left-0" : "-right-2 lg:right-0"
               }}`}
           >
-            {cartItems
+            {userCart
               ?.sort((a, b) => a.created_at.localeCompare(b.created_at))
               .map((cartItem, index) => (
                 <div
@@ -159,15 +159,15 @@ const CartOnHeader = () => {
                   <button
                     onClick={async () => {
                       setCurrentIndex(index);
-                      if (cartItems.length === 1 && authedUser) {
+                      if (userCart.length === 1 && authedUser) {
                         await clearCart(authedUser?.id, authedUser?.auth_id);
-                        await refreshUserCartItems();
+                        await mutateUserCart();
                       }
                       await deleteCartItem(
                         cartItem?.id,
                         authedUser?.auth_id || "",
                       ).then(async () => {
-                        await refreshUserCartItems();
+                        await mutateUserCart();
                       });
                       setCurrentIndex(null);
                     }}

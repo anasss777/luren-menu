@@ -245,12 +245,12 @@ const Orders = () => {
             className={`vFlex px-2 md:px-0 last:pb-4`}
           >
             <div
-              className={`vFlex border border-gray-200 dark:border-gray-500/30 rounded-xl`}
+              className={`vFlex gap-1 border-gray-200 dark:border-gray-500/30`}
             >
               {/* Order Info header */}
               <div
                 className={`vFlex gap-3 items-start! bg-third/20 dark:bg-white/5 text-gray-400 dark:text-gray-500 px-2 sm:px-4
-                py-2 pt-3 lg:pt-2 rounded-t-xl text-sm font-light`}
+                py-2 pt-3 lg:pt-2 rounded-3xl text-sm font-light`}
               >
                 <div className={`hFlex items-start justify-between gap-2`}>
                   <div
@@ -283,7 +283,7 @@ const Orders = () => {
 
               {/* Order items list */}
               <div
-                className={`vFlex justify-start gap-1 p-1 rounded-b-xl rounded-e-none h-fit max-h-84 overflow-y-scroll`}
+                className={`vFlex justify-start gap-1 p-1 rounded-xl border h-fit max-h-84 overflow-y-scroll`}
               >
                 {groupedOrder.orderItem
                   .sort((a, b) => a.created_at.localeCompare(b.created_at))

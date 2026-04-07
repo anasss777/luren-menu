@@ -19,7 +19,7 @@ const CheckOut = () => {
   const t = useTranslations("profile");
   const locale = useLocale();
   const isArabic = locale === "ar";
-  const { cartItems } = useMenu();
+  const { userCart } = useMenu();
   const { authedUser } = useAuthContext();
   const [paymentOptions, setPaymentOptions] = useState("");
   const [initiatePaymentRes, setInitiatePaymentRes] =
@@ -27,7 +27,7 @@ const CheckOut = () => {
   const [cardTypeId, setCardTypeId] = useState(-1);
   const [address, setAddress] = useState("");
   const totalAmount = Number(
-    cartItems
+    userCart
       .reduce(
         (total, item) => total + Number(item.price) * Number(item.quantity),
         0,
@@ -126,7 +126,7 @@ const CheckOut = () => {
         });
 
         // add order items
-        for (const meal of cartItems) {
+        for (const meal of userCart) {
           await createOrderItem(
             {
               order_id: newOrder?.id,

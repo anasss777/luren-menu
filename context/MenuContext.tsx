@@ -31,9 +31,9 @@ type MenuContextType = {
   getMealsByCategory: (categoryNameEn: string) => Meal[];
   getCategoryByNameEn: (categoryNameEn: string) => Category | undefined;
 
-  cartItems: CartItem[];
-  isCartItemsLoading: boolean;
-  refreshUserCartItems: () => Promise<void>;
+  userCart: CartItem[];
+  isUserCartLoading: boolean;
+  mutateUserCart: KeyedMutator<any>;
 
   userOrders: FullOrder[] | undefined;
   isUserOrdersLoading: boolean;
@@ -49,11 +49,9 @@ const MenuContext = createContext<MenuContextType | undefined>(undefined);
 export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [allOrders, setAllOrders] = useState<FullOrder[]>([]);
   const [isMealsLoading, setIsMealsLoading] = useState(true);
   const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
-  const [isCartItemsLoading, setIsCartItemsLoading] = useState(true);
   const [isAllOrdersLoading, setIsAllOrdersLoading] = useState(true);
   const { authedUser } = useAuthContext();
 
@@ -71,17 +69,17 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
     setIsMealsLoading(false);
   };
 
-  const refreshUserCartItems = async () => {
-    if (authedUser) {
-      setIsCartItemsLoading(true);
-      const fetchedCartItems = await getCartItemsByUserId(
-        authedUser?.id,
-        authedUser?.auth_id,
-      );
-      setCartItems(fetchedCartItems);
-      setIsCartItemsLoading(false);
-    }
-  };
+  const {
+    data: userCart,
+    isLoading: isUserCartLoading,
+    mutate: mutateUserCart,
+  } = useSWR(
+    // Only trigger the request if the user is authenticated
+    authedUser
+      ? `https://luren-api.vercel.app/carts/customer_id/${authedUser?.id}`
+      : null,
+    () => getCartItemsByUserId(authedUser?.id || -1, authedUser?.auth_id || ""),
+  );
 
   const {
     data: userOrders,
@@ -118,11 +116,6 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
     refreshAllOrders();
   }, [authedUser]);
 
-  useEffect(() => {
-    refreshUserCartItems();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authedUser]);
-
   const getMealsByCategory = useCallback(
     (categoryNameEn: string) => {
       return meals.filter((meal) =>
@@ -157,9 +150,9 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
         getMealsByCategory,
         getCategoryByNameEn,
 
-        cartItems,
-        isCartItemsLoading,
-        refreshUserCartItems,
+        userCart,
+        isUserCartLoading,
+        mutateUserCart,
 
         userOrders,
         isUserOrdersLoading,

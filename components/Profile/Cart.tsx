@@ -19,7 +19,7 @@ const Cart = () => {
   const locale = useLocale();
   const isArabic = locale === "ar";
   const { user, authedUser, isUserLoading } = useAuthContext();
-  const { cartItems, isCartItemsLoading } = useMenu();
+  const { userCart, isUserCartLoading } = useMenu();
   const router = useRouter();
 
   if (
@@ -39,7 +39,7 @@ const Cart = () => {
     );
   }
 
-  if (isCartItemsLoading && isUserLoading) {
+  if (isUserCartLoading && isUserLoading) {
     return (
       <div className={`vFlex justify-start gap-10 h-96 w-full md:w-3/4`}>
         <Heading title={t("cart")} />
@@ -53,7 +53,7 @@ const Cart = () => {
     );
   }
 
-  if (cartItems.length === 0 && !isCartItemsLoading) {
+  if (userCart.length === 0 && !isUserCartLoading) {
     return (
       <div className={`vFlex justify-start gap-10 h-96 w-full md:w-3/4`}>
         <Heading title={t("cart")} />
@@ -90,7 +90,7 @@ const Cart = () => {
       <Heading title={t("cart")} />
 
       <div className={`vFlex justify-start gap-2 px-3 h-full`}>
-        {cartItems.map((cartItem) => (
+        {userCart.map((cartItem) => (
           <CartRow key={cartItem.id} cartItem={cartItem} />
         ))}
       </div>
@@ -100,7 +100,7 @@ const Cart = () => {
           {t("totalPrice")}:{" "}
           <span className={`text-third`}>
             {Number(
-              cartItems
+              userCart
                 .reduce(
                   (total, item) =>
                     total + Number(item.price) * Number(item.quantity),
