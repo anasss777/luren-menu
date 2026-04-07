@@ -19,8 +19,7 @@
     "categories": "Categories"
   },
   "home": {
-    "tagline": "Discover what's new from",
-    "fancyWord": "Luren",
+    "tagline": "Discover what's new from Luren",
     "discoverNow": "Discover Now",
     "exploreMenu": "Explore Our Diverse Menu",
     "coldCaffeine": "Cold Caffeine",
@@ -228,7 +227,19 @@
     "ordering": "Ordering",
     "setting": "Setting",
     "noProductForCategory": "No products found under category:",
-    "of": "Of"
+    "of": "Of",
+    "Name": "Name",
+    "Username": "Username",
+    "Email": "Email",
+    "Phone": "Phone",
+    "Address": "Address",
+    "Admin": "Admin",
+    "Chef": "Chef",
+    "hero": "Hero",
+    "tagline_ar": "Tagline (Arabic)",
+    "tagline_en": "Tagline (English)",
+    "orderNow": "Order Now",
+    "saveHero": "Save"
   },
   "ordersPage": {
     "title": "Luren",

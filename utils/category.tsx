@@ -1,8 +1,8 @@
 import firebase from "@/firebase";
 import { Category } from "@/types/category";
+import { ItemsOrder } from "@/types/meal";
 
 const API_URL = "https://luren-api.vercel.app/categories";
-// const API_URL = "http://localhost:3001/categories";
 
 // Fetch all categories
 export async function getCategories(): Promise<Category[]> {
@@ -86,6 +86,27 @@ export async function updateCategory(data: {
     console.error(error);
     return null;
   }
+}
+
+// Reorder categories sorting
+export async function reorderCategories(itemsOrder: ItemsOrder[]) {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(`${API_URL}/reorder_categories`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ itemsOrder }),
+  });
+
+  if (!res.ok) {
+    const errorMessage = `Error: ${res.status} ${res.statusText}`;
+    throw new Error(errorMessage);
+  }
+
+  return res.json();
 }
 
 // Delete a category by ID

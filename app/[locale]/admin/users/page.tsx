@@ -152,13 +152,13 @@ const UsersPage = () => {
         <div className="vFlex">
           <div className="vFlex justify-start text-sm border border-gray-400/30 rounded-md overflow-x-auto">
             <div className="hFlex text-primary/70 py-2 text-center font-bold text-base bg-third/20 pe-3">
-              <p className="w-[20%]">Name</p>
-              <p className="w-[12%]">Username</p>
-              <p className="w-[20%]">Email</p>
-              <p className="w-[8%]">Phone</p>
-              <p className="w-[30%]">Address</p>
-              <p className="w-[5%]">Admin</p>
-              <p className="w-[5%]">Chef</p>
+              <p className="w-[20%]">{t("Name")}</p>
+              <p className="w-[12%]">{t("Username")}</p>
+              <p className="w-[20%]">{t("Email")}</p>
+              <p className="w-[8%]">{t("Phone")}</p>
+              <p className="w-[30%]">{t("Address")}</p>
+              <p className="w-[5%]">{t("Admin")}</p>
+              <p className="w-[5%]">{t("Chef")}</p>
             </div>
 
             <div
@@ -209,14 +209,14 @@ const UsersPage = () => {
 
       <div className="vFlex">
         <div className="vFlex justify-start text-sm border border-gray-400/30 rounded-md overflow-x-auto">
-          <div className="hFlex text-primary/70 py-2 text-center font-bold text-base bg-third/20 pe-3">
-            <p className="w-[20%]">Name</p>
-            <p className="w-[12%]">Username</p>
-            <p className="w-[20%]">Email</p>
-            <p className="w-[8%]">Phone</p>
-            <p className="w-[30%]">Address</p>
-            <p className="w-[5%]">Admin</p>
-            <p className="w-[5%]">Chef</p>
+          <div className="hFlex text-primary/70 py-2 text-center font-bold text-sm bg-third/20 pe-3">
+            <p className="w-[20%]">{t("Name")}</p>
+            <p className="w-[12%]">{t("Username")}</p>
+            <p className="w-[20%]">{t("Email")}</p>
+            <p className="w-[8%]">{t("Phone")}</p>
+            <p className="w-[30%]">{t("Address")}</p>
+            <p className="w-[5%]">{t("Admin")}</p>
+            <p className="w-[5%]">{t("Chef")}</p>
           </div>
 
           <div

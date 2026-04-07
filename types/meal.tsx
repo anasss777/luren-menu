@@ -10,6 +10,7 @@ export type Meal = {
   categories?: Category[];
   price: string;
   photo: string;
+  hero_order: number;
   is_available: number;
   created_at: string;
 };
@@ -26,4 +27,9 @@ export type Product = {
   category: FCategory;
   price: string;
   isActive: boolean;
+};
+
+export type ItemsOrder = {
+  id: number;
+  order: number;
 };

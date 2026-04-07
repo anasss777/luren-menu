@@ -10,7 +10,6 @@ import {
   svgDeleteGraySmall,
   svgEditGray,
   svgLoadingWhite,
-  //   svgProfileDesktop,
   svgProfileMobile,
 } from "../svgPaths";
 import Swal from "sweetalert2";

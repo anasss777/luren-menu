@@ -1,6 +1,6 @@
 import firebase from "@/firebase";
 import { Category } from "@/types/category";
-import { Meal } from "@/types/meal";
+import { ItemsOrder, Meal } from "@/types/meal";
 const API_URL = "https://luren-api.vercel.app/meals";
 // const API_URL = "http://localhost:3001/meals";
 
@@ -234,6 +234,27 @@ export async function updateMeal(
 
   if (!res.ok) {
     throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}
+
+// Reorder hero section items
+export async function reorderHerosItems(itemsOrder: ItemsOrder[]) {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(`${API_URL}/reorder_hero_items`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ itemsOrder }),
+  });
+
+  if (!res.ok) {
+    const errorMessage = `Error: ${res.status} ${res.statusText}`;
+    throw new Error(errorMessage);
   }
 
   return res.json();

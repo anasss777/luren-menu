@@ -19,8 +19,7 @@
     "categories": "التصنيفات"
   },
   "home": {
-    "tagline": "اكتشف الجديد من ",
-    "fancyWord": "لورين",
+    "tagline": "اكتشف الجديد من Luren",
     "discoverNow": "إكتشف الأن",
     "exploreMenu": "تصفح قائمتنا المتنوعة",
     "coldCaffeine": "كافيين بارد",
@@ -228,7 +227,19 @@
     "ordering": "ترتيب",
     "setting": "تعديل",
     "noProductForCategory": "لم يتم العثور على أي منتجات ضمن الفئة:",
-    "of": "من"
+    "of": "من",
+    "Name": "الإسم",
+    "Username": "إسم المستخدم",
+    "Email": "البريد الإلكتروني",
+    "Phone": "رقم الهاتف",
+    "Address": "العنوان",
+    "Admin": "أدمن",
+    "Chef": "طباخ",
+    "hero": "هيرو",
+    "tagline_ar": "الشعار بالعربية",
+    "tagline_en": "الشعار بالإنجليزية",
+    "orderNow": "أُطلب الأن",
+    "saveHero": "حفظ"
   },
   "ordersPage": {
     "title": "لورين",

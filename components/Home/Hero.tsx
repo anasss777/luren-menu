@@ -1,5 +1,6 @@
 "use client";
 
+import { makeLurenFancy } from "@/utils/common";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -39,11 +40,7 @@ const Hero = () => {
         bg-gray-50 z-10"
         >
           <p className="text-3xl text-primary text-center">
-            {t("tagline")}
-            <span className="font-imperial-script text-third text-4xl">
-              {" "}
-              {t("fancyWord")}
-            </span>
+            {makeLurenFancy(t("tagline"))}
           </p>
 
           <button className="btn bg-third shadow-lg hover:px-6">

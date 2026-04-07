@@ -4,7 +4,11 @@ import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 import { svgDelete, svgEdit } from "@/components/svgPaths";
 import { Category } from "@/types/category";
-import { deleteCategory, updateCategory } from "@/utils/category";
+import {
+  deleteCategory,
+  reorderCategories,
+  updateCategory,
+} from "@/utils/category";
 import Swal from "sweetalert2";
 import Loading from "@/components/Common/Loading";
 import { Link } from "@/i18n/routing";
@@ -13,21 +17,20 @@ import { useMenu } from "@/context/MenuContext";
 import { Reorder } from "framer-motion";
 import Heading from "@/components/Common/Heading";
 import AddCategory from "@/components/Category/AddCategory";
+import { computeCategoriesOrder } from "@/utils/common";
 
 const AdminCategorytPage = () => {
   const locale = useLocale();
   const isArabic = locale === "ar";
   const t = useTranslations("admin");
-  const { categories, refreshCategories } = useMenu();
+  const { categories, isCategoriesLoading, refreshCategories } = useMenu();
   const [updatedCategories, setUpdatedCategories] = useState<Category[]>([]);
 
   const handleReorder = async (categories: Category[]) => {
     setUpdatedCategories(categories);
+    await reorderCategories(computeCategoriesOrder(categories));
 
-    categories.map(async (category, index) => {
-      await updateCategory({ id: category.id, sort_order: index });
-      await refreshCategories();
-    });
+    await refreshCategories();
   };
 
   const handleDeleteCategory = (category: Category) => {
@@ -43,6 +46,9 @@ const AdminCategorytPage = () => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         await deleteCategory(category);
+        const categoriesAfterDelete = categories.filter((i) => i !== category);
+        setUpdatedCategories(categoriesAfterDelete);
+        await reorderCategories(computeCategoriesOrder(categoriesAfterDelete));
         await refreshCategories();
       }
     });
@@ -52,7 +58,8 @@ const AdminCategorytPage = () => {
     setUpdatedCategories(
       categories?.sort((a, b) => a.sort_order - b.sort_order) || [],
     );
-  }, [categories]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isCategoriesLoading]);
 
   if (categories.length === 0) {
     return <Loading />;

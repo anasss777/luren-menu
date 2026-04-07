@@ -1,13 +1,12 @@
 "use client";
 
-import React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import {
   svgCategory,
+  svgHero,
   svgMenu,
   svgOrder,
-  svgOverview,
   svgUsers,
   third,
 } from "../svgPaths";
@@ -92,6 +91,24 @@ const SidebarContent = () => {
           {svgOrder(17, 17, third)}
         </span>
         {t("orders")}
+      </Link>
+
+      {/* Hero button */}
+      <Link
+        href="/admin/hero"
+        locale={locale}
+        className={`w-full py-2 text-third hover:text-gray-50 hover:bg-primary/50 transition-all duration-300 ease-linear px-2 
+          rounded-md flex flex-row justify-start items-center gap-2 ${
+            currentPage === `/${locale}/admin/hero` &&
+            "bg-primary hover:bg-primary/90 text-white font-semibold transition-all ease-linear"
+          }`}
+      >
+        <span
+          className={`dark:bg-gray-900 bg-secondary rounded-full border border-third p-1.5`}
+        >
+          {svgHero}
+        </span>
+        {t("hero")}
       </Link>
     </div>
   );

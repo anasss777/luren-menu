@@ -1,4 +1,7 @@
+import { Category } from "@/types/category";
+import { Meal } from "@/types/meal";
 import { FullOrder } from "@/types/orders";
+import parse from "html-react-parser";
 
 export const convertToKebabCase = (str: string): string => {
   return str
@@ -140,3 +143,37 @@ export function groupByOrderNumber(orderItems: FullOrder[]) {
 
   return groupedArray;
 }
+
+export const computeItemsOrder = (items: Meal[]) => {
+  return items.map((item, index) => ({
+    id: item.id,
+    order: index,
+  }));
+};
+
+export const computeCategoriesOrder = (items: Category[]) => {
+  return items.map((item, index) => ({
+    id: item.id,
+    order: index,
+  }));
+};
+
+export const parseHTML = (html: string) => {
+  return parse(
+    html.replace(
+      /<ol>\s*(<li[^>]+data-list="bullet"[^>]*>[\s\S]*?<\/li>)+\s*<\/ol>/g,
+      (match) => {
+        return match.replace(/<ol>/, "<ul>").replace(/<\/ol>/, "</ul>");
+      },
+    ),
+  );
+};
+
+export const makeLurenFancy = (text: string) => {
+  return parseHTML(
+    text.replace(
+      /\bluren\b/gi, // match whole word only, case-insensitive
+      `<span class="font-imperial-script text-third text-4xl">Luren</span>`,
+    ),
+  );
+};
