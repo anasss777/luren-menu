@@ -30,7 +30,9 @@ const AddToCart = ({ meal_id, cart_id, isCartPage }: Props) => {
   const [isIncrementing, setIsIncrementing] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const currentItem = userCart.find((cartItem) => cartItem.meal_id === meal_id);
+  const currentItem = userCart?.find(
+    (cartItem) => cartItem.meal_id === meal_id,
+  );
 
   const handleAddToCart = async (
     e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
