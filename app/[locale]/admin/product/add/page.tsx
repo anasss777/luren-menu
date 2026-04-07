@@ -291,6 +291,7 @@ const AdminAddProdcut = () => {
                 photo: imageUrl || "",
                 categories: SelectedCategories,
                 price,
+                hero_order: -1,
                 is_available: isActive ? 1 : 0,
                 created_at: getCurrentDateTime(),
               },
