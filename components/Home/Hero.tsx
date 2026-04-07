@@ -15,7 +15,8 @@ const Hero = () => {
   const [isPaused, setIsPaused] = useState(false);
   const heroMeals = meals
     .filter((meal) => meal.hero_order > -1)
-    .sort((a, b) => a.hero_order - b.hero_order);
+    .sort((a, b) => a.hero_order - b.hero_order)
+    .slice(0, 4);
 
   const firstMeal = heroMeals[heroIndex];
 
@@ -31,13 +32,13 @@ const Hero = () => {
 
   return (
     <div
-      className="flex justify-center items-center relative w-full h-screen md:h-[90vh] overflow-hidden"
+      className="vFlex relative w-full h-full md:h-[90vh] pt-4 pb-20 overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       <div
-        className="absolute top-5 w-[95%] md:w-3/4 h-3/4 rounded-2xl border border-third overflow-clip flex flex-col md:flex-row
-        justify-start items-start gap-5 md:gap-20 bg-third/5"
+        className="md:absolute md:top-5 w-[95%] md:w-3/4 h-fit md:h-3/4 rounded-2xl border border-third overflow-clip flex flex-col
+        md:flex-row justify-start items-start gap-5 md:gap-20 bg-third/5 pb-16 md:pb-0"
       >
         <Image
           src={firstMeal ? firstMeal.photo : "/images/luren-burger.jpg"}
@@ -78,10 +79,14 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className={`absolute bottom-40 md:bottom-14 hFlex gap-4 md:gap-6`}>
+      <div
+        className={`absolute left-1 bottom-6 md:left-0 md:bottom-14 hFlex gap-4 md:gap-6`}
+      >
         {heroMeals
           .filter((m) => m.id !== firstMeal.id)
           .map((meal) => {
+            const mealName = isArabic ? meal.name_ar : meal.name_en;
+
             return (
               <div
                 key={meal.id}
@@ -90,15 +95,15 @@ const Hero = () => {
               >
                 <Image
                   src={meal.photo}
-                  alt={isArabic ? meal.name_ar : meal.name_en}
+                  alt={mealName}
                   height={256}
                   width={256}
-                  className={`absolute md:-top-4 md:-left-4 -top-3 -left-3 object-cover h-12 w-12 md:h-20 md:w-20 rounded-full shadow-Card
+                  className={`absolute md:-top-4 md:-left-4 -top-3 -left-3 object-cover h-14 w-14 md:h-20 md:w-20 rounded-full shadow-Card
                   shadow-third/30 border border-third`}
                 />
 
                 <div
-                  className={`vFlex justify-around items-start px-2 bg-secondary border border-third h-20 w-20 md:h-32 md:w-32
+                  className={`vFlex justify-around items-start px-2 bg-secondary border border-third h-24 w-24 md:h-32 md:w-32
                   rounded-3xl`}
                 >
                   {/* Price */}
@@ -115,9 +120,11 @@ const Hero = () => {
 
                   {/* Name */}
                   <p
-                    className={`text-[8px] md:text-xs text-third font-bold h-1/3`}
+                    className={`text-[10px] md:text-xs text-third font-bold h-1/3`}
                   >
-                    {isArabic ? meal.name_ar : meal.name_en}
+                    {mealName.length > 25
+                      ? `${mealName.slice(0, 25)}...`
+                      : mealName}
                   </p>
                 </div>
               </div>
