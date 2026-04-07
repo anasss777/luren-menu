@@ -26,7 +26,7 @@ export default async function LocaleLayout({
       <body
         className={`${
           notoKufiArabic.className
-        } dark:bg-darkBg bg-gray-50 flex flex-col min-h-screen ${
+        } dark:bg-darkBg bg-gray-50 flex flex-col min-h-screen font-tajawal! ${
           locale === "ar" && "rtl"
         }`}
       >

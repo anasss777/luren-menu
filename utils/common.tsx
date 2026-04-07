@@ -171,7 +171,7 @@ export const parseHTML = (html: string) => {
 
 export const makeLurenFancy = (text: string) => {
   return parseHTML(
-    text.replace(
+    text?.replace(
       /\bluren\b/gi, // match whole word only, case-insensitive
       `<span class="font-imperial-script text-third text-4xl">Luren</span>`,
     ),

@@ -48,11 +48,14 @@ export default function HeroSectionPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMealsLoading]);
 
+  const mealsWithPhoto = meals?.filter(
+    (meal) => meal.photo && meal.photo.length > 0,
+  );
   const filteredItems = useMemo(() => {
-    const serachedItems = searchMeals(query, meals);
+    const serachedItems = searchMeals(query, mealsWithPhoto);
 
     return serachedItems.filter((meal) => !selected.includes(meal));
-  }, [meals, query, selected]);
+  }, [mealsWithPhoto, query, selected]);
 
   const addItem = async (meal: Meal) => {
     if (selected.length >= 10) {
@@ -134,7 +137,7 @@ export default function HeroSectionPage() {
           {/* Search bar */}
           <div className={`vFlex items-start gap-1`}>
             <p className="text-xs font-light text-gray-400 vFlex">
-              Showing {filteredItems.length} of {meals.length} items
+              Showing {filteredItems.length} of {mealsWithPhoto.length} items
             </p>
             <div className={`w-125`}>
               <input

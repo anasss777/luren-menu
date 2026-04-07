@@ -35,7 +35,7 @@ const ProductDetails = ({
 
   return (
     <div
-      className={`flex flex-col justify-start items-center gap-1 bg-secondary dark:bg-darkBg m-5 rounded-lg overflow-y-auto h-fit
+      className={`flex flex-col justify-start items-center gap-1 bg-gray-50 dark:bg-darkBg m-5 rounded-lg overflow-y-auto h-fit
         w-fit mx-auto`}
     >
       <button
