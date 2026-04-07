@@ -26,7 +26,10 @@
     "mainCourse": "الوجبة الرئيسية",
     "desserts": "الحلويات",
     "allCategories": "كل التصنيفات",
-    "searchProducts": "بحث..."
+    "searchProducts": "بحث...",
+    "signInRequired": "تسجيل الدخول مطلوب",
+    "pleaseSignIn": "يرجى تسجيل الدخول لإضافة عناصر إلى السلة",
+    "signIn": "تسجيل الدخول"
   },
   "header": {
     "goToCart": "الذهاب إلى السلة",

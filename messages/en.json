@@ -26,7 +26,10 @@
     "mainCourse": "Main Course",
     "desserts": "Desserts",
     "allCategories": "All Categories",
-    "searchProducts": "Search..."
+    "searchProducts": "Search...",
+    "signInRequired": "Sign in required",
+    "pleaseSignIn": "Please sign in to add items to cart",
+    "signIn": "Sign In"
   },
   "header": {
     "goToCart": "Go To Cart",

@@ -76,7 +76,11 @@ const Header = () => {
         </Link>
       </div>
 
-      {windowWidth < 1024 && <CartOnHeader />}
+      {windowWidth < 1024 && (
+        <div className={`me-2`}>
+          <CartOnHeader />
+        </div>
+      )}
 
       {windowWidth >= 1024 && (
         <div className={`lg:flex flex-row items-center gap-3 hidden`}>

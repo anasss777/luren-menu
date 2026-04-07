@@ -1,24 +1,51 @@
 "use client";
 
+import { useAuthContext } from "@/context/AuthContext";
 import { useMenu } from "@/context/MenuContext";
-import { makeLurenFancy } from "@/utils/common";
+import { useRouter } from "@/i18n/routing";
+import { Meal } from "@/types/meal";
+import { createCart } from "@/utils/cart";
+import { getCurrentDateTime, makeLurenFancy } from "@/utils/common";
+import { Button, Modal } from "@heroui/react";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { svgLoadingWhiteSmall } from "../svgPaths";
 
 const Hero = () => {
   const t = useTranslations("home");
   const locale = useLocale();
   const isArabic = locale === "ar";
-  const { meals } = useMenu();
+  const { meals, refreshUserCartItems } = useMenu();
+  const { authedUser } = useAuthContext();
   const [heroIndex, setHeroIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
+  const router = useRouter();
   const heroMeals = meals
     .filter((meal) => meal.hero_order > -1)
     .sort((a, b) => a.hero_order - b.hero_order)
     .slice(0, 4);
 
   const firstMeal = heroMeals[heroIndex];
+
+  const handleOrderNow = async (meal: Meal) => {
+    if (authedUser) {
+      setIsAdding(true);
+      await createCart({
+        customer_id: authedUser?.id,
+        customer_username: authedUser?.username,
+        meal_id: meal?.id,
+        quantity: 1,
+        created_at: getCurrentDateTime(),
+        auth_id: authedUser?.auth_id,
+      });
+      await refreshUserCartItems();
+      setIsAdding(false);
+      router.push(`/${authedUser.username}/cart`);
+    }
+  };
 
   useEffect(() => {
     if (isPaused || heroMeals.length === 0) return;
@@ -72,9 +99,57 @@ const Hero = () => {
               </span>
             </p>
 
-            <button className="btn bg-third shadow-lg hover:bg-third/70 hover:shadow-none transition-all duration-300 ease-linear">
-              {t("orderNow")}
-            </button>
+            {authedUser ? (
+              <button
+                onClick={() => handleOrderNow(firstMeal)}
+                className="hFlex gap-2 w-fit btn bg-third shadow-lg hover:bg-third/70 hover:shadow-none transition-all duration-300
+                ease-linear"
+              >
+                {isAdding && <span>{svgLoadingWhiteSmall}</span>}
+                <span>{t("orderNow")}</span>
+              </button>
+            ) : (
+              <Modal key="blur">
+                <Button
+                  onClick={(e) => e.stopPropagation()}
+                  className="btn bg-third shadow-lg hover:bg-third/70 hover:shadow-none transition-all duration-300 ease-linear"
+                >
+                  {t("orderNow")}
+                </Button>
+
+                <Modal.Backdrop variant="blur">
+                  <Modal.Container placement="center">
+                    <Modal.Dialog className="sm:max-w-90">
+                      <Modal.CloseTrigger />
+
+                      <Modal.Header>
+                        <Modal.Heading
+                          className={`text-primary text-xl font-bold text-center mt-4`}
+                        >
+                          {t("signInRequired")}
+                        </Modal.Heading>
+                      </Modal.Header>
+
+                      <Modal.Body
+                        className={`mt-5 mb-2 overflow-hidden mx-auto`}
+                      >
+                        <p>{t("pleaseSignIn")}</p>
+                      </Modal.Body>
+
+                      <Modal.Footer className={`mx-auto`}>
+                        <Link
+                          onClick={(e) => e.stopPropagation()}
+                          href={`/sign-in`}
+                          className={`btn bg-third`}
+                        >
+                          {t("signIn")}
+                        </Link>
+                      </Modal.Footer>
+                    </Modal.Dialog>
+                  </Modal.Container>
+                </Modal.Backdrop>
+              </Modal>
+            )}
           </div>
         </div>
       </div>
