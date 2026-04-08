@@ -18,7 +18,7 @@ const ProfileSidebar = () => {
   const { authedUser, isUserLoading } = useAuthContext();
 
   const rawSections = [
-    { id: 0, name: t("overview"), pageURL: `/${profile}` },
+    // { id: 0, name: t("overview"), pageURL: `/${profile}` },
     { id: 1, name: t("profile"), pageURL: `/${profile}/profile` },
     { id: 2, name: t("cart"), pageURL: `/${profile}/cart` },
     { id: 3, name: t("orders"), pageURL: `/${profile}/orders` },
