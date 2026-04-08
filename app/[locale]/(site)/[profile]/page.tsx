@@ -27,15 +27,17 @@ const ProfilePage = () => {
     return <div>Nope</div>;
   }
 
-  return (
-    <div
-      className={`vFlex md:hFlex justify-start items-start! py-4 px-2 gap-4 h-fit md:h-full md:min-h-screen`}
-    >
-      <ProfileSidebar />
+  return router.push(`/${locale}/${authedUser?.username}/profile`);
 
-      <Overview />
-    </div>
-  );
+  // return (
+  //   <div
+  //     className={`vFlex md:hFlex justify-start items-start! py-4 px-2 gap-4 h-fit md:h-full md:min-h-screen`}
+  //   >
+  //     <ProfileSidebar />
+
+  //     {/* <Overview /> */}
+  //   </div>
+  // );
 };
 
 export default ProfilePage;
