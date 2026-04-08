@@ -173,8 +173,8 @@ const Hero = () => {
                   alt={mealName}
                   height={256}
                   width={256}
-                  className={`absolute md:-top-4 md:-left-4 -top-3 -left-3 object-cover h-14 w-14 md:h-20 md:w-20 rounded-full shadow-Card
-                  shadow-third/30 border border-third`}
+                  className={`absolute md:-top-4 -top-3 object-cover h-14 w-14 md:h-20 md:w-20 rounded-full shadow-Card shadow-third/30
+                  border border-third ${isArabic ? "md:-right-4 -right-3" : "md:-left-4 -left-3"}`}
                 />
 
                 <div

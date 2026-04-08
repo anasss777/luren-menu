@@ -38,7 +38,7 @@ const CartRow = ({ cartItem }: Props) => {
         {/* Product Category */}
         <Link
           href={`/category/${slugify(cartItem.meal_categories_en)}`}
-          className={`hFlex w-fit gap-1 text-gray-400 hover:text-third transition-colors duration-300 ease-linear`}
+          className={`hFlex w-fit gap-1 text-gray-400 text-xs hover:text-third transition-colors duration-300 ease-linear`}
         >
           {isArabic ? cartItem.meal_categories_ar : cartItem.meal_categories_en}
         </Link>
