@@ -1,3 +1,5 @@
+"use client";
+
 import { useLocale } from "next-intl";
 import { svgKwt, svgUk } from "../svgPaths";
 import { Link, usePathname } from "@/i18n/routing";
