@@ -7,6 +7,7 @@ import React, { useState } from "react";
 import ProductDetails from "./ProductDetails";
 import { Category } from "@/types/category";
 import AddToCart from "./Cart/AddToCart";
+import { usePathname } from "next/navigation";
 
 type Props = {
   meal_id: number;
@@ -29,6 +30,7 @@ const Card = ({
   categories,
   price,
 }: Props) => {
+  const currentPage = usePathname();
   const locale = useLocale();
   const isArabic = locale === "ar";
   const [openImage, setOpenImage] = useState(false);
@@ -39,6 +41,8 @@ const Card = ({
     : nameEn.length < 40
       ? nameEn
       : `${nameEn.slice(0, 40)}...`;
+
+  const isMenuPage = currentPage === `/${locale}/menu`;
 
   return (
     <Popup
@@ -74,7 +78,7 @@ const Card = ({
                 {price} {isArabic ? "د.ك" : "KWD"}
               </p>
 
-              <AddToCart meal_id={meal_id} />
+              {!isMenuPage && <AddToCart meal_id={meal_id} />}
             </div>
           </div>
         </div>

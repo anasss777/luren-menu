@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import { Category } from "@/types/category";
 import AddToCart from "./Cart/AddToCart";
+import { usePathname } from "next/navigation";
 
 type Props = {
   openImage: boolean;
@@ -30,8 +31,11 @@ const ProductDetails = ({
   categories,
   price,
 }: Props) => {
+  const currentPage = usePathname();
   const locale = useLocale();
   const isArabic = locale === "ar";
+
+  const isMenuPage = currentPage === `/${locale}/menu`;
 
   return (
     <div
@@ -74,7 +78,7 @@ const ProductDetails = ({
               {price} {isArabic ? "د.ك" : "KWD"}
             </p>
 
-            <AddToCart meal_id={meal_id} />
+            {!isMenuPage && <AddToCart meal_id={meal_id} />}
           </div>
         </div>
       </div>

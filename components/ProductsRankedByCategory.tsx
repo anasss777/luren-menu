@@ -20,7 +20,11 @@ type MealRank = {
   categoryNameAr: string;
 };
 
-const ProductsRankedByCategory = () => {
+type Props = {
+  isMenuPage?: boolean;
+};
+
+const ProductsRankedByCategory = ({ isMenuPage }: Props) => {
   const t = useTranslations("home");
   const { categories, meals, isMealsLoading } = useMenu();
   const locale = useLocale();
@@ -73,9 +77,14 @@ const ProductsRankedByCategory = () => {
 
   return (
     <div className={`vFlex gap-4 lg:gap-10`}>
-      <p id="categories" className="text-third text-2xl md:text-4xl font-bold">
-        {t("allCategories")}
-      </p>
+      {!isMenuPage && (
+        <p
+          id="categories"
+          className="text-third text-2xl md:text-4xl font-bold"
+        >
+          {t("allCategories")}
+        </p>
+      )}
 
       <div
         className={`sticky top-14 md:top-20 vFlex gap-2 py-2 bg-thirdLight mb-10 z-10`}

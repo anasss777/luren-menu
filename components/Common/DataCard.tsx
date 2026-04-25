@@ -1,6 +1,5 @@
 import { Link } from "@/i18n/routing";
-import React, { JSX } from "react";
-import LoadingCard from "./LoadingCard";
+import { JSX } from "react";
 
 type Props = {
   svgPath: JSX.Element;
@@ -27,11 +26,8 @@ const DataCard = ({ svgPath, title, value, link }: Props) => {
       <p className="text-xs font-bold text-primary/60 uppercase tracking-wider">
         {title}
       </p>
-      {value ? (
-        <p className="text-2xl font-bold text-shadow-sm text-third">{value}</p>
-      ) : (
-        <LoadingCard style={`h-5 w-20 rounded-sm`} />
-      )}
+
+      <p className="text-2xl font-bold text-shadow-sm text-third">{value}</p>
     </Link>
   );
 };

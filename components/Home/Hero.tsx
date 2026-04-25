@@ -64,8 +64,8 @@ const Hero = () => {
       onMouseLeave={() => setIsPaused(false)}
     >
       <div
-        className="md:absolute md:top-5 w-[95%] md:w-3/4 h-fit md:h-3/4 rounded-2xl border border-third overflow-clip flex flex-col
-        md:flex-row justify-start items-start gap-5 md:gap-20 bg-third/5 pb-16 md:pb-0"
+        className="md:absolute md:top-5 w-[95%] lg:w-4/5 h-fit md:h-3/4 rounded-2xl border border-third overflow-clip flex flex-col
+        md:flex-row justify-start items-start gap-5 md:gap-10 bg-third/5 pb-16 md:pb-0"
       >
         <Image
           src={firstMeal ? firstMeal.photo : "/images/luren-burger.jpg"}
@@ -75,12 +75,12 @@ const Hero = () => {
           className="w-full md:min-w-[50%] md:w-1/2 h-full min-[450px]:h-3/4 md:h-full object-cover"
         />
 
-        <div className="vFlex gap-4 h-full md:w-1/2 w-full px-5 md:px-0 dark:bg-darkBg z-10">
+        <div className="vFlex gap-4 h-full md:w-1/2 w-full px-5 md:px-5 lg:px-10 dark:bg-darkBg z-10">
           <p className="text-4xl text-primary text-center">
             {isArabic ? firstMeal?.name_ar : firstMeal?.name_en}
           </p>
 
-          <p className="text-2xl text-primary text-center">
+          <p className="text-sm md:text-lg text-third text-center">
             {makeLurenFancy(
               isArabic
                 ? firstMeal?.description_ar || t("tagline")

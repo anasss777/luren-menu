@@ -45,6 +45,7 @@ const Header = () => {
   }, []);
 
   if (
+    currentPage === `/${locale}/menu` ||
     currentPage === `/${locale}/sign-up` ||
     currentPage === `/${locale}/sign-in`
   ) {
@@ -53,8 +54,8 @@ const Header = () => {
 
   return (
     <div
-      className={`sticky top-0 transition-all z-40 hFlex justify-between h-fit py-0 lg:py-0 px-2 md:px-10 xl:px-20 bg-gray-50
-        dark:bg-darkBg border-b border-primary ${
+      className={`sticky top-0 transition-all z-40 hFlex justify-between h-fit px-2 md:px-10 xl:px-20 bg-gray-50 dark:bg-darkBg border-b
+        border-primary ${
           scrolling ? "bg-gray-50/95 dark:bg-darkBg/95" : "bg-gray-50"
         }`}
     >

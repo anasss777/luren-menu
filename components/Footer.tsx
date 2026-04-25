@@ -15,6 +15,7 @@ const Footer = () => {
   const { authedUser } = useAuthContext();
 
   if (
+    currentPage === `/${locale}/menu` ||
     currentPage === `/${locale}/sign-up` ||
     currentPage === `/${locale}/sign-in` ||
     currentPage.includes(`/${locale}/${authedUser?.username}`)
