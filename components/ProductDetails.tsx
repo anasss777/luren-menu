@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import { svgClose } from "./svgPaths";
 import Image from "next/image";
 import { useLocale } from "next-intl";
@@ -36,18 +38,33 @@ const ProductDetails = ({
   const isArabic = locale === "ar";
 
   const isMenuPage = currentPage === `/${locale}/menu`;
+  const [windowWidth, setWindowWidth] = useState(0);
+
+  useEffect(() => {
+    const updateWidth = () => {
+      const width = window.innerWidth;
+      setWindowWidth(width);
+    };
+
+    updateWidth(); // Set initial value
+    window.addEventListener("resize", updateWidth); // Update on resize
+
+    return () => window.removeEventListener("resize", updateWidth); // Cleanup
+  }, []);
 
   return (
     <div
       className={`flex flex-col justify-start items-center gap-1 bg-gray-50 dark:bg-darkBg m-5 rounded-lg overflow-y-auto h-fit
         w-fit mx-auto`}
     >
-      <button
-        className={`absolute top-0 lg:right-10 -right-3 z-10 bg-[#ff0000] rounded-full w-7.5 h-7.5 cursor-pointer`}
-        onClick={() => setOpenImage(!openImage)}
-      >
-        {svgClose}
-      </button>
+      {windowWidth < 1024 && (
+        <button
+          className={`absolute top-0 lg:right-10 -right-3 z-10 bg-[#ff0000] rounded-full w-7.5 h-7.5 cursor-pointer`}
+          onClick={() => setOpenImage(!openImage)}
+        >
+          {svgClose}
+        </button>
+      )}
 
       <div
         className={`flex flex-col lg:flex-row justify-center items-center gap-10`}
@@ -57,12 +74,22 @@ const ProductDetails = ({
           alt={""}
           height={1024}
           width={1024}
-          className={`object-cover lg:h-fit lg:w-[40vw] h-fit min-[430px]:h-[50vh] w-full`}
+          className={`object-cover lg:w-[40vw] h-fit lg:h-[90vh] min-[430px]:h-[50vh] w-full`}
         />
 
         <div
-          className={`flex flex-col justify-start items-start w-full lg:w-[40vw] lg:h-[35vh] px-6 py-5 overflow-y-scroll`}
+          className={`relative flex flex-col justify-center items-start w-full lg:w-[20vw] h-fit lg:h-[90vh] min-[430px]:h-[50vh]
+            px-6 py-5 overflow-y-scroll`}
         >
+          {windowWidth >= 1024 && (
+            <button
+              className={`absolute top-3 left-0 bg-[#ff0000] rounded-full w-7.5 h-7.5 cursor-pointer`}
+              onClick={() => setOpenImage(!openImage)}
+            >
+              {svgClose}
+            </button>
+          )}
+
           <p className={`text-third font-light mb-3 -mt-3`}>
             {categories
               ?.map((category) =>
