@@ -17,16 +17,12 @@ const Hero = () => {
   const t = useTranslations("home");
   const locale = useLocale();
   const isArabic = locale === "ar";
-  const { meals, mutateUserCart } = useMenu();
+  const { heroMeals, mutateUserCart } = useMenu();
   const { authedUser } = useAuthContext();
   const [heroIndex, setHeroIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const router = useRouter();
-  const heroMeals = meals
-    .filter((meal) => meal.hero_order > -1)
-    .sort((a, b) => a.hero_order - b.hero_order)
-    .slice(0, 4);
 
   const firstMeal = heroMeals[heroIndex];
 
@@ -158,7 +154,7 @@ const Hero = () => {
         className={`absolute left-1 bottom-6 md:left-0 md:bottom-14 hFlex gap-4 md:gap-6`}
       >
         {heroMeals
-          .filter((m) => m.id !== firstMeal.id)
+          .filter((m) => m?.id !== firstMeal?.id)
           .map((meal) => {
             const mealName = isArabic ? meal.name_ar : meal.name_en;
 

@@ -7,6 +7,7 @@ import { useLocale } from "next-intl";
 import { Category } from "@/types/category";
 import AddToCart from "./Cart/AddToCart";
 import { usePathname } from "next/navigation";
+import { useAuthContext } from "@/context/AuthContext";
 
 type Props = {
   openImage: boolean;
@@ -39,6 +40,7 @@ const ProductDetails = ({
 
   const isMenuPage = currentPage === `/${locale}/menu`;
   const [windowWidth, setWindowWidth] = useState(0);
+  const { user } = useAuthContext();
 
   useEffect(() => {
     const updateWidth = () => {
@@ -78,12 +80,11 @@ const ProductDetails = ({
         />
 
         <div
-          className={`relative flex flex-col justify-center items-start w-full lg:w-[20vw] h-fit lg:h-[90vh] min-[430px]:h-[50vh]
-            px-6 py-5 overflow-y-scroll`}
+          className={`relative flex flex-col justify-center items-start w-full lg:w-[20vw] h-fit lg:h-[90vh] px-6 py-5 overflow-y-scroll`}
         >
           {windowWidth >= 1024 && (
             <button
-              className={`absolute top-3 left-0 bg-[#ff0000] rounded-full w-7.5 h-7.5 cursor-pointer`}
+              className={`absolute top-3 bg-[#ff0000] rounded-full w-7.5 h-7.5 cursor-pointer ${isArabic ? "left-0" : "right-0"}`}
               onClick={() => setOpenImage(!openImage)}
             >
               {svgClose}

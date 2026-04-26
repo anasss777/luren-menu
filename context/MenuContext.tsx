@@ -11,7 +11,7 @@ import { Category } from "@/types/category";
 import { convertToKebabCase } from "@/utils/common";
 import { getCategories } from "@/utils/category";
 import { Meal } from "@/types/meal";
-import { getMeals } from "@/utils/product";
+import { getHeroMeals, getMeals } from "@/utils/product";
 import { CartItem } from "@/types/cart";
 import { getCartItemsByUserId } from "@/utils/cart";
 import { useAuthContext } from "./AuthContext";
@@ -23,6 +23,10 @@ type MenuContextType = {
   meals: Meal[];
   isMealsLoading: boolean;
   refreshMeals: () => Promise<void>;
+
+  heroMeals: Meal[];
+  isHeroMealsLoading: boolean;
+  refreshHeroMeals: () => Promise<void>;
 
   categories: Category[];
   isCategoriesLoading: boolean;
@@ -48,9 +52,11 @@ const MenuContext = createContext<MenuContextType | undefined>(undefined);
 
 export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   const [meals, setMeals] = useState<Meal[]>([]);
+  const [heroMeals, setHeroMeals] = useState<Meal[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [allOrders, setAllOrders] = useState<FullOrder[]>([]);
   const [isMealsLoading, setIsMealsLoading] = useState(true);
+  const [isHeroMealsLoading, setIsHeroMealsLoading] = useState(true);
   const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
   const [isAllOrdersLoading, setIsAllOrdersLoading] = useState(true);
   const { authedUser } = useAuthContext();
@@ -67,6 +73,15 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
     const fetchedMeals = await getMeals();
     setMeals(fetchedMeals);
     setIsMealsLoading(false);
+  };
+
+  const refreshHeroMeals = async () => {
+    setIsHeroMealsLoading(true);
+    const fetchedHeroMeals = await getHeroMeals();
+    setHeroMeals(
+      fetchedHeroMeals.sort((a, b) => a.hero_order - b.hero_order).slice(0, 4),
+    );
+    setIsHeroMealsLoading(false);
   };
 
   const {
@@ -113,6 +128,10 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   useEffect(() => {
+    refreshHeroMeals();
+  }, []);
+
+  useEffect(() => {
     refreshAllOrders();
   }, [authedUser]);
 
@@ -142,6 +161,10 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
         meals,
         refreshMeals,
         isMealsLoading,
+
+        heroMeals,
+        refreshHeroMeals,
+        isHeroMealsLoading,
 
         categories,
         refreshCategories,

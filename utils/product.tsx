@@ -20,6 +20,22 @@ export async function getMeals(): Promise<Meal[]> {
   return res.json();
 }
 
+// Fetch hero meals
+export async function getHeroMeals(): Promise<Meal[]> {
+  const res = await fetch(`${API_URL}/hero_meals`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${process.env.NEXT_PUBLIC_PUBLIC_TOKEN}`,
+    },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Error: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}
+
 // Fetch meal by ID
 export async function getMealById(id: number): Promise<Meal> {
   const res = await fetch(`${API_URL}/id/${id}`, {
