@@ -46,7 +46,11 @@ const ProductsRankedByCategory = ({ isMenuPage }: Props) => {
           category.name_en,
           meals.filter((p) => p.is_available),
         );
-        const searchedMeals = searchMeals(searchTerm, mealsByCategory);
+        const searchedMeals = searchMeals(
+          searchTerm,
+          mealsByCategory,
+          isMenuPage ? isMenuPage : false,
+        );
 
         if (searchedMeals.length > 0) {
           return {
@@ -60,7 +64,7 @@ const ProductsRankedByCategory = ({ isMenuPage }: Props) => {
         return null;
       })
       .filter((category) => category !== null) as MealRank[];
-  }, [categories, meals, searchTerm]);
+  }, [categories, isMenuPage, meals, searchTerm]);
 
   // Sort the valid categorized meals by sort_order
   const sortedMeals = useMemo(() => {
