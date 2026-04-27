@@ -7,6 +7,7 @@ import { MenuProvider } from "@/context/MenuContext";
 import Footer from "@/components/Footer";
 import Head from "./Head";
 import Header from "@/components/Header";
+import { Toast } from "@heroui/react";
 
 const notoKufiArabic = Noto_Kufi_Arabic({
   subsets: ["arabic"],
@@ -34,6 +35,8 @@ export default async function LocaleLayout({
           <MenuProvider>
             {/* <Providers> */}
             <NextIntlClientProvider>
+              <Toast.Provider />
+
               <Header />
               <main className="grow">{children}</main>
               <Footer />

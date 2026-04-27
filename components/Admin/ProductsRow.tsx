@@ -34,9 +34,6 @@ const MealsRow = ({ meal }: Props) => {
       if (result.isConfirmed) {
         await deleteMeal(meal);
         await refreshMeals();
-        setTimeout(() => {
-          location.reload();
-        }, 5000);
       }
     });
   };
@@ -69,6 +66,9 @@ const MealsRow = ({ meal }: Props) => {
       </td>
       <td className={`text-gray-400 text-sm text-center w-fit`}>
         {prettyDate(meal?.created_at)}
+      </td>
+      <td className={`text-gray-400 text-sm text-center w-fit`}>
+        {meal?.price}
       </td>
       <td className={`text-gray-400 text-sm text-center w-fit`}>
         {meal?.is_available ? <p>{t("active")}</p> : <p>{t("notActive")}</p>}

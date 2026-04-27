@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Button, Modal } from "@heroui/react";
+import { Button, Modal, toast } from "@heroui/react";
 import {
   svgAddImageGray,
   svgAddImageGraySmall,
@@ -93,13 +93,7 @@ const ProfileImage = () => {
             setImageUrl("");
             setIsSaving(false);
 
-            Swal.fire({
-              text: t("imageDeleted"),
-              icon: "success",
-              showConfirmButton: false,
-              background: resolvedTheme === "dark" ? "#171923" : "#f5f5f5",
-              timer: 2000,
-            });
+            toast.success(t("imageDeleted"));
           });
         } catch (error) {
           console.error("Failed to delete profile photo:", error);

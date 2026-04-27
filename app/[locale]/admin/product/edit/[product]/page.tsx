@@ -6,10 +6,17 @@ import { getMealById, toggleIsActive, updateMeal } from "@/utils/product";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
 import Loading from "@/components/Common/Loading";
 import { Category } from "@/types/category";
-import { Input, TextArea, Select, ListBox, Switch, Label } from "@heroui/react";
+import {
+  Input,
+  TextArea,
+  Select,
+  ListBox,
+  Switch,
+  Label,
+  toast,
+} from "@heroui/react";
 import type { Key } from "@heroui/react";
 import CustomHead from "@/components/Common/CustomHead";
 import { Meal } from "@/types/meal";
@@ -98,8 +105,6 @@ const AdminEditProdcut = () => {
 
   return (
     <>
-      <ToastContainer />
-
       <CustomHead title={t("editProduct")} description={t("description")} />
 
       <div

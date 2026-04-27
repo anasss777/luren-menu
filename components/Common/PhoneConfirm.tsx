@@ -1,13 +1,12 @@
 "use client";
 
-import { Button, InputOTP, Modal } from "@heroui/react";
+import { Button, InputOTP, Modal, toast } from "@heroui/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { svgTick } from "../svgPaths";
 import { createSMSRecord, sendSms, updateSMSRecord } from "@/utils/sms";
 import { getCurrentDateTime } from "@/utils/common";
-import Swal from "sweetalert2";
 import { useAuthContext } from "@/context/AuthContext";
 import { updateUserByUsername } from "@/utils/profile";
 
@@ -79,15 +78,9 @@ const PhoneConfirm = ({ handleOTPConfirmed, phone }: Props) => {
               process.env.NEXT_PUBLIC_PUBLIC_TOKEN || "",
             );
 
-            Swal.fire({
-              title: t("phoneError"),
-              text: t("isPhoneKuwaiti"),
-              icon: "error",
-              background: resolvedTheme === "dark" ? "#171923" : "#f5f5f5",
-              backdrop: true,
-              timer: 5000,
-              timerProgressBar: true,
-              confirmButtonColor: "#6a7282",
+            toast.warning(t("phoneError"), {
+              description: t("isPhoneKuwaiti"),
+              timeout: 5000,
             });
           }
         });

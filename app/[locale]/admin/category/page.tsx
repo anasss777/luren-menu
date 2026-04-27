@@ -18,6 +18,7 @@ import { Reorder } from "framer-motion";
 import Heading from "@/components/Common/Heading";
 import AddCategory from "@/components/Category/AddCategory";
 import { computeCategoriesOrder } from "@/utils/common";
+import EditCategory from "@/components/Category/EditCategory";
 
 const AdminCategorytPage = () => {
   const locale = useLocale();
@@ -102,13 +103,7 @@ const AdminCategorytPage = () => {
 
                     {/* Settings */}
                     <div className={`hFlex justify-end gap-1 w-fit`}>
-                      <Link
-                        href={`/admin/category/edit/${category.id}`}
-                        locale={locale}
-                        className={`bg-primary/10 border border-primary/50 p-1 rounded-lg`}
-                      >
-                        {svgEdit}
-                      </Link>
+                      <EditCategory category={category} />
 
                       <button
                         onClick={() => handleDeleteCategory(category)}

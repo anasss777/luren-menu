@@ -6,6 +6,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { MenuProvider } from "@/context/MenuContext";
 import Sidebar from "@/components/Admin/Sidebar";
 import MobileSidebar from "@/components/Admin/MobileSidebar";
+import { Toast } from "@heroui/react";
 
 const notoKufiArabic = Noto_Kufi_Arabic({
   subsets: ["arabic"],
@@ -33,6 +34,8 @@ export default async function LocaleLayout({
           <MenuProvider>
             {/* <Providers> */}
             <NextIntlClientProvider>
+              <Toast.Provider />
+
               <Sidebar />
               <main className="grow hidden md:flex justify-center items-center w-full">
                 {children}

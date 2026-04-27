@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Modal } from "@heroui/react";
+import { Button, Modal, toast } from "@heroui/react";
 import { useLocale, useTranslations } from "next-intl";
 import CheckOutAddress from "./CheckOutAddress";
 import PaymentMethod from "./PaymentMethod";
@@ -10,7 +10,6 @@ import { InitiatePaymentRes } from "@/types/myFatoorahRes";
 import { executePayment } from "@/utils/myFatoorah";
 import { useMenu } from "@/context/MenuContext";
 import { useAuthContext } from "@/context/AuthContext";
-import Swal from "sweetalert2";
 import { useRouter } from "next/navigation";
 import { createOrder, createOrderItem } from "@/utils/orders";
 import { svgLoadingWhite } from "../svgPaths";
@@ -141,17 +140,7 @@ const CheckOut = () => {
         }
       }
 
-      Swal.fire({
-        width: "350px",
-        position: "top-end",
-        text: t("orderCreated"),
-        showConfirmButton: false,
-        timer: 1500,
-        timerProgressBar: false,
-        customClass: {
-          popup: "success-toast",
-        },
-      });
+      toast.success(t("orderCreated"));
 
       // redirect user
       router.push(
@@ -161,14 +150,7 @@ const CheckOut = () => {
       );
     } catch (err: any) {
       console.error("Failed to create an order:", err);
-      Swal.fire({
-        position: "top-end",
-        text: t("orderFailed"),
-        // background: resolvedTheme === "dark" ? "#171923" : "#f5f5f5",
-        showConfirmButton: false,
-        timer: 2000,
-        timerProgressBar: false,
-      });
+      toast.danger(toast.success(t("orderCreated")));
     }
   };
 

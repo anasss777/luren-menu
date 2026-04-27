@@ -2,7 +2,6 @@
 
 import { white, svgCloseCustom, svgLoading } from "@/components/svgPaths";
 import { useEffect, useMemo, useRef, useState } from "react";
-import Swal from "sweetalert2";
 import Image from "next/image";
 import { Reorder } from "framer-motion";
 import { computeItemsOrder } from "@/utils/common";
@@ -15,6 +14,7 @@ import { useLocale } from "next-intl";
 import { useTranslations } from "use-intl";
 import LoadingCard from "@/components/Common/LoadingCard";
 import Heading from "@/components/Common/Heading";
+import { toast } from "@heroui/react";
 
 export default function HeroSectionPage() {
   const t = useTranslations("admin");
@@ -24,7 +24,7 @@ export default function HeroSectionPage() {
   const [selected, setSelected] = useState<Meal[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { meals, isMealsLoading } = useMenu();
+  const { meals, heroMeals, isMealsLoading } = useMenu();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -43,14 +43,14 @@ export default function HeroSectionPage() {
   }, []);
 
   useEffect(() => {
-    const heroItems = meals.filter((meal) => meal.hero_order >= 0);
-    setSelected(heroItems.sort((a, b) => a.hero_order - b.hero_order));
+    setSelected(heroMeals.sort((a, b) => a.hero_order - b.hero_order));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMealsLoading]);
 
   const mealsWithPhoto = meals?.filter(
     (meal) => meal.photo && meal.photo.length > 0,
   );
+
   const filteredItems = useMemo(() => {
     const serachedItems = searchMeals(query, mealsWithPhoto);
 
@@ -59,17 +59,7 @@ export default function HeroSectionPage() {
 
   const addItem = async (meal: Meal) => {
     if (selected.length >= 10) {
-      Swal.fire({
-        width: "420px",
-        position: "top-end",
-        text: "Hero items should be between 3 and 10 items",
-        showConfirmButton: false,
-        timer: 1500,
-        timerProgressBar: false,
-        customClass: {
-          popup: "success-toast",
-        },
-      });
+      toast.warning(t("heroItemsMany"));
       return;
     }
 
@@ -79,18 +69,9 @@ export default function HeroSectionPage() {
   };
 
   const removeItem = async (meal: Meal) => {
-    if (selected.length < 3) {
-      Swal.fire({
-        width: "420px",
-        position: "top-end",
-        text: "Hero items should be between 3 and 10",
-        showConfirmButton: false,
-        timer: 1500,
-        timerProgressBar: false,
-        customClass: {
-          popup: "success-toast",
-        },
-      });
+    if (selected.length <= 4) {
+      toast.warning(t("heroItemsFew"));
+
       return;
     }
 

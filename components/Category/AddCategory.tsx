@@ -5,10 +5,9 @@ import { svgAdd } from "@/components/svgPaths";
 import { useMenu } from "@/context/MenuContext";
 import { createCategory } from "@/utils/category";
 import { getCurrentDateTime } from "@/utils/common";
-import { Button, Input, Label, Modal } from "@heroui/react";
+import { Button, Input, Label, Modal, toast } from "@heroui/react";
 import { useLocale, useTranslations } from "next-intl";
 import React, { useCallback, useState } from "react";
-import Swal from "sweetalert2";
 
 const AddCategory = () => {
   const locale = useLocale();
@@ -30,25 +29,13 @@ const AddCategory = () => {
       created_at: getCurrentDateTime(),
     })
       .then(async () => {
-        Swal.fire({
-          position: "top-end",
-          text: t("success"),
-          width: 300,
-          showConfirmButton: false,
-          timer: 1500,
-        });
+        toast.success(t("success"));
         await refreshCategories();
         setNameAr("");
         setNameEn("");
       })
       .catch(() => {
-        Swal.fire({
-          position: "top-end",
-          text: t("error"),
-          width: 450,
-          showConfirmButton: false,
-          timer: 1500,
-        });
+        toast.danger(t("error"));
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canSubmit, nameAr, nameEn, categories.length, t, locale]);

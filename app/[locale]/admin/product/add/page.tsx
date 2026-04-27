@@ -7,9 +7,16 @@ import { Category } from "@/types/category";
 import { createMeal } from "@/utils/product";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { toast, ToastContainer } from "react-toastify";
 import Loading from "@/components/Common/Loading";
-import { Input, TextArea, Select, ListBox, Switch, Label } from "@heroui/react";
+import {
+  Input,
+  TextArea,
+  Select,
+  ListBox,
+  Switch,
+  Label,
+  toast,
+} from "@heroui/react";
 import type { Key } from "@heroui/react";
 import CustomHead from "@/components/Common/CustomHead";
 import { useMenu } from "@/context/MenuContext";
@@ -29,7 +36,6 @@ const AdminAddProdcut = () => {
   const [descriptionAr, setDescriptionAr] = useState("");
   const [price, setPrice] = useState("");
   const [isActive, setIsActive] = useState(true);
-  const [isPosting, setIsPosting] = useState(false);
   const router = useRouter();
   const { categories, refreshMeals } = useMenu();
 
@@ -65,7 +71,6 @@ const AdminAddProdcut = () => {
 
   return (
     <>
-      <ToastContainer />
       <CustomHead title={t("addProduct")} description={t("description")} />
 
       <div
@@ -281,43 +286,35 @@ const AdminAddProdcut = () => {
           }`}
           disabled={!canSubmit}
           onClick={async () => {
-            setIsPosting(true);
-            await createMeal(
-              {
-                name_ar: nameAr,
-                name_en: nameEn,
-                description_ar: descriptionAr,
-                description_en: descriptionEn,
-                photo: imageUrl || "",
-                categories: SelectedCategories,
-                price,
-                hero_order: -1,
-                is_available: isActive ? 1 : 0,
-                created_at: getCurrentDateTime(),
-              },
-              SelectedCategories.map((c) => c.id),
-              image,
-            )
-              .then(async () => {
+            toast.promise(
+              createMeal(
+                {
+                  name_ar: nameAr,
+                  name_en: nameEn,
+                  description_ar: descriptionAr,
+                  description_en: descriptionEn,
+                  photo: imageUrl || "",
+                  categories: SelectedCategories,
+                  price,
+                  hero_order: -1,
+                  is_available: isActive ? 1 : 0,
+                  created_at: getCurrentDateTime(),
+                },
+                SelectedCategories.map((c) => c.id),
+                image,
+              ).then(async () => {
                 await refreshMeals();
-                toast.success(t("success"));
-                setIsPosting(false);
                 router.push(`/${locale}/admin/product`);
-              })
-              .catch(() => {
-                alert(t("error"));
-              });
+              }),
+              {
+                loading: t("loading"),
+                success: t("success"),
+                error: t("error"),
+              },
+            );
           }}
         >
-          {isPosting ? (
-            <span className={`flex flex-row items-center gap-1`}>
-              {t("loading")} {svgLoadingWhite}
-            </span>
-          ) : (
-            <span className={`flex flex-row items-center gap-1`}>
-              {t("submit")}
-            </span>
-          )}
+          {t("submit")}
         </button>
       </div>
     </>
