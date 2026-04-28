@@ -2,26 +2,18 @@
 
 import Card from "@/components/Card";
 import { svgAddImage, svgLoadingWhite } from "@/components/svgPaths";
-import { getMealById, toggleIsActive, updateMeal } from "@/utils/product";
+import { getMealById, updateMeal } from "@/utils/product";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Loading from "@/components/Common/Loading";
 import { Category } from "@/types/category";
-import {
-  Input,
-  TextArea,
-  Select,
-  ListBox,
-  Switch,
-  Label,
-  toast,
-} from "@heroui/react";
+import { Input, TextArea, Select, ListBox, Label, toast } from "@heroui/react";
 import type { Key } from "@heroui/react";
 import CustomHead from "@/components/Common/CustomHead";
 import { Meal } from "@/types/meal";
 import { useMenu } from "@/context/MenuContext";
-import { getCurrentDateTime } from "@/utils/common";
+import { getCurrentDateTime, stringToArray } from "@/utils/common";
 
 const AdminEditProdcut = () => {
   const { product } = useParams();
@@ -40,6 +32,7 @@ const AdminEditProdcut = () => {
   const [descriptionEn, setDescriptionEn] = useState("");
   const [descriptionAr, setDescriptionAr] = useState("");
   const [price, setPrice] = useState("");
+  const [availability, setAvailability] = useState<string[]>([]);
   const [isPosting, setIsPosting] = useState(false);
   const router = useRouter();
   const { categories, refreshMeals } = useMenu();
@@ -62,6 +55,7 @@ const AdminEditProdcut = () => {
         setDescriptionEn(currentMeal.description_en);
         setDescriptionAr(currentMeal.description_ar);
         setPrice(currentMeal.price);
+        setAvailability(stringToArray(currentMeal.availability));
         setLoadingMeals(false);
       }
     };
@@ -74,16 +68,6 @@ const AdminEditProdcut = () => {
     if (file) {
       setImage(file);
       setImageUrl(URL.createObjectURL(file));
-    }
-  };
-
-  const handleToggleIsActive = async (isSelected: boolean) => {
-    if (currentMeal) {
-      try {
-        await toggleIsActive(currentMeal.id.toString(), isSelected);
-      } catch (error) {
-        console.error("Failed to toggle active status:", error);
-      }
     }
   };
 
@@ -265,20 +249,47 @@ const AdminEditProdcut = () => {
               />
             </div>
 
-            <div className={`flex flex-row justify-center items-center gap-2`}>
-              {currentMeal.is_available === 1 ? (
-                <p>{t("active")}</p>
-              ) : (
-                <p>{t("notActive")}</p>
-              )}
-              <Switch
-                isSelected={currentMeal.is_available === 1}
-                onChange={handleToggleIsActive}
+            {/* Availability */}
+            <div className={`hFlex gap-2`}>
+              <p className={`text-third`}>{t("availability")}:</p>
+
+              <button
+                className={`btn ${availability.includes("restaurant") ? "bg-primary" : "bg-gray-400 opacity-50"}`}
+                onClick={() => {
+                  let newAvailability = availability;
+
+                  if (availability.includes("restaurant")) {
+                    newAvailability = availability.filter(
+                      (a) => a !== "restaurant",
+                    );
+                  } else {
+                    newAvailability = [...newAvailability, "restaurant"];
+                  }
+
+                  setAvailability(newAvailability);
+                }}
               >
-                <Switch.Control>
-                  <Switch.Thumb />
-                </Switch.Control>
-              </Switch>
+                {t("restaurant")}
+              </button>
+
+              <button
+                className={`btn ${availability.includes("online") ? "bg-primary" : "bg-gray-400 opacity-50"}`}
+                onClick={() => {
+                  let newAvailability = availability;
+
+                  if (availability.includes("online")) {
+                    newAvailability = availability.filter(
+                      (a) => a !== "online",
+                    );
+                  } else {
+                    newAvailability = [...newAvailability, "online"];
+                  }
+
+                  setAvailability(newAvailability);
+                }}
+              >
+                {t("online")}
+              </button>
             </div>
 
             {/* Add image */}
@@ -334,7 +345,7 @@ const AdminEditProdcut = () => {
                 description_en: descriptionEn,
                 photo: currentMeal.photo || "",
                 price,
-                created_at: getCurrentDateTime(),
+                availability: availability.join(", "),
               },
               SelectedCategories.map((c) => c.id),
               image,

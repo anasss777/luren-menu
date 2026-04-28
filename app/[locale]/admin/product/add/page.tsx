@@ -8,15 +8,7 @@ import { createMeal } from "@/utils/product";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import Loading from "@/components/Common/Loading";
-import {
-  Input,
-  TextArea,
-  Select,
-  ListBox,
-  Switch,
-  Label,
-  toast,
-} from "@heroui/react";
+import { Input, TextArea, Select, ListBox, Label, toast } from "@heroui/react";
 import type { Key } from "@heroui/react";
 import CustomHead from "@/components/Common/CustomHead";
 import { useMenu } from "@/context/MenuContext";
@@ -35,7 +27,10 @@ const AdminAddProdcut = () => {
   const [descriptionEn, setDescriptionEn] = useState("");
   const [descriptionAr, setDescriptionAr] = useState("");
   const [price, setPrice] = useState("");
-  const [isActive, setIsActive] = useState(true);
+  const [availability, setAvailability] = useState<string[]>([
+    "restaurant",
+    "online",
+  ]);
   const router = useRouter();
   const { categories, refreshMeals } = useMenu();
 
@@ -231,13 +226,47 @@ const AdminAddProdcut = () => {
               />
             </div>
 
-            <div className={`flex flex-row justify-center items-center gap-2`}>
-              {isActive ? <p>{t("active")}</p> : <p>{t("notActive")}</p>}
-              <Switch isSelected={isActive} onChange={setIsActive}>
-                <Switch.Control>
-                  <Switch.Thumb />
-                </Switch.Control>
-              </Switch>
+            {/* Availability */}
+            <div className={`hFlex gap-2`}>
+              <p className={`text-third`}>{t("availability")}:</p>
+
+              <button
+                className={`btn ${availability.includes("restaurant") ? "bg-primary" : "bg-gray-400 opacity-50"}`}
+                onClick={() => {
+                  let newAvailability = availability;
+
+                  if (availability.includes("restaurant")) {
+                    newAvailability = availability.filter(
+                      (a) => a !== "restaurant",
+                    );
+                  } else {
+                    newAvailability = [...newAvailability, "restaurant"];
+                  }
+
+                  setAvailability(newAvailability);
+                }}
+              >
+                {t("restaurant")}
+              </button>
+
+              <button
+                className={`btn ${availability.includes("online") ? "bg-primary" : "bg-gray-400 opacity-50"}`}
+                onClick={() => {
+                  let newAvailability = availability;
+
+                  if (availability.includes("online")) {
+                    newAvailability = availability.filter(
+                      (a) => a !== "online",
+                    );
+                  } else {
+                    newAvailability = [...newAvailability, "online"];
+                  }
+
+                  setAvailability(newAvailability);
+                }}
+              >
+                {t("online")}
+              </button>
             </div>
 
             {/* Add image */}
@@ -297,7 +326,7 @@ const AdminAddProdcut = () => {
                   categories: SelectedCategories,
                   price,
                   hero_order: -1,
-                  is_available: isActive ? 1 : 0,
+                  availability: availability.join(", "),
                   created_at: getCurrentDateTime(),
                 },
                 SelectedCategories.map((c) => c.id),

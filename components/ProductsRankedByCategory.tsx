@@ -42,9 +42,11 @@ const ProductsRankedByCategory = ({ isMenuPage }: Props) => {
   const categorizedProducts = useMemo(() => {
     return categories
       .map((category) => {
+        const availabilityFilter = isMenuPage ? "restaurant" : "online";
+
         const mealsByCategory = searchByCategory(
           category.name_en,
-          meals.filter((p) => p.is_available),
+          meals.filter((p) => p.availability.includes(availabilityFilter)),
         );
         const searchedMeals = searchMeals(
           searchTerm,

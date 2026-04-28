@@ -246,7 +246,11 @@
     "filter": "فلتر",
     "categoryExist": "التصنيف موجود بالفعل",
     "heroItemsFew": "يجب ألا يقل عدد الوجبات عن 4",
-    "heroItemsMany": "يجب ألا يزيد عدد الوجبات عن 10"
+    "heroItemsMany": "يجب ألا يزيد عدد الوجبات عن 10",
+    "availability": "متاح",
+    "restaurant": "بالمطعم",
+    "online": "اونلاين",
+    "all": "الكل"
   },
   "ordersPage": {
     "title": "لورين",

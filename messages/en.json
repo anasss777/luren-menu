@@ -246,7 +246,11 @@
     "filter": "Filter",
     "categoryExist": "Category already exists",
     "heroItemsFew": "Items should be at least 4",
-    "heroItemsMany": "Items shouldn't be more than 10"
+    "heroItemsMany": "Items shouldn't be more than 10",
+    "availability": "Availability",
+    "restaurant": "Restaurant",
+    "online": "Online",
+    "all": "All"
   },
   "ordersPage": {
     "title": "Luren",

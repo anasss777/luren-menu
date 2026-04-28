@@ -21,12 +21,15 @@ const AdminProductPage = () => {
   const [searchedMeals, setSearchedMeals] = useState<Meal[]>(meals);
   const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [filter, setFilter] = useState<"all" | "active" | "inactive">("all"); // New state for meal filter
+  const [availability, setAvailability] = useState<string[]>([
+    "restaurant",
+    "online",
+  ]);
 
   useEffect(() => {
     filterMeals();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedCategories, searchTerm, filter, meals]); // Add filter to dependencies
+  }, [selectedCategories, searchTerm, availability, meals]);
 
   const filterMeals = () => {
     let filteredMeals = meals;
@@ -44,10 +47,21 @@ const AdminProductPage = () => {
     }
 
     // Filter based on meal filter state
-    if (filter === "active") {
-      filteredMeals = filteredMeals.filter((meal) => meal.is_available);
-    } else if (filter === "inactive") {
-      filteredMeals = filteredMeals.filter((meal) => !meal.is_available);
+    if (availability.length > 0) {
+      const fm = filteredMeals.filter((meal) =>
+        availability.includes(meal.availability.split(", ")[0]),
+      );
+      const fm2 = filteredMeals.filter((meal) =>
+        availability.includes(meal.availability.split(", ")[1]),
+      );
+
+      if (fm.length > 0) {
+        filteredMeals = fm;
+      }
+
+      if (fm2.length > 0) {
+        filteredMeals = fm2;
+      }
     }
 
     setSearchedMeals(filteredMeals);
@@ -59,10 +73,6 @@ const AdminProductPage = () => {
 
   const handleCategorySelect = (categoryIds: number[]) => {
     setSelectedCategories(categoryIds);
-  };
-
-  const toggleActiveMeals = (filterType: "all" | "active" | "inactive") => {
-    setFilter(filterType); // Set the filter based on button click
   };
 
   if (meals.length === 0 || categories.length === 0) {
@@ -78,43 +88,7 @@ const AdminProductPage = () => {
       >
         <Heading title={t("menu")} />
 
-        <div className={`w-full ${isArabic && "rtl"}`}>
-          {/* Toggle Active/Inactive/All Meals */}
-          <div className="hFlex gap-2 my-4">
-            <button
-              onClick={() => toggleActiveMeals("all")}
-              className={`btn text-xs ${
-                filter === "all"
-                  ? "bg-primary scale-105 hover:bg-primary"
-                  : "bg-primary/30 text-white/50 hover:bg-primary hover:scale-105 hover:text-white"
-              } text-white`}
-            >
-              {t("showAll")}
-            </button>
-
-            <button
-              onClick={() => toggleActiveMeals("active")}
-              className={`btn text-xs ${
-                filter === "active"
-                  ? "bg-primary scale-105 hover:bg-primary"
-                  : "bg-primary/30 text-white/50 hover:bg-primary hover:scale-105 hover:text-white"
-              } text-white`}
-            >
-              {t("showActive")}
-            </button>
-
-            <button
-              onClick={() => toggleActiveMeals("inactive")}
-              className={`btn text-xs ${
-                filter === "inactive"
-                  ? "bg-primary scale-105 hover:bg-primary"
-                  : "bg-primary/30 text-white/50 hover:bg-primary hover:scale-105 hover:text-white"
-              } text-white`}
-            >
-              {t("showInactive")}
-            </button>
-          </div>
-
+        <div className={`w-full mt-4 ${isArabic && "rtl"}`}>
           {/* Search Bar */}
           <div className="hFlex ps-10">
             <input
@@ -134,16 +108,55 @@ const AdminProductPage = () => {
             </p>
           </div>
 
-          {/* Button to add new meal */}
-          <div className={`vFlex items-start gap-2 my-5`}>
+          {/* Button to add new meal and filters */}
+          <div className={`vFlex items-start gap-2 mt-5 mb-2`}>
+            <FilterByCategory handleCategorySelect={handleCategorySelect} />
+
+            {/* Availability Filter */}
+            <div className="hFlex justify-start gap-2">
+              {/* RESTAURANT */}
+              <button
+                className={`btn text-[10px] ${
+                  availability.includes("restaurant")
+                    ? "bg-primary"
+                    : "bg-gray-400 opacity-50"
+                }`}
+                onClick={() => {
+                  setAvailability((prev) =>
+                    prev.includes("restaurant")
+                      ? prev.filter((a) => a !== "restaurant")
+                      : [...prev, "restaurant"],
+                  );
+                }}
+              >
+                {t("restaurant")}
+              </button>
+
+              {/* ONLINE */}
+              <button
+                className={`btn text-[10px] ${
+                  availability.includes("online")
+                    ? "bg-primary"
+                    : "bg-gray-400 opacity-50"
+                }`}
+                onClick={() => {
+                  setAvailability((prev) =>
+                    prev.includes("online")
+                      ? prev.filter((a) => a !== "online")
+                      : [...prev, "online"],
+                  );
+                }}
+              >
+                {t("online")}
+              </button>
+            </div>
+
             <Link
               href="/admin/product/add"
-              className={`btn bg-primary flex flex-row justify-center items-center gap-3`}
+              className={`btn bg-primary flex flex-row justify-center items-center gap-3 mt-2`}
             >
               <span>{svgAdd}</span> {t("addProduct")}
             </Link>
-
-            <FilterByCategory handleCategorySelect={handleCategorySelect} />
           </div>
 
           {/* Meals List */}
@@ -168,7 +181,7 @@ const AdminProductPage = () => {
                   <th className={`text-nowrap p-2`}>{t("description")}</th>
                   <th className={`text-nowrap p-2`}>{t("date")}</th>
                   <th className={`text-nowrap p-2`}>{t("price")}</th>
-                  <th className={`text-nowrap p-2`}>{t("status")}</th>
+                  <th className={`text-nowrap p-2`}>{t("availability")}</th>
                   <th
                     className={`py-2 px-5 rounded-b-none! ${
                       isArabic ? "rounded-l-md" : "rounded-r-md"

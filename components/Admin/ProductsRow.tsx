@@ -71,7 +71,18 @@ const MealsRow = ({ meal }: Props) => {
         {meal?.price}
       </td>
       <td className={`text-gray-400 text-sm text-center w-fit`}>
-        {meal?.is_available ? <p>{t("active")}</p> : <p>{t("notActive")}</p>}
+        <p className={`vFlex`}>
+          <span>
+            {meal?.availability.includes("restaurant") &&
+            meal?.availability.includes("online")
+              ? `${t("restaurant")} - ${t("online")}`
+              : meal?.availability.includes("restaurant")
+                ? t("restaurant")
+                : meal?.availability.includes("online")
+                  ? t("online")
+                  : "-"}
+          </span>
+        </p>
       </td>
       <td>
         <span className={`hFlex gap-1 text-gray-400`}>

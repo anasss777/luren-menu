@@ -23,7 +23,9 @@ const FilterByCategory = ({ handleCategorySelect }: Props) => {
     <div className={`hFlex justify-start gap-2`}>
       <Modal key="blur">
         <Modal.Trigger>
-          <button className={`hFlex gap-2 cursor-pointer text-primary`}>
+          <button
+            className={`hFlex gap-2 cursor-pointer text-primary hover:opacity-70 transition-all duration-300 ease-linear`}
+          >
             <span>{svgFilter}</span>
             <span>{t("filter")}</span>
           </button>
@@ -91,7 +93,7 @@ const FilterByCategory = ({ handleCategorySelect }: Props) => {
                 </div>
 
                 <Modal.Footer>
-                  <Button slot="close" className={`bg-third text-white`}>
+                  <Button slot="close" className={`btn bg-third`}>
                     {t("filter")}
                   </Button>
                 </Modal.Footer>
@@ -104,7 +106,7 @@ const FilterByCategory = ({ handleCategorySelect }: Props) => {
       {currentCategories.map((category) => (
         <div
           key={category.id}
-          className={`hFlex gap-1 btn px-2 py-0.5 text-xs border border-primary text-primary cursor-default`}
+          className={`hFlex gap-1 btn px-2 py-0.5 text-xs border border-primary/50 text-primary cursor-default`}
         >
           <p>{isArabic ? category.name_ar : category.name_en}</p>
           <button

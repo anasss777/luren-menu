@@ -276,21 +276,6 @@ export async function reorderHerosItems(itemsOrder: ItemsOrder[]) {
   return res.json();
 }
 
-export const toggleIsActive = async (id: string, isActive: boolean) => {
-  const productRef = firebase.firestore().collection("products").doc(id);
-
-  productRef
-    .update({
-      isActive: isActive,
-    })
-    .then(() => {
-      console.log("isActive updated successfully.");
-    })
-    .catch((error) => {
-      console.error("Error updating isActive: ", error);
-    });
-};
-
 export async function deleteMeal(meal: Meal): Promise<{ message: string }> {
   // 1. Delete the image from firebase Storage
   if (

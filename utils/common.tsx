@@ -177,3 +177,11 @@ export const makeLurenFancy = (text: string) => {
     ),
   );
 };
+
+export const stringToArray = (str: string) =>
+  str
+    ? str
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
