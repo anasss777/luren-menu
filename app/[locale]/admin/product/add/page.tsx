@@ -325,6 +325,7 @@ const AdminAddProdcut = () => {
                   photo: imageUrl || "",
                   categories: SelectedCategories,
                   price,
+                  discount: 0,
                   hero_order: -1,
                   availability: availability.join(", "),
                   created_at: getCurrentDateTime(),

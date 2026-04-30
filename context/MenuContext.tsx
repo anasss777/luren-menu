@@ -46,6 +46,9 @@ type MenuContextType = {
   allOrders: FullOrder[];
   isAllOrdersLoading: boolean;
   refreshAllOrders: () => Promise<void>;
+
+  orderMeals: Meal[];
+  setOrderMeals: React.Dispatch<React.SetStateAction<Meal[]>>;
 };
 
 const MenuContext = createContext<MenuContextType | undefined>(undefined);
@@ -59,6 +62,7 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   const [isHeroMealsLoading, setIsHeroMealsLoading] = useState(true);
   const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
   const [isAllOrdersLoading, setIsAllOrdersLoading] = useState(true);
+  const [orderMeals, setOrderMeals] = useState<Meal[]>([]);
   const { authedUser } = useAuthContext();
 
   const refreshCategories = async () => {
@@ -184,6 +188,9 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
         allOrders,
         isAllOrdersLoading,
         refreshAllOrders,
+
+        orderMeals,
+        setOrderMeals,
       }}
     >
       {children}

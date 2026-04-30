@@ -24,7 +24,7 @@ export default function HeroSectionPage() {
   const [selected, setSelected] = useState<Meal[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { meals, heroMeals, isMealsLoading } = useMenu();
+  const { meals, heroMeals, isHeroMealsLoading } = useMenu();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -45,7 +45,7 @@ export default function HeroSectionPage() {
   useEffect(() => {
     setSelected(heroMeals.sort((a, b) => a.hero_order - b.hero_order));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isMealsLoading]);
+  }, [isHeroMealsLoading]);
 
   const mealsWithPhoto = meals?.filter(
     (meal) => meal.photo && meal.photo.length > 0,
@@ -190,7 +190,7 @@ export default function HeroSectionPage() {
         </div>
 
         {/* Items selected */}
-        {isMealsLoading ? (
+        {isHeroMealsLoading ? (
           <div className={`vFlex h-96 gap-2`}>
             <LoadingCard style={`h-20 w-full`} />
             <LoadingCard style={`h-20 w-full`} />

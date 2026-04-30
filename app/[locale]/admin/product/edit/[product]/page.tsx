@@ -345,6 +345,7 @@ const AdminEditProdcut = () => {
                 description_en: descriptionEn,
                 photo: currentMeal.photo || "",
                 price,
+                discount: 0,
                 availability: availability.join(", "),
               },
               SelectedCategories.map((c) => c.id),

@@ -33,6 +33,10 @@ const CheckOut = () => {
       )
       .toFixed(3),
   );
+  const totalDiscount = userCart.reduce(
+    (total, item) => Number(total) + Number(item.discount),
+    0,
+  );
   const [deliveryMethod, setDeliveryMethod] = useState("delivery");
   const [isCreatingOrder, setIsCreatingOrder] = useState(false);
   const router = useRouter();
@@ -107,6 +111,7 @@ const CheckOut = () => {
           note: "",
           payment_status: "pending",
           price: totalAmount,
+          discount: totalDiscount,
           status: "pending",
           customer_id: authedUser?.id,
           customer_username: authedUser?.username,
@@ -131,6 +136,7 @@ const CheckOut = () => {
               order_id: newOrder?.id,
               meal_id: meal.meal_id,
               price: meal.price as number,
+              discount: meal.discount as number,
               quantity: meal.quantity,
               created_at: getCurrentDateTime(),
             },
@@ -180,6 +186,16 @@ const CheckOut = () => {
 
               <p className={`text-primary font-bold pb-1 pt-2`}>
                 {t("totalPrice")}:{" "}
+                {/* {totalDiscount > 0 && (
+                  <span
+                    className={`text-gray-400 line-through text-[10px] pe-px`}
+                  >
+                    {totalAmount}
+                  </span>
+                )}
+                <span className={`text-third`}>
+                  {totalAmount - totalDiscount}
+                </span> */}
                 <span className={`text-third`}>{totalAmount}</span>
                 <span className={`text-[10px] text-gray-400 font-bold`}>
                   {isArabic ? "د.ك" : "K.D"}

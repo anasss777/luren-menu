@@ -1,9 +1,16 @@
 import firebase from "@/firebase";
 import { OrderItem } from "@/types/orderItems";
-import { CreateOrderPayload, FullOrder, Order } from "@/types/orders";
+import {
+  CreateOrderPayload,
+  CreateOrderPayload2,
+  FullOrder,
+  Order,
+} from "@/types/orders";
 
 const API_URL_ORDERS = "https://luren-api.vercel.app/orders";
+// const API_URL_ORDERS = "http://localhost:3001/orders";
 const API_URL_ORDER_ITEMS = "https://luren-api.vercel.app/order_items";
+// const API_URL_ORDER_ITEMS = "http://localhost:3001/order_items";
 
 // Get order by order's number
 export async function getOrdersByOrderNumber(
@@ -62,7 +69,23 @@ export async function getAllOrders(): Promise<FullOrder[]> {
 export async function createOrder(order: CreateOrderPayload): Promise<Order> {
   const token = await firebase.auth().currentUser?.getIdToken();
 
-  const res = await fetch(API_URL_ORDERS, {
+  const res = await fetch(`${API_URL_ORDERS}/online`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(order),
+  });
+  if (!res.ok) throw new Error("Failed to create order");
+  return res.json();
+}
+
+// Create new order
+export async function createOrder2(order: CreateOrderPayload2): Promise<Order> {
+  const token = await firebase.auth().currentUser?.getIdToken();
+
+  const res = await fetch(`${API_URL_ORDERS}/restaurant`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,

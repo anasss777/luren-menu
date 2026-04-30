@@ -1,5 +1,4 @@
-import { Timestamp } from "firebase/firestore";
-import { Category, FCategory } from "./category";
+import { Category } from "./category";
 
 export type Meal = {
   id: number;
@@ -9,10 +8,19 @@ export type Meal = {
   description_en: string;
   categories?: Category[];
   price: string;
+  discount: number;
   photo: string;
   hero_order: number;
   availability: string;
   created_at: string;
+};
+
+export type MealRank = {
+  sort_order: number;
+  meals: Meal[];
+  link: string;
+  categoryNameEn: string;
+  categoryNameAr: string;
 };
 
 export type ItemsOrder = {

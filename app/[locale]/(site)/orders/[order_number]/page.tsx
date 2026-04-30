@@ -73,21 +73,7 @@ const OrderDynamicPage = () => {
     <>
       <Heading title={t("title")} />
 
-      {orders[0].payment_method === "cash" ? (
-        <SuccessfulOrder orders={orders as FullOrder[]} /> // ✅ cash is always successful
-      ) : paymentStatus && "Data" in paymentStatus ? (
-        paymentStatus.Data?.InvoiceTransactions?.[0]?.TransactionStatus ===
-        "Succss" ? (
-          <SuccessfulOrder orders={orders as FullOrder[]} />
-        ) : paymentStatus.Data?.InvoiceTransactions?.[0]?.TransactionStatus ===
-          "Failed" ? (
-          <FailedOrder orders={orders} />
-        ) : (
-          <InProgressOrder orders={orders} />
-        )
-      ) : (
-        <InProgressOrder orders={orders} />
-      )}
+      <SuccessfulOrder orders={orders as FullOrder[]} />
     </>
   );
 };

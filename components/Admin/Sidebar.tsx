@@ -6,10 +6,16 @@ import LocaleSwitcher from "../Header/LocaleSwitcher";
 import SidebarContent from "./SidebarContent";
 import Image from "next/image";
 import { Link } from "@heroui/react";
+import { usePathname } from "@/i18n/routing";
 
 const Sidebar = () => {
+  const currentPage = usePathname();
   const locale = useLocale();
   const isArabic = locale === "ar";
+
+  if (currentPage.includes("print")) {
+    return;
+  }
 
   return (
     <div

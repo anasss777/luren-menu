@@ -8,17 +8,9 @@ import { convertToKebabCase } from "@/utils/common";
 import Loading from "./Common/Loading";
 import { useMenu } from "@/context/MenuContext";
 import { Link } from "@/i18n/routing";
-import { Meal } from "@/types/meal";
 import { svgSearch } from "./svgPaths";
 import { searchMeals } from "@/utils/searchMeals";
-
-type MealRank = {
-  sort_order: number;
-  meals: Meal[];
-  link: string;
-  categoryNameEn: string;
-  categoryNameAr: string;
-};
+import { MealRank } from "@/types/meal";
 
 type Props = {
   isMenuPage?: boolean;
@@ -129,18 +121,18 @@ const ProductsRankedByCategory = ({ isMenuPage }: Props) => {
         </button>
       </div>
 
-      {sortedMeals.map((meal, index) => (
+      {sortedMeals.map((mealCategory, index) => (
         <div
-          id={meal.sort_order.toString()}
+          id={mealCategory.sort_order.toString()}
           key={index}
           className={`vFlex gap-4 px-3`}
         >
-          {meal.link && (
+          {mealCategory.link && (
             <div
               className={`flex justify-start items-start w-full sm:w-[90%] md:w-full lg:w-240 xl:w-260`}
             >
               <Link
-                href={`/category/${meal.link}`}
+                href={`/category/${mealCategory.link}`}
                 locale={locale}
                 className={`text-primary text-2xl md:text-4xl font-extralight p-2 cursor-pointer hover:ps-3 border-b border-transparent
                   hover:text-third hover:border-b-third transition-all duration-300 ease-linear ${
@@ -149,7 +141,9 @@ const ProductsRankedByCategory = ({ isMenuPage }: Props) => {
                       : "border-l-2 border-l-third"
                   }`}
               >
-                {isArabic ? meal.categoryNameAr : meal.categoryNameEn}
+                {isArabic
+                  ? mealCategory.categoryNameAr
+                  : mealCategory.categoryNameEn}
               </Link>
             </div>
           )}
@@ -157,7 +151,7 @@ const ProductsRankedByCategory = ({ isMenuPage }: Props) => {
           <div
             className={`grid grid-cols-2 md:grid-cols-3 justify-center items-center gap-y-4 gap-x-2 lg:gap-4 xl:gap-10 w-full lg:w-fit`}
           >
-            {meal.meals.map((meal, index) => (
+            {mealCategory.meals.map((meal, index) => (
               <Card
                 key={index}
                 meal_id={meal.id}

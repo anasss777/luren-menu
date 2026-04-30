@@ -2,6 +2,7 @@
 
 import {
   lightGray,
+  svgAdd,
   svgChefHat,
   svgDelivered,
   svgDelivery,
@@ -9,6 +10,7 @@ import {
   svgLoadingWhiteSmall,
   svgNoOrders,
   svgOrder,
+  svgPrint,
   svgReload,
   white,
 } from "@/components/svgPaths";
@@ -239,6 +241,18 @@ const OrdersPage = () => {
         <div className="flex flex-col justify-center items-center gap-5 h-96 w-full">
           <span>{svgLoading}</span>
         </div>
+
+        <div
+          className={`absolute bottom-7 md:top-7 flex h-fit ${isArabic ? "left-7" : "right-7"}`}
+        >
+          <Link
+            href={`/admin/orders/add`}
+            className={`hFlex w-fit gap-2 btn bg-primary py-2`}
+          >
+            <span>{svgAdd}</span>
+            <span>{t("addOrder")}</span>
+          </Link>
+        </div>
       </div>
     );
   }
@@ -316,6 +330,18 @@ const OrdersPage = () => {
         >
           {t("shop")}
         </Link>
+
+        <div
+          className={`absolute bottom-7 md:top-7 flex h-fit ${isArabic ? "left-7" : "right-7"}`}
+        >
+          <Link
+            href={`/admin/orders/add`}
+            className={`hFlex w-fit gap-2 btn bg-primary py-2`}
+          >
+            <span>{svgAdd}</span>
+            <span>{t("addOrder")}</span>
+          </Link>
+        </div>
       </div>
     );
   }
@@ -563,6 +589,13 @@ const OrdersPage = () => {
                       <span>{t("cancelOrder")}</span>
                     </button>
                   )}
+
+                <Link
+                  href={`/admin/orders/${orderFirstItem.order_number}/print`}
+                  className={`btn px-2 bg-blue-400 cursor-pointer`}
+                >
+                  {svgPrint(20, 20, white)}
+                </Link>
               </div>
             </div>
 
@@ -701,6 +734,18 @@ const OrdersPage = () => {
           <span>{svgLoading}</span>
         </div>
       )}
+
+      <div
+        className={`absolute bottom-7 md:top-7 flex h-fit ${isArabic ? "left-7" : "right-7"}`}
+      >
+        <Link
+          href={`/admin/orders/add`}
+          className={`hFlex w-fit gap-2 btn bg-primary py-2`}
+        >
+          <span>{svgAdd}</span>
+          <span>{t("addOrder")}</span>
+        </Link>
+      </div>
     </div>
   );
 };

@@ -7,8 +7,10 @@ import SidebarContent from "./SidebarContent";
 import Image from "next/image";
 import { Link } from "@heroui/react";
 import LocaleSwitcher from "../Header/LocaleSwitcher";
+import { usePathname } from "@/i18n/routing";
 
 const MobileSidebar = () => {
+  const currentPage = usePathname();
   const locale = useLocale();
   const isArabic = locale === "ar";
   const [scrolling, setScrolling] = useState(false);
@@ -32,6 +34,10 @@ const MobileSidebar = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  if (currentPage.includes("print")) {
+    return;
+  }
 
   return (
     <div

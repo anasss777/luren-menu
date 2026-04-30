@@ -66,6 +66,26 @@ export function prettyDateAndTime2(isoString: string): string {
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 }
 
+export function prettyDateAndTimeAmPm(isoString: string): string {
+  const date = new Date(isoString);
+
+  const pad = (num: number): string => String(num).padStart(2, "0");
+
+  const year = date.getUTCFullYear();
+  const month = pad(date.getUTCMonth() + 1);
+  const day = pad(date.getUTCDate());
+
+  let hours = date.getUTCHours();
+  const minutes = pad(date.getUTCMinutes());
+  const seconds = pad(date.getUTCSeconds());
+
+  const ampm = hours >= 12 ? "pm" : "am";
+  hours = hours % 12;
+  hours = hours === 0 ? 12 : hours; // handle midnight (0 → 12)
+
+  return `${year}-${month}-${day} ${pad(hours)}:${minutes}:${seconds}${ampm}`;
+}
+
 export const compressImage = async (file: File): Promise<File> => {
   // Skip compression if file is already under 200KB
   const fileSizeKB = file.size / 1024;

@@ -12,6 +12,7 @@ export type Order = {
   note?: string;
   payment_status: PaymentStatus;
   price: number;
+  discount: number;
   status: OrderStatus;
   customer_id: number;
   customer_username: string;
@@ -36,6 +37,7 @@ export type FullOrder = {
   note?: string;
   payment_status: PaymentStatus;
   order_price: number;
+  order_discount: number;
   status: OrderStatus;
   customer_id: number;
   customer_username: string;
@@ -59,12 +61,14 @@ export type FullOrder = {
   meal_description_ar: string;
   meal_description_en: string;
   meal_price: number;
+  meal_discount: number;
   photo: string;
 
   meal_categories_ar: string;
   meal_categories_en: string;
 
   quantity: number;
+  meal_item_discount: number;
 };
 
 export type CreateOrderPayload = Omit<
@@ -76,3 +80,5 @@ export type CreateOrderPayload = Omit<
   | "received_at"
   | "canceled_at"
 >;
+
+export type CreateOrderPayload2 = Omit<Order, "id" | "updated_at">;
