@@ -6,6 +6,7 @@ import { useParams, usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "use-intl";
 import ProfileImage from "./ProfileImage";
 import LoadingCard from "../Common/LoadingCard";
+import { svgAdmin, white } from "../svgPaths";
 
 const ProfileSidebar = () => {
   const { profile } = useParams();
@@ -65,6 +66,13 @@ const ProfileSidebar = () => {
         <p className={`text-gray-400 text-xs -mt-2 text-center`}>
           {authedUser?.username}
         </p>
+
+        {authedUser?.is_admin === 1 && (
+          <Link href={`/admin`} className={`btn bg-primary hFlex gap-2 w-fit!`}>
+            <span>{svgAdmin(17, 17, white)}</span>
+            <span>{t("admin")}</span>
+          </Link>
+        )}
       </div>
 
       <div
