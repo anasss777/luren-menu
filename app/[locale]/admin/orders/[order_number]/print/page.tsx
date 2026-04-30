@@ -1,6 +1,7 @@
 "use client";
 
 import LoadingCard from "@/components/Common/LoadingCard";
+import { useAuthContext } from "@/context/AuthContext";
 import { useMenu } from "@/context/MenuContext";
 import { prettyDateAndTimeAmPm } from "@/utils/common";
 import { useParams } from "next/navigation";
@@ -10,6 +11,7 @@ const PrintOrderPage = () => {
   const { order_number } = useParams();
   const parseOrderNum = order_number as string;
   const { allOrders, isAllOrdersLoading } = useMenu();
+  const { allUsers } = useAuthContext();
 
   const currentOrder = allOrders.filter(
     (o) => o.order_number === parseOrderNum,
@@ -25,9 +27,9 @@ const PrintOrderPage = () => {
       <p className={`font-bold`}>Luren - The Lane Mall</p>
 
       <p>Dine-in / طاولات</p>
-      <p>Table Number: 1</p>
+      <p>Table Number: {firstOrder.address.split("#")[1]}</p>
 
-      <p className={`font-bold`}>Invoice # {firstOrder?.order_number}</p>
+      <p className={`font-bold`}>Invoice: {firstOrder?.order_number}</p>
 
       <div className={`hFlex justify-between py-2`}>
         <div className={`vflex justify-start`}>
@@ -36,7 +38,13 @@ const PrintOrderPage = () => {
             <span className={`font-normal`}>{firstOrder?.payment_method}</span>
           </p>
           <p className={`font-bold`}>
-            Staff: <span className={`font-normal`}>Michael</span>
+            Staff:{" "}
+            <span className={`font-normal`}>
+              {
+                allUsers.find((user) => user.id === firstOrder.customer_id)
+                  ?.name
+              }
+            </span>
           </p>
           <p className={`font-bold`}>
             Date:{" "}

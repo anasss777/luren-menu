@@ -264,7 +264,7 @@ export default function AddOrderByAdminPage() {
       router.push(
         // paymentOptions === "cash"
         //   ?
-        `https://luren-menu.vercel.app/${locale}/orders/${orderNumber}`,
+        `https://luren-menu.vercel.app/${locale}/admin/orders/${orderNumber}/print`,
         // : redirectLink,
       );
     } catch (err: any) {
