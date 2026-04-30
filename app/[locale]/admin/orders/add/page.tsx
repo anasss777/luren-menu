@@ -261,14 +261,12 @@ export default function AddOrderByAdminPage() {
       toast.success(t("orderCreated"));
 
       // redirect user
-      setTimeout(() => {
-        router.push(
-          // paymentOptions === "cash"
-          //   ?
-          `https://luren-menu.vercel.app/${locale}/admin/orders/${orderNumber}/print`,
-          // : redirectLink,
-        );
-      }, 3000);
+      router.push(
+        // paymentOptions === "cash"
+        //   ?
+        `https://luren-menu.vercel.app/${locale}/admin/orders/${orderNumber}/print`,
+        // : redirectLink,
+      );
     } catch (err: any) {
       console.error("Failed to create an order:", err);
       toast.danger(t("orderFailed"));
