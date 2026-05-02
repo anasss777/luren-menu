@@ -44,7 +44,7 @@ const Overview = () => {
           svgPath={svgCategory}
           title={t("categories")}
           value={categories.length}
-          link="/admin/categories"
+          link="/admin/category"
         />
 
         <DataCard

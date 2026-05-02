@@ -23,7 +23,7 @@ const PrintOrderPage = () => {
   }
 
   return (
-    <div className={`vFlex w-[80mm] font-mono text-xs border p-4 ltr`}>
+    <div className={`vFlex w-[80mm] font-mono text-xs border p-4 pb-2 ltr`}>
       <p className={`font-bold`}>Luren - The Lane Mall</p>
 
       <p>Dine-in / طاولات</p>
@@ -99,6 +99,10 @@ const PrintOrderPage = () => {
           </p>
         </div>
       </div>
+
+      <p className={`w-full text-center mt-2 border-t border-gray-400`}>
+        {firstOrder.id}
+      </p>
     </div>
   );
 };
