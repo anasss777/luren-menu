@@ -260,7 +260,10 @@
     "staffName": "Staff Name: ",
     "tableNumber": "Table Number: ",
     "orderCreated": "Order created successfully!",
-    "orderFailed": "Something went wrong. Please try again later"
+    "orderFailed": "Something went wrong. Please try again later",
+    "meals": "meals",
+    "searchMeals": "Search and add one or more meals",
+    "selectedOrdersHolder": "Order Items will appear here"
   },
   "ordersPage": {
     "title": "Luren",

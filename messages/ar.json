@@ -260,7 +260,10 @@
     "staffName": "إسم الموظف: ",
     "tableNumber": "رقم الطاولة: ",
     "orderCreated": "تم إنشاء الطلب بنجاح!",
-    "orderFailed": "حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا"
+    "orderFailed": "حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا",
+    "meals": "وجبة",
+    "searchMeals": "أبحث و أضف وجبة أو أكثر",
+    "selectedOrdersHolder": "ستظهر عناصر الطلب هنا"
   },
   "ordersPage": {
     "title": "لورين",

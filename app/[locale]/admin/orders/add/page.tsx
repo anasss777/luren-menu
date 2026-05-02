@@ -291,16 +291,16 @@ export default function AddOrderByAdminPage() {
                 (total, item) => Number(total + item.length),
                 0,
               )}{" "}
-              items
+              {t("meals")}
             </p>
             <div className={`min-[1025]:w-125 w-full`}>
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onFocus={() => setIsOpen(true)}
-                placeholder="Search and select multiple..."
+                placeholder={t("searchMeals")}
                 className={`bg-white border border-gray-200 rounded-xl py-2 px-3 focus:outline-third/50 text-black min-[1025]:w-125
-                  w-full`}
+                  w-full placeholder:text-gray-300`}
               />
             </div>
           </div>
@@ -325,55 +325,60 @@ export default function AddOrderByAdminPage() {
                         : mealCategory.categoryNameEn}
                     </p>
 
-                    {mealCategory.meals.map((meal, i) => (
-                      <button
-                        key={i}
-                        onClick={() => addItem(meal)}
-                        className={`hFlex justify-between px-2 py-2 cursor-pointer hover:bg-third/10 touch-manipulation text-sm rounded-xl`}
-                      >
-                        <div className={`hFlex justify-start gap-2`}>
-                          <Image
-                            src={meal?.photo ? meal?.photo : "/images/demo.png"}
-                            alt={isArabic ? meal.name_ar : meal?.name_en}
-                            height={35}
-                            width={35}
-                            className={`object-scale-down h-8.75 w-8.75 rounded-md border border-gray-200`}
-                          />
-
-                          <div className={`vFlex text-xs items-start`}>
-                            <p className={`text-third`}>
-                              {meal?.categories
-                                ?.map((category) =>
-                                  isArabic
-                                    ? category.name_ar
-                                    : category.name_en,
-                                )
-                                .join(", ")}
-                            </p>
-
-                            <p
-                              className={`hFlex justify-start items-baseline gap-1 text-primary font-bold text-start`}
-                            >
-                              <span>
-                                {isArabic ? meal.name_ar : meal?.name_en}
-                              </span>
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Price */}
-                        <p
-                          className={`hFlex items-baseline gap-px text-primary text-xs w-fit`}
+                    <div className={`vFlex gap-1`}>
+                      {mealCategory.meals.map((meal, i) => (
+                        <button
+                          key={i}
+                          onClick={() => addItem(meal)}
+                          className={`hFlex justify-between px-2 py-2 cursor-pointer touch-manipulation text-sm rounded-xl
+                          ${orderMeals.includes(meal) ? "bg-gray-200 hover:opacity-70" : "hover:bg-third/10"}`}
                         >
-                          <span className={`text-third font-bold`}>
-                            {meal.price}
-                          </span>
-                          <span className={`text-[8px] text-gray-400`}>
-                            {isArabic ? "د.ك" : "K.D"}
-                          </span>
-                        </p>
-                      </button>
-                    ))}
+                          <div className={`hFlex justify-start gap-2`}>
+                            <Image
+                              src={
+                                meal?.photo ? meal?.photo : "/images/demo.png"
+                              }
+                              alt={isArabic ? meal.name_ar : meal?.name_en}
+                              height={35}
+                              width={35}
+                              className={`object-scale-down h-8.75 w-8.75 rounded-md border border-gray-200`}
+                            />
+
+                            <div className={`vFlex text-xs items-start`}>
+                              <p className={`text-third`}>
+                                {meal?.categories
+                                  ?.map((category) =>
+                                    isArabic
+                                      ? category.name_ar
+                                      : category.name_en,
+                                  )
+                                  .join(", ")}
+                              </p>
+
+                              <p
+                                className={`hFlex justify-start items-baseline gap-1 text-primary font-bold text-start`}
+                              >
+                                <span>
+                                  {isArabic ? meal.name_ar : meal?.name_en}
+                                </span>
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Price */}
+                          <p
+                            className={`hFlex items-baseline gap-px text-primary text-xs w-fit`}
+                          >
+                            <span className={`text-third font-bold`}>
+                              {meal.price}
+                            </span>
+                            <span className={`text-[8px] text-gray-400`}>
+                              {isArabic ? "د.ك" : "K.D"}
+                            </span>
+                          </p>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 ))
               )}
@@ -387,12 +392,12 @@ export default function AddOrderByAdminPage() {
             className={`vFlex min-[1025]:h-[80vh] h-[70vh] text-primary/80 font-bold bg-white/5 border border-gray-500/20 rounded-md
               min-[1025]:mt-6`}
           >
-            Order Items will appeare here
+            {t("selectedOrdersHolder")}
           </div>
         ) : (
           <div className={`vFlex gap-1`}>
             <p className={`text-center text-gray-400 text-xs`}>
-              Selected {orderMeals.length}
+              {orderMeals.length} {t("meals")}
             </p>
 
             <div
@@ -497,9 +502,13 @@ export default function AddOrderByAdminPage() {
               <Modal.Backdrop>
                 <Modal.Container>
                   <Modal.Dialog className="sm:max-w-120">
-                    <Modal.CloseTrigger />
+                    <Modal.CloseTrigger className="inset-e-4 start-auto" />
                     <Modal.Header>
-                      <Modal.Heading>{t("checkOut")}</Modal.Heading>
+                      <Modal.Heading
+                        className={`text-primary font-bold text-lg`}
+                      >
+                        {t("checkOut")}
+                      </Modal.Heading>
                     </Modal.Header>
 
                     <Modal.Body className={`vFlex justify-start gap-2`}>
