@@ -697,7 +697,7 @@ const OrdersPage = () => {
                               className={`hFlex items-baseline gap-1 w-fit!`}
                             >
                               <p
-                                className={`text-[10px] whitespace-nowrap text-gray-400`}
+                                className={`text-[10px] whitespace-nowrap text-gray-400 ltr`}
                               >
                                 {oi.quantity} x {oi.meal_price}
                               </p>

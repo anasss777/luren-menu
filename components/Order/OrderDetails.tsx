@@ -33,6 +33,10 @@ const OrderDetails = () => {
     (order) => order.order_number === order_number,
   );
 
+  const currentOrderItems = userOrders?.filter(
+    (order) => order.order_number === order_number,
+  );
+
   const groupedOrders = useMemo(() => {
     if (!userOrders) return [];
 
@@ -239,7 +243,7 @@ const OrderDetails = () => {
           </p>
 
           <div className={`vFlex justify-start h-90 overflow-y-scroll`}>
-            {userOrders.map((order, index) => (
+            {currentOrderItems?.map((order, index) => (
               <div
                 key={index}
                 className={`hFlex justify-between gap-2 text-xs md:text-base border-b border-gray-200
