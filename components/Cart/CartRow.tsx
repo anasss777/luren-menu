@@ -51,14 +51,25 @@ const CartRow = ({ cartItem }: Props) => {
         </p>
 
         {/* Produc price */}
-        <p
-          className={`hFlex justify-start items-baseline gap-px text-third font-bold text-sm sm:text-base`}
-        >
-          <span>{cartItem.price * cartItem.quantity}</span>
-          <span className={`text-[10px] text-gray-400 font-bold`}>
-            {isArabic ? "د.ك" : "K.D"}
-          </span>
-        </p>
+        <div className={`hFlex items-baseline gap-1 w-fit!`}>
+          <p className={`text-[10px] whitespace-nowrap text-gray-400 ltr`}>
+            {cartItem?.quantity} x {cartItem?.price}
+          </p>
+
+          {/* price */}
+          <p className={`font-bold`}>
+            <span className={`text-third pe-px`}>
+              {Number(
+                (Number(cartItem?.price) * Number(cartItem?.quantity)).toFixed(
+                  3,
+                ),
+              )}
+            </span>
+            <span className={`text-[10px] text-gray-400`}>
+              {isArabic ? "د.ك" : "K.D"}
+            </span>
+          </p>
+        </div>
       </div>
 
       <AddToCart meal_id={cartItem.meal_id} cart_id={cartItem.id} isCartPage />

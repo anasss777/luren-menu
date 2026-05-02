@@ -114,7 +114,7 @@ const SuccessfulOrder = ({ orders }: Props) => {
 
                   <div className={`hFlex items-baseline gap-1 w-fit!`}>
                     <p
-                      className={`text-[10px] whitespace-nowrap text-gray-400`}
+                      className={`text-[10px] whitespace-nowrap text-gray-400 ltr`}
                     >
                       {order.quantity} x {order.meal_price}
                     </p>
