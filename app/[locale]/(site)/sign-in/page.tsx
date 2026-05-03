@@ -141,8 +141,8 @@ const SignIn = () => {
                 onChange={handleInputChange}
                 required
                 autoComplete="new-password"
-                className={`w-full md:w-80 rounded-xl outline-none border border-third/30 focus:border-third p-3 mx-auto ltr pe-10 ${
-                  isArabic && "placeholder:text-right"
+                className={`w-full md:w-80 rounded-xl outline-none border border-third/30 focus:border-third p-3 mx-auto ltr ${
+                  isArabic ? "placeholder:text-right ps-10" : "pe-10"
                 }`}
               />
               <button

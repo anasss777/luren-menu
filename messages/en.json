@@ -81,7 +81,9 @@
     "phoneError": "Incorrect phone number",
     "isPhoneKuwaiti": "Make sure that the phone number is Kuwaiti",
     "signInRequired": "Sign in required",
-    "pleaseSignIn": "Please sign in to add items to cart"
+    "pleaseSignIn": "Please sign in to add items to cart",
+    "notAdmin": "You are not an admin",
+    "contactIT": "If you believe there is a mistake, please contact IT 🧑‍💻"
   },
   "profile": {
     "manageWebsite": "Manage Website",
@@ -263,7 +265,8 @@
     "orderFailed": "Something went wrong. Please try again later",
     "meals": "meals",
     "searchMeals": "Search and add one or more meals",
-    "selectedOrdersHolder": "Order Items will appear here"
+    "selectedOrdersHolder": "Order Items will appear here",
+    "noUser": "There is no user named: "
   },
   "ordersPage": {
     "title": "Luren",

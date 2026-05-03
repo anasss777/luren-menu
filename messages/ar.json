@@ -81,7 +81,9 @@
     "phoneError": "يوجد خطأ في الرقم",
     "isPhoneKuwaiti": "تأكد من أن الرقم كويتي",
     "signInRequired": "تسجيل الدخول مطلوب",
-    "pleaseSignIn": "يرجى تسجيل الدخول لإضافة عناصر إلى السلة"
+    "pleaseSignIn": "يرجى تسجيل الدخول لإضافة عناصر إلى السلة",
+    "notAdmin": "غير مسموح لك رؤية هذه الصفحة",
+    "contactIT": "الرجاء التواصل مع الدعم الفني 🧑‍💻"
   },
   "profile": {
     "manageWebsite": "إدارة الموقع",
@@ -263,7 +265,8 @@
     "orderFailed": "حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا",
     "meals": "وجبة",
     "searchMeals": "أبحث و أضف وجبة أو أكثر",
-    "selectedOrdersHolder": "ستظهر عناصر الطلب هنا"
+    "selectedOrdersHolder": "ستظهر عناصر الطلب هنا",
+    "noUser": "لا يوجد مستخدم بهذا الاسم: "
   },
   "ordersPage": {
     "title": "لورين",

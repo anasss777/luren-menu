@@ -2,7 +2,6 @@
 
 import {
   lightGray,
-  svgLoading,
   svgLoadingWhite,
   svgReload,
   svgSearch,
@@ -94,26 +93,26 @@ const UsersPage = () => {
   };
 
   // Infinite Scroll Logic
-  const [visibleCount, setVisibleCount] = useState(50); // Initial number of products
-  const { ref, inView } = useInView({
-    triggerOnce: false, // Trigger multiple times
-    rootMargin: "100px", // Load earlier before reaching the bottom
-  });
+  // const [visibleCount, setVisibleCount] = useState(50); // Initial number of products
+  // const { ref, inView } = useInView({
+  //   triggerOnce: false, // Trigger multiple times
+  //   rootMargin: "100px", // Load earlier before reaching the bottom
+  // });
 
-  useEffect(() => {
-    if (inView && visibleCount < searchedUsers.length) {
-      setVisibleCount((prev) => prev + 50); // Load 50 more products each time
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, searchedUsers.length]);
+  // useEffect(() => {
+  //   if (inView && visibleCount < searchedUsers.length) {
+  //     setVisibleCount((prev) => prev + 50); // Load 50 more products each time
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [inView, searchedUsers.length]);
 
-  useEffect(() => {
-    if (searchedUsers.length > 50) {
-      setVisibleCount(50);
-    } else {
-      setVisibleCount(searchedUsers.length);
-    }
-  }, [searchTerm, searchedUsers.length]);
+  // useEffect(() => {
+  //   if (searchedUsers.length > 50) {
+  //     setVisibleCount(50);
+  //   } else {
+  //     setVisibleCount(searchedUsers.length);
+  //   }
+  // }, [searchTerm, searchedUsers.length]);
 
   if (isAllUsersLoading || !authedUser) {
     return (
@@ -207,98 +206,112 @@ const UsersPage = () => {
         </div>
       </div>
 
-      <div className="vFlex">
-        <div className="vFlex justify-start text-sm border border-gray-400/30 rounded-md overflow-x-auto">
-          <div className="hFlex text-primary/70 py-2 text-center font-bold text-sm bg-third/20 pe-3">
-            <p className="w-[20%]">{t("Name")}</p>
-            <p className="w-[12%]">{t("Username")}</p>
-            <p className="w-[20%]">{t("Email")}</p>
-            <p className="w-[8%]">{t("Phone")}</p>
-            <p className="w-[30%]">{t("Address")}</p>
-            <p className="w-[5%]">{t("Admin")}</p>
-            <p className="w-[5%]">{t("Chef")}</p>
-          </div>
-
-          <div
-            className={`vFlex justify-start h-fit max-h-[77vh] overflow-y-scroll`}
+      <div className={`w-full overflow-auto rounded-md`}>
+        <table className={`w-full`}>
+          <tbody
+            className={`w-fit bg-third/5 border border-primary/50 rounded-md`}
           >
-            {searchedUsers.slice(0, visibleCount).map((user, index) => (
-              <div
-                key={index}
-                className={`py-1 vFlex hover:bg-white/5 ${
-                  index % 2 === 0 ? "bg-gray-500/5" : "bg-black/5"
-                }`}
-              >
-                {/* User info */}
-                <div className="hFlex text-center text-xs">
-                  <p className="text-gray-500 w-[20%]">{user.name || "-"}</p>
-                  <p className="text-gray-500 w-[12%]">
-                    {user.username || "-"}
-                  </p>
-                  <p className="text-gray-500 w-[20%]">{user.email}</p>
-                  <p className="hFlex gap-2 text-gray-500 w-[8%]">
-                    {user.is_phone_verified ? (
-                      <span
-                        className={`hFlex w-fit h-fit bg-green-400 p-0.75 rounded-full shadow-Card shadow-green-200/50`}
-                      >
-                        {svgTick}
-                      </span>
-                    ) : (
-                      <span
-                        className={`hFlex w-fit h-fit bg-gray-300 p-0.75 rounded-full`}
-                      >
-                        {svgTick}
-                      </span>
-                    )}
-                    <span>{user.phone}</span>
-                  </p>
-                  <p className="text-gray-500 w-[30%]">{user.address}</p>
+            {/* Heading */}
+            <tr
+              className={`bg-primary shadow-Card2 py-2 px-5 rounded-full text-white`}
+            >
+              <th className="text-nowrap p-2">{t("Name")}</th>
+              <th className="text-nowrap p-2">{t("Username")}</th>
+              <th className="text-nowrap p-2">{t("Email")}</th>
+              <th className="text-nowrap p-2">{t("Phone")}</th>
+              <th className="text-nowrap p-2">{t("Address")}</th>
+              <th className="text-nowrap p-2">{t("Admin")}</th>
+              <th className="text-nowrap p-2">{t("Chef")}</th>
+            </tr>
 
-                  <div className="flex justify-center items-center w-[5%]">
-                    <Switch
-                      className="ltr"
-                      isSelected={user.is_admin ? true : false}
-                      onChange={() => handleToggleAdmin(user)}
-                      isDisabled={user.phone?.toString() === "99113939"}
-                    >
-                      <Switch.Control
-                        className={`${user.is_admin ? "bg-third" : "bg-gray-300"}`}
-                      >
-                        <Switch.Thumb />
-                      </Switch.Control>
-                    </Switch>
-                  </div>
-                  <div className="flex justify-center items-center w-[5%]">
-                    <Switch
-                      className="ltr"
-                      isSelected={user.is_chef ? true : false}
-                      onChange={() => handleToggleChef(user)}
-                    >
-                      <Switch.Control
-                        className={`${user.is_chef ? "bg-third" : "bg-gray-300"}`}
-                      >
-                        <Switch.Thumb />
-                      </Switch.Control>
-                    </Switch>
-                  </div>
-                </div>
-              </div>
-            ))}
+            {searchedUsers.length > 0 &&
+              searchedUsers
+                // .slice(0, visibleCount)
+                .map((user, index) => (
+                  <tr
+                    className={`border-b border-gray-300 last:border-none text-center`}
+                    key={index}
+                  >
+                    <td className="text-gray-400 text-xs whitespace-nowrap p-1">
+                      {user.name || "-"}
+                    </td>
+                    <td className="text-gray-400 text-xs whitespace-nowrap p-1">
+                      {user.username || "-"}
+                    </td>
+                    <td className="text-gray-400 text-xs whitespace-nowrap p-1">
+                      {user.email}
+                    </td>
+                    <td className="hFlex justify-start gap-2 text-gray-400 text-xs whitespace-nowrap p-1">
+                      {user.is_phone_verified ? (
+                        <span
+                          className={`hFlex w-fit h-fit bg-green-400 p-0.75 rounded-full shadow-Card shadow-green-200/50`}
+                        >
+                          {svgTick}
+                        </span>
+                      ) : (
+                        <span
+                          className={`hFlex w-fit h-fit bg-gray-300 p-0.75 rounded-full`}
+                        >
+                          {svgTick}
+                        </span>
+                      )}
+                      <span className={`w-full`}>{user.phone || "-"}</span>
+                    </td>
+                    <td className="text-gray-400 text-xs whitespace-nowrap p-1">
+                      {user.address}
+                    </td>
 
-            {/* Infinite Scroll Trigger */}
-            {visibleCount < searchedUsers.length && (
-              <div ref={ref} className="flex justify-center py-4">
-                <span>{svgLoadingWhite}</span>
-              </div>
-            )}
+                    <td className="whitespace-nowrap p-1">
+                      <Switch
+                        className="ltr"
+                        isSelected={user.is_admin ? true : false}
+                        onChange={() => handleToggleAdmin(user)}
+                        isDisabled={
+                          user.phone?.toString() === "99113939" ||
+                          user.phone?.toString() === "94942517"
+                        }
+                      >
+                        <Switch.Control
+                          className={`${user.is_admin ? "bg-third" : "bg-gray-300"}`}
+                        >
+                          <Switch.Thumb />
+                        </Switch.Control>
+                      </Switch>
+                    </td>
+                    <td className="whitespace-nowrap p-1">
+                      <Switch
+                        className="ltr"
+                        isSelected={user.is_chef ? true : false}
+                        onChange={() => handleToggleChef(user)}
+                      >
+                        <Switch.Control
+                          className={`${user.is_chef ? "bg-third" : "bg-gray-300"}`}
+                        >
+                          <Switch.Thumb />
+                        </Switch.Control>
+                      </Switch>
+                    </td>
+                  </tr>
+                ))}
+          </tbody>
+        </table>
+
+        {/* Infinite Scroll Trigger */}
+        {/* {visibleCount < searchedUsers.length && (
+          <div ref={ref} className="flex justify-center py-4">
+            <span>{svgLoadingWhite}</span>
           </div>
+        )} */}
 
-          {searchedUsers.length === 0 && (
-            <div className="flex justify-center items-center w-full h-40 text-gray-400 text-xl font-medium font-tajawal">
-              No user found
-            </div>
-          )}
-        </div>
+        {searchedUsers.length === 0 && (
+          <div
+            className="flex justify-center items-center w-full h-40 text-gray-400 text-xl font-medium font-tajawal border border-t-0
+          border-primary/50 rounded-md rounded-t-none bg-third/5 gap-1"
+          >
+            <span>{t("noUser")}</span>
+            <span>{searchTerm}</span>
+          </div>
+        )}
       </div>
     </div>
   );
