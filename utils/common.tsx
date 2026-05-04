@@ -164,6 +164,31 @@ export function groupByOrderNumber(orderItems: FullOrder[]) {
   return groupedArray;
 }
 
+export function groupOrdersByDate(orderItems: FullOrder[]) {
+  const grouped: { [key: string]: FullOrder[] } = {};
+
+  const sortedItems = orderItems.sort(
+    (a, b) =>
+      new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  );
+
+  for (const item of sortedItems) {
+    if (!grouped[item.created_at]) {
+      grouped[item.created_at] = [];
+    }
+    grouped[item.created_at].push(item);
+  }
+
+  const groupedArray = Object.entries(grouped).map(([date, items]) => {
+    return {
+      date: date,
+      orderItem: items,
+    };
+  });
+
+  return groupedArray;
+}
+
 export const computeItemsOrder = (items: Meal[]) => {
   return items.map((item, index) => ({
     id: item.id,

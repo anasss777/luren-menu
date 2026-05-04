@@ -149,23 +149,29 @@ const UsersPage = () => {
         </div>
 
         <div className="vFlex">
-          <div className="vFlex justify-start text-sm border border-gray-400/30 rounded-md overflow-x-auto">
-            <div className="hFlex text-primary/70 py-2 text-center font-bold text-base bg-third/20 pe-3">
-              <p className="w-[20%]">{t("Name")}</p>
-              <p className="w-[12%]">{t("Username")}</p>
-              <p className="w-[20%]">{t("Email")}</p>
-              <p className="w-[8%]">{t("Phone")}</p>
-              <p className="w-[30%]">{t("Address")}</p>
-              <p className="w-[5%]">{t("Admin")}</p>
-              <p className="w-[5%]">{t("Chef")}</p>
+          <div className="vFlex justify-start items-start border border-gray-400/30 rounded-md overflow-x-auto">
+            <div
+              className="hFlex justify-start px-5 text-center font-bold text-base bg-primary text-white overflow-x-scroll
+              no-scrollbar"
+            >
+              <p className="text-nowrap w-full p-2">{t("Name")}</p>
+              <p className="text-nowrap w-full p-2">{t("Username")}</p>
+              <p className="text-nowrap w-full p-2">{t("Email")}</p>
+              <p className="text-nowrap w-full p-2">{t("Phone")}</p>
+              <p className="text-nowrap w-full p-2">{t("Address")}</p>
+              <p className="text-nowrap w-full p-2">{t("Admin")}</p>
+              <p className="text-nowrap w-full p-2">{t("Chef")}</p>
             </div>
 
             <div
-              className={`vFlex justify-start gap-1.5 p-1.5 h-fit max-h-[77vh] overflow-y-scroll`}
+              className={`vFlex justify-start w-full h-fit max-h-[77vh] overflow-y-scroll`}
             >
-              <LoadingCard style={`w-full h-6`} />
-              <LoadingCard style={`w-full h-6`} />
-              <LoadingCard style={`w-full h-6`} />
+              {Array.from({ length: 6 }).map((_, index) => (
+                <LoadingCard
+                  key={index}
+                  style={`w-full h-7 border-b border-gray-300 last:border-none shadow-none rounded-none`}
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -208,9 +214,7 @@ const UsersPage = () => {
 
       <div className={`w-full overflow-auto rounded-md`}>
         <table className={`w-full`}>
-          <tbody
-            className={`w-fit bg-third/5 border border-primary/50 rounded-md`}
-          >
+          <tbody className={`bg-third/5 border border-primary/50 rounded-md`}>
             {/* Heading */}
             <tr
               className={`bg-primary shadow-Card2 py-2 px-5 rounded-full text-white`}

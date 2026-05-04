@@ -246,7 +246,7 @@ export default function AddOrderByAdminPage() {
               order_id: newOrder?.id,
               meal_id: meal.id,
               price: Number(meal.price),
-              discount: 1,
+              discount: meal.discount,
               quantity: Number(
                 mealsQty.find((mq) => mq.meal_id === meal.id)?.meal_qty,
               ),

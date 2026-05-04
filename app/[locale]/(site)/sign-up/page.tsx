@@ -251,7 +251,9 @@ const SignUp = () => {
             <div
               className={`flex flex-col justify-center items-center w-[90%] mx-auto`}
             >
-              <div className={`flex flex-row justify-center items-center ltr`}>
+              <div
+                className={`flex flex-row justify-center items-center ltr w-full`}
+              >
                 <input
                   aria-label="phone"
                   name="phone"

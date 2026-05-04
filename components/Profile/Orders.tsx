@@ -184,7 +184,7 @@ const Orders = () => {
     <div className={`vFlex justify-start gap-5 pb-10 h-screen w-full md:w-3/4`}>
       <Heading title={t("orders")} />
 
-      <div className={`vFlex`}>
+      <div className={`vFlex gap-1`}>
         {/* Filteration by delivery status buttons */}
         <div
           className={`vFlex items-start sm:items-center gap-2 h-full whitespace-nowrap`}

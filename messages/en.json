@@ -266,7 +266,8 @@
     "meals": "meals",
     "searchMeals": "Search and add one or more meals",
     "selectedOrdersHolder": "Order Items will appear here",
-    "noUser": "There is no user named: "
+    "noUser": "There is no user named: ",
+    "reports": "Reports"
   },
   "ordersPage": {
     "title": "Luren",
