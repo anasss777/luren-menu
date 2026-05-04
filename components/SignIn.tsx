@@ -113,7 +113,7 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
           {t("signIn")}
         </p>
 
-        <div className={`flex flex-col gap-1 w-full md:w-96`}>
+        <div className={`flex flex-col gap-1 w-full md:w-96 p-5 pb-0`}>
           <input
             aria-label="email"
             name="email"
@@ -135,7 +135,7 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
             {emailError}
           </p>
 
-          <div className={`relative hFlex`}>
+          <div className={`relative hFlex md:w-fit mx-auto`}>
             <input
               aria-label="password"
               name="password"
@@ -153,7 +153,7 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
               aria-label="toggle password visibility"
               type="button"
               onClick={() => setIsVisible(!isVisible)}
-              className={`absolute inset-e-12 focus:outline-none`}
+              className={`absolute focus:outline-none ${isArabic ? "left-3" : "right-3"}`}
             >
               {isVisible ? (
                 <span>{svgEyeClosed}</span>

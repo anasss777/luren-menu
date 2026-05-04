@@ -53,7 +53,7 @@ const Cart = () => {
     );
   }
 
-  if (userCart.length === 0 && !isUserCartLoading) {
+  if (userCart?.length === 0 && !isUserCartLoading) {
     return (
       <div className={`vFlex justify-start gap-10 h-96 w-full md:w-3/4`}>
         <Heading title={t("cart")} />
@@ -90,7 +90,7 @@ const Cart = () => {
       <Heading title={t("cart")} />
 
       <div className={`vFlex justify-start gap-2 px-3 h-full`}>
-        {userCart.map((cartItem) => (
+        {userCart?.map((cartItem) => (
           <CartRow key={cartItem.id} cartItem={cartItem} />
         ))}
       </div>
@@ -101,7 +101,7 @@ const Cart = () => {
           <span className={`text-third`}>
             {Number(
               userCart
-                .reduce(
+                ?.reduce(
                   (total, item) =>
                     total + Number(item.price) * Number(item.quantity),
                   0,

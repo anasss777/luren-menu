@@ -109,20 +109,19 @@ const Orders = () => {
         <div className={`vFlex`}>
           {/* Filteration by delivery status buttons */}
           <div
-            className={`vFlex items-start sm:items-center gap-2 h-full px-2 py-3 whitespace-nowrap overflow-x-auto overflow-y-visible
-              no-scrollbar`}
+            className={`vFlex items-start sm:items-center gap-2 h-full whitespace-nowrap`}
           >
-            <p className={`text-gray-400 text-xs font-light`}>
+            <p className={`text-gray-400 text-xs font-light ps-4 md:ps-0`}>
               {t("deliveryStatus")}:
             </p>
 
             <div
-              className={`hFlex gap-2 w-fit py-1 px-2 rounded-lg bg-gray-200/50 dark:bg-white/5 border border-gray-200 shadow-sm
-              dark:border-gray-500/20 dark:shadow-Card2Dark`}
+              className={`hFlex gap-1 w-fit py-1 px-2 rounded-lg bg-gray-200/50 dark:bg-white/5 border border-gray-200 shadow-sm
+              dark:border-gray-500/20 dark:shadow-Card2Dark mx-auto`}
             >
               <button
                 onClick={() => setSelectedDeliveryStatus(null)}
-                className={`h-fit w-fit px-3 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
+                className={`h-fit w-fit px-2 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
                   selectedDeliveryStatus === null
                     ? "border-third text-white bg-third scale-105 dark:shadow-third/50"
                     : `text-gray-400 bg-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/50 hover:text-white
@@ -136,7 +135,7 @@ const Orders = () => {
                 <button
                   key={index}
                   onClick={() => setSelectedDeliveryStatus(status)}
-                  className={`h-fit w-fit px-3 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
+                  className={`h-fit w-fit px-2 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
                     selectedDeliveryStatus === status
                       ? "border-third text-white bg-third scale-105 dark:shadow-third/50"
                       : `text-gray-400 bg-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/50
@@ -159,7 +158,17 @@ const Orders = () => {
         </div>
 
         <span className="scale-75 md:scale-100!">{svgNoOrders}</span>
-        <p className={`text-3xl opacity-60 font-extralight`}>{t("noOrders")}</p>
+        <p className={`text-3xl opacity-60 font-extralight`}>
+          {selectedDeliveryStatus === "pending"
+            ? `${t("noOrders")} ${t("pending")}`
+            : selectedDeliveryStatus === "accepted"
+              ? `${t("noOrders")} ${t("accepted")}`
+              : selectedDeliveryStatus === "shipped"
+                ? `${t("noOrders")} ${t("onTheWay")}`
+                : selectedDeliveryStatus === "received"
+                  ? `${t("noOrders")} ${t("received")}`
+                  : `${t("noOrders")} ${t("canceled")}`}
+        </p>
 
         <Link
           href={`/#categories`}
@@ -178,20 +187,19 @@ const Orders = () => {
       <div className={`vFlex`}>
         {/* Filteration by delivery status buttons */}
         <div
-          className={`vFlex items-start sm:items-center gap-2 h-full px-2 py-3 whitespace-nowrap overflow-x-auto overflow-y-visible
-            no-scrollbar`}
+          className={`vFlex items-start sm:items-center gap-2 h-full whitespace-nowrap`}
         >
-          <p className={`text-gray-400 text-xs font-light`}>
+          <p className={`text-gray-400 text-xs font-light ps-4 md:ps-0`}>
             {t("deliveryStatus")}:
           </p>
 
           <div
-            className={`hFlex gap-2 w-fit py-1 px-2 rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 shadow-sm
-              dark:border-gray-500/20 dark:shadow-Card2Dark`}
+            className={`hFlex gap-1 w-fit py-1 px-2 rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 shadow-sm
+              dark:border-gray-500/20 dark:shadow-Card2Dark mx-auto`}
           >
             <button
               onClick={() => setSelectedDeliveryStatus(null)}
-              className={`h-fit w-fit px-3 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
+              className={`h-fit w-fit px-2 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
                 selectedDeliveryStatus === null
                   ? "border-third text-white bg-third scale-105 dark:shadow-third/50"
                   : `text-gray-400 bg-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/50
@@ -205,7 +213,7 @@ const Orders = () => {
               <button
                 key={index}
                 onClick={() => setSelectedDeliveryStatus(status)}
-                className={`h-fit w-fit px-3 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
+                className={`h-fit w-fit px-2 py-0.5 rounded-md text-xs transition-all duration-300 ease-linear cursor-pointer ${
                   selectedDeliveryStatus === status
                     ? "border-third text-white bg-third scale-105 dark:shadow-third/50"
                     : `text-gray-400 bg-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/50

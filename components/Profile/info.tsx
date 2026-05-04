@@ -49,28 +49,36 @@ const ProfileInfo = ({ setIsEditing }: Props) => {
       <Heading title={t("profile")} />
 
       <div
-        className={`vFlex gap-y-2 w-fit p-3 md:p-4 rounded-2xl border border-third/20 dark:border-gray-500/30 bg-linear-to-tr
+        className={`vFlex md:gap-y-2 w-fit p-3 md:p-4 rounded-2xl border border-third/20 dark:border-gray-500/30 bg-linear-to-tr
         dark:from-black/5 dark:via-white/5 dark:to-black/10 from-third/15 via-white/95 to-third/20 backdrop-blur-2xl`}
       >
         <div className={`vFlex md:hFlex md:gap-4 justify-between`}>
-          <div className={`vFlex items-start justify-start gap-1 md:w-80`}>
+          <div
+            className={`hFlex md:vFlex md:items-start justify-start gap-1 md:w-80`}
+          >
             <p className={`text-primary text-xs font-bold`}>{t("name")}:</p>
             <p className={`text-gray-500 py-1`}>{authedUser.name || "-"}</p>
           </div>
 
-          <div className={`vFlex items-start justify-start gap-1 md:w-80`}>
+          <div
+            className={`hFlex md:vFlex md:items-start justify-start gap-1 md:w-80`}
+          >
             <p className={`text-primary text-xs font-bold`}>{t("username")}:</p>
             <p className={`text-gray-500 py-1`}>{authedUser.username || "-"}</p>
           </div>
         </div>
 
         <div className={`vFlex md:hFlex md:gap-4 justify-between`}>
-          <div className={`vFlex items-start justify-start gap-1 md:w-80`}>
+          <div
+            className={`hFlex md:vFlex md:items-start justify-start gap-1 md:w-80`}
+          >
             <p className={`text-primary text-xs font-bold`}>{t("email")}:</p>
             <p className={`text-gray-500 py-1`}>{authedUser.email || "-"}</p>
           </div>
 
-          <div className={`vFlex items-start justify-start gap-1 md:w-80`}>
+          <div
+            className={`hFlex md:vFlex md:items-start justify-start gap-1 md:w-80`}
+          >
             <p className={`text-primary text-xs font-bold`}>
               {t("phoneNumber")}:
             </p>
@@ -78,7 +86,9 @@ const ProfileInfo = ({ setIsEditing }: Props) => {
           </div>
         </div>
 
-        <div className={`vFlex items-start justify-start gap-1 w-full`}>
+        <div
+          className={`hFlex md:vFlex md:items-start justify-start gap-1 w-full`}
+        >
           <p className={`text-primary text-xs font-bold`}>{t("address")}:</p>
           <p className={`text-gray-500 py-1`}>{authedUser.address || "-"}</p>
         </div>

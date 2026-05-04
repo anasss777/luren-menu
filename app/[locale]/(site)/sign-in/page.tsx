@@ -131,7 +131,7 @@ const SignIn = () => {
               {emailError}
             </p>
 
-            <div className={`relative hFlex`}>
+            <div className={`relative hFlex md:w-fit mx-auto`}>
               <input
                 aria-label="password"
                 name="password"
@@ -149,7 +149,7 @@ const SignIn = () => {
                 aria-label="toggle password visibility"
                 type="button"
                 onClick={() => setIsVisible(!isVisible)}
-                className={`absolute inset-e-12 focus:outline-none`}
+                className={`absolute focus:outline-none ${isArabic ? "left-3" : "right-3"}`}
               >
                 {isVisible ? (
                   <span>{svgEyeClosed}</span>

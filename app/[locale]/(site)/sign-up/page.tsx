@@ -166,9 +166,11 @@ const SignUp = () => {
           {t("signUp")}
         </p>
 
-        <div className={`flex flex-col gap-2 justify-center items-center p-5`}>
+        <div
+          className={`flex flex-col gap-2 justify-center items-center py-5 px-3 md:px-5`}
+        >
           <div
-            className={`flex md:flex-row flex-col gap-4 w-full justify-start items-start`}
+            className={`flex md:flex-row gap-2 md:gap-4 w-full justify-start items-start`}
           >
             <div
               className={`flex flex-col justify-center items-center w-[90%] mx-auto`}
@@ -220,7 +222,7 @@ const SignUp = () => {
           </div>
 
           <div
-            className={`flex md:flex-row flex-col gap-4 w-full justify-start items-start`}
+            className={`flex md:flex-row gap-2 md:gap-4 w-full justify-start items-start`}
           >
             <div
               className={`flex flex-col justify-center items-center w-[90%] mx-auto`}
@@ -278,7 +280,7 @@ const SignUp = () => {
           </div>
 
           <div
-            className={`flex md:flex-row flex-col gap-4 w-full justify-start items-start`}
+            className={`flex md:flex-row gap-2 md:gap-4 w-full justify-start items-start`}
           >
             <div
               className={`flex flex-col justify-center items-center w-[90%] mx-auto`}

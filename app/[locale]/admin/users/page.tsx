@@ -218,18 +218,18 @@ const UsersPage = () => {
               <th className="text-nowrap p-2">{t("Name")}</th>
               <th className="text-nowrap p-2">{t("Username")}</th>
               <th className="text-nowrap p-2">{t("Email")}</th>
-              <th className="text-nowrap p-2">{t("Phone")}</th>
+              <th className="text-nowrap p-2 w-20">{t("Phone")}</th>
               <th className="text-nowrap p-2">{t("Address")}</th>
               <th className="text-nowrap p-2">{t("Admin")}</th>
               <th className="text-nowrap p-2">{t("Chef")}</th>
             </tr>
 
-            {searchedUsers.length > 0 &&
+            {searchedUsers?.length > 0 &&
               searchedUsers
                 // .slice(0, visibleCount)
                 .map((user, index) => (
                   <tr
-                    className={`border-b border-gray-300 last:border-none text-center`}
+                    className={`border-b border-gray-200 last:border-none text-center`}
                     key={index}
                   >
                     <td className="text-gray-400 text-xs whitespace-nowrap p-1">
@@ -241,7 +241,7 @@ const UsersPage = () => {
                     <td className="text-gray-400 text-xs whitespace-nowrap p-1">
                       {user.email}
                     </td>
-                    <td className="hFlex justify-start gap-2 text-gray-400 text-xs whitespace-nowrap p-1">
+                    <td className="hFlex justify-start gap-1 text-gray-400 text-xs whitespace-nowrap p-1">
                       {user.is_phone_verified ? (
                         <span
                           className={`hFlex w-fit h-fit bg-green-400 p-0.75 rounded-full shadow-Card shadow-green-200/50`}
@@ -255,7 +255,7 @@ const UsersPage = () => {
                           {svgTick}
                         </span>
                       )}
-                      <span className={`w-full`}>{user.phone || "-"}</span>
+                      <span className={`w-16`}>{user.phone || "-"}</span>
                     </td>
                     <td className="text-gray-400 text-xs whitespace-nowrap p-1">
                       {user.address}
@@ -297,13 +297,13 @@ const UsersPage = () => {
         </table>
 
         {/* Infinite Scroll Trigger */}
-        {/* {visibleCount < searchedUsers.length && (
+        {/* {visibleCount < searchedUsers?.length && (
           <div ref={ref} className="flex justify-center py-4">
             <span>{svgLoadingWhite}</span>
           </div>
         )} */}
 
-        {searchedUsers.length === 0 && (
+        {searchedUsers?.length === 0 && (
           <div
             className="flex justify-center items-center w-full h-40 text-gray-400 text-xl font-medium font-tajawal border border-t-0
           border-primary/50 rounded-md rounded-t-none bg-third/5 gap-1"

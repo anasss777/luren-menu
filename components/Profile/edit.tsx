@@ -196,7 +196,7 @@ const EditProfile = ({ setIsEditing }: Props) => {
         className={`vFlex gap-y-2 w-fit p-3 md:p-4 rounded-2xl border border-third/20 dark:border-gray-500/30 bg-linear-to-tr
         dark:from-black/5 dark:via-white/5 dark:to-black/10 from-third/15 via-white/95 to-third/20 backdrop-blur-2xl`}
       >
-        <div className={`vFlex md:hFlex gap-2 md:gap-4 justify-between`}>
+        <div className={`hFlex gap-2 md:gap-4 justify-between`}>
           <div className={`vFlex items-start justify-start h-full gap-1`}>
             <p className={`text-primary text-xs font-bold`}>{t("name")}:</p>
             <input
@@ -258,7 +258,7 @@ const EditProfile = ({ setIsEditing }: Props) => {
           </div>
         </div>
 
-        <div className={`vFlex md:hFlex gap-2 md:gap-4 justify-between`}>
+        <div className={`hFlex gap-2 md:gap-4 justify-between`}>
           <div className={`vFlex items-start justify-start h-full gap-1`}>
             <p className={`text-primary text-xs font-bold`}>{t("email")}:</p>
             <input
