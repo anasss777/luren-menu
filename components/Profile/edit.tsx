@@ -13,8 +13,10 @@ import {
 } from "@/utils/profile";
 import useSWR from "swr";
 import PhoneConfirm from "../Common/PhoneConfirm";
-import { svgLoadingWhite } from "../svgPaths";
+import { svgLoadingWhite, svgPassword } from "../svgPaths";
 import { pathnames } from "../pathnames";
+import ChangePassword from "./ChangePassword";
+import { Button, Modal } from "@heroui/react";
 
 type Props = {
   setIsEditing: (value: React.SetStateAction<boolean>) => void;
@@ -397,6 +399,21 @@ const EditProfile = ({ setIsEditing }: Props) => {
           {t("cancel")}
         </button>
       </div>
+
+      <Modal>
+        <Button className={`btn bg-primary`}>
+          <span>{svgPassword}</span>
+          {t("changePassword")}
+        </Button>
+        <Modal.Backdrop>
+          <Modal.Container>
+            <Modal.Dialog className={`sm:max-w-120`}>
+              <Modal.CloseTrigger className="inset-e-4 start-auto" />
+              <ChangePassword />
+            </Modal.Dialog>
+          </Modal.Container>
+        </Modal.Backdrop>
+      </Modal>
     </div>
   );
 };

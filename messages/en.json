@@ -83,7 +83,8 @@
     "signInRequired": "Sign in required",
     "pleaseSignIn": "Please sign in to add items to cart",
     "notAdmin": "You are not an admin",
-    "contactIT": "If you believe there is a mistake, please contact IT 🧑‍💻"
+    "contactIT": "If you believe there is a mistake, please contact IT 🧑‍💻",
+    "forgetPassword": "Forget Password"
   },
   "profile": {
     "manageWebsite": "Manage Website",
@@ -173,7 +174,8 @@
     "cancelOrder": "Cancel Order",
     "accepted": "Preparing",
     "addOrder": "Add Order",
-    "admin": "Admin Page"
+    "admin": "Admin Page",
+    "changePassword": "Change Password"
   },
   "admin": {
     "Description": "Welcome to Luren Restaurant, where we offer you a unique and diverse dining experience. Discover our comprehensive menu that includes delicious breakfast dishes, a variety of appetizers, fresh salads, and flavorful soups. In addition, we offer delicious pizzas and baked goods, main courses that suit all tastes, and special desserts to complete your meal. Don’t miss out on trying our cold drinks and refreshing beverages, cold and hot coffee, as well as fresh sandwiches. At Luren Restaurant, we provide you with an unforgettable experience with our distinctive dishes and excellent service.",
@@ -299,5 +301,18 @@
     "approved": "Preparing",
     "created": "Ordered",
     "canceled": "Canceled"
+  },
+  "changePasswordPage": {
+    "changePassword": "Change Password",
+    "forgetPassword": "Forget Password",
+    "enterEmailtoResetPassword": "Please enter your email to reset your password",
+    "send": "Send",
+    "email": "Email",
+    "ok": "OK",
+    "passwordResetEmailSent": "Password reset email sent",
+    "checkEmail": "Please check your email and follow the instructions to reset your password.",
+    "errorSendingResetEmail": "Error sending password reset email",
+    "invalidEmailError": "Please enter a valid email address",
+    "noEmailError": "This email doesn't have an account"
   }
 }

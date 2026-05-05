@@ -13,6 +13,8 @@ import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import { useAuthContext } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import { Modal } from "@heroui/react";
+import ChangePassword from "@/components/Profile/ChangePassword";
 
 const SignIn = () => {
   const t = useTranslations("signUp");
@@ -167,6 +169,26 @@ const SignIn = () => {
             </p>
           </div>
 
+          <Modal>
+            <Modal.Trigger className="-mt-3">
+              <button
+                onSubmit={(e) => e.preventDefault()}
+                className={`underline text-third text-sm cursor-pointer`}
+              >
+                {t("forgetPassword")}
+              </button>
+            </Modal.Trigger>
+
+            <Modal.Backdrop>
+              <Modal.Container>
+                <Modal.Dialog className={`sm:max-w-120`}>
+                  <Modal.CloseTrigger className="inset-e-4 start-auto" />
+                  <ChangePassword />
+                </Modal.Dialog>
+              </Modal.Container>
+            </Modal.Backdrop>
+          </Modal>
+
           <button
             disabled={isLoading}
             onClick={handleSubmit}
@@ -190,7 +212,7 @@ const SignIn = () => {
             {passwordError2}
           </p>
 
-          <div className={`hFlex gap-`}>
+          <div className={`hFlex`}>
             <div
               className={`bg-linear-to-r from-transparent via-third/50 to-transparent h-px w-full`}
             ></div>

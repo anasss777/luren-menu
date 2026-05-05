@@ -1,10 +1,11 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { handleSignIn } from "@/utils/auth";
+import { handleSignIn, handleSignInWithGoogle } from "@/utils/auth";
 import {
   svgEyeClosed,
   svgEyeOpen,
+  svgGoogle,
   svgLoading,
   svgLoadingWhite,
 } from "./svgPaths";
@@ -33,7 +34,7 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
-  const { isAdmin, authedUser, isUserLoading } = useAuthContext();
+  const { isAdmin, authedUser, isUserLoading, refreshUser } = useAuthContext();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -76,6 +77,14 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const handleSubmitWithGoogle = async () => {
+    const fetchUser = handleSignInWithGoogle();
+    if ((await fetchUser) === null) {
+      alert(t("notRegistered"));
+    }
+    refreshUser();
+  };
+
   // const pathname = usePathname();
 
   // // List of paths to exclude from layout
@@ -97,7 +106,7 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
       <form
         name="signUp"
         className={`vFlex gap-4 bg-white dark:bg-white/10 rounded-3xl shadow-Card shadow-third/30 border border-third/20 sm:w-fit
-          w-[90%]`}
+          w-[90%] pb-4`}
       >
         <Link href="/" className={`hFlex gap-1`}>
           <Image
@@ -175,12 +184,11 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
         <button
           disabled={isLoading}
           onClick={handleSubmit}
-          className={`btn flex flex-row justify-center items-center gap-2 transition-all
-                    duration-300 ease-linear ${
-                      isLoading
-                        ? "bg-primary/50 text-white/80 cursor-not-allowed"
-                        : "bg-primary shadow-lg hover:bg-primary/70"
-                    }`}
+          className={`btn flex flex-row justify-center items-center gap-2 transition-all duration-300 ease-linear ${
+            isLoading
+              ? "bg-primary/50 text-white/80 cursor-not-allowed"
+              : "bg-primary shadow-lg hover:bg-primary/70"
+          }`}
         >
           <span className={`${!isLoading && "hidden"}`}>{svgLoadingWhite}</span>
           {t("signIn")}
@@ -192,6 +200,26 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
         >
           {passwordError2}
         </p>
+
+        <div className={`hFlex`}>
+          <div
+            className={`bg-linear-to-r from-transparent via-third/50 to-transparent h-px w-full`}
+          ></div>
+          <p className={`text-third`}>{t("or")}</p>
+          <div
+            className={`bg-linear-to-r from-transparent via-third/50 to-transparent h-px w-full`}
+          ></div>
+        </div>
+
+        <div
+          onClick={handleSubmitWithGoogle}
+          className={`btn bg-third cursor-pointer flex flex-row gap-1 items-center`}
+        >
+          <span className={`bg-white p-1 rounded-full shadow-Card`}>
+            {svgGoogle}
+          </span>
+          {t("signInWithGoogle")}
+        </div>
       </form>
     </div>
   ) : isAdmin ? (
