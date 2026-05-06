@@ -7,6 +7,7 @@ import { useMenu } from "@/context/MenuContext";
 import { InitiatePaymentRes } from "@/types/myFatoorahRes";
 import { initiatePayment } from "@/utils/myFatoorah";
 import CreditCardForm from "./CreditCardForm";
+import Image from "next/image";
 
 type Props = {
   handleSetPaymentOptions: (value: string) => void;
@@ -77,7 +78,7 @@ const PaymentMethod = ({
         </button>
 
         {/* Credit Card */}
-        <button
+        {/* <button
           onClick={handlePickedCard}
           className={`vFlex gap-1 text-xs lg:text-sm font-bold cursor-pointer ${
             paymentOptions === "card"
@@ -93,15 +94,58 @@ const PaymentMethod = ({
             {svgCreditCard}
           </span>
           <p>{t("creditCard")}</p>
+        </button> */}
+
+        {/* Knet */}
+        <button
+          onClick={() => {
+            setPaymentOptions("KNET");
+            handleSetPaymentOptions("KNET");
+          }}
+          className={`vFlex gap-1 text-xs lg:text-sm font-bold cursor-pointer ${
+            paymentOptions === "KNET"
+              ? "text-blue-500/80 scale-[1.15] transition-all duration-300 ease-linear"
+              : "text-blue-500/20"
+          }`}
+        >
+          <Image
+            src={"/images/kn.webp"}
+            alt={"Knet Logo"}
+            height={500}
+            width={500}
+            className={`h-14 bg-gray-100 shadow-sm w-14 object-scale-down rounded-lg`}
+          />
+          <p>{t("knet")}</p>
+        </button>
+
+        <button
+          onClick={() => {
+            setPaymentOptions("VISA/MASTER");
+            handleSetPaymentOptions("VISA/MASTER");
+          }}
+          className={`vFlex gap-1 text-xs lg:text-sm font-bold cursor-pointer ${
+            paymentOptions === "VISA/MASTER"
+              ? "text-blue-500/80 scale-[1.15] transition-all duration-300 ease-linear"
+              : "text-blue-500/20"
+          }`}
+        >
+          <Image
+            src={"/images/vm.webp"}
+            alt={"Visa/mastercard Logo"}
+            height={500}
+            width={500}
+            className={`h-14 bg-gray-100 shadow-sm w-14 object-scale-down rounded-lg`}
+          />
+          <p>{t("vORm")}</p>
         </button>
       </div>
 
-      {paymentOptions === "card" && (
+      {/* {paymentOptions === "card" && (
         <CreditCardForm
           initiatePaymentRes={initiatePaymentRes as InitiatePaymentRes}
           getCardTypeId={getCardTypeId}
         />
-      )}
+      )} */}
     </div>
   );
 };
