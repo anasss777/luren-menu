@@ -19,7 +19,7 @@ const ReportDate = ({ initialDate, onDateChange }: Props) => {
   };
 
   return (
-    <div className="flex w-64 flex-col gap-4">
+    <div className="flex flex-col gap-4 w-48 md:w-56 border border-gray-100 rounded-xl">
       <DatePicker name="date" value={value} onChange={handleDateChange}>
         {/* <Label>Date</Label> */}
         <DateField.Group fullWidth className={`px-2`}>
@@ -37,23 +37,37 @@ const ReportDate = ({ initialDate, onDateChange }: Props) => {
           <Calendar aria-label="Event date">
             <Calendar.Header>
               <Calendar.YearPickerTrigger>
-                <Calendar.YearPickerTriggerHeading />
-                <Calendar.YearPickerTriggerIndicator />
+                <Calendar.YearPickerTriggerHeading className="text-[10px] md:text-xs" />
+                <Calendar.YearPickerTriggerIndicator className="text-[10px] md:text-xs" />
               </Calendar.YearPickerTrigger>
               <Calendar.NavButton slot="previous" />
               <Calendar.NavButton slot="next" />
             </Calendar.Header>
             <Calendar.Grid>
               <Calendar.GridHeader>
-                {(day) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+                {(day) => (
+                  <Calendar.HeaderCell className="text-[10px] md:text-xs">
+                    {day}
+                  </Calendar.HeaderCell>
+                )}
               </Calendar.GridHeader>
               <Calendar.GridBody>
-                {(date) => <Calendar.Cell date={date} />}
+                {(date) => (
+                  <Calendar.Cell
+                    className="text-[10px] md:text-xs"
+                    date={date}
+                  />
+                )}
               </Calendar.GridBody>
             </Calendar.Grid>
             <Calendar.YearPickerGrid>
               <Calendar.YearPickerGridBody>
-                {({ year }) => <Calendar.YearPickerCell year={year} />}
+                {({ year }) => (
+                  <Calendar.YearPickerCell
+                    className="text-[10px] md:text-xs"
+                    year={year}
+                  />
+                )}
               </Calendar.YearPickerGridBody>
             </Calendar.YearPickerGrid>
           </Calendar>

@@ -1,17 +1,20 @@
 "use client";
 
+import FilterByCategory from "@/components/Category/FilterByCategory";
 import Heading from "@/components/Common/Heading";
 import LoadingCard from "@/components/Common/LoadingCard";
 import DiscountedPrice from "@/components/DiscountedPrice";
 import ReportDate from "@/components/Reports/ReportDate";
-import { svgLoading } from "@/components/svgPaths";
+import { svgLoading, svgNoOrders, svgSearch } from "@/components/svgPaths";
 import { useMenu } from "@/context/MenuContext";
 import { Link } from "@/i18n/routing";
 import {
   capitalizeFirstLetter,
   groupOrdersByDate,
   prettyDateAndTimeAmPm,
+  stringToArray,
 } from "@/utils/common";
+import { searchOrders } from "@/utils/searchOrders";
 import { DateValue } from "@heroui/react";
 import { getLocalTimeZone, today } from "@internationalized/date";
 import { useLocale, useTranslations } from "next-intl";
@@ -23,12 +26,19 @@ const ReportsPage = () => {
   const p = useTranslations("profile");
   const locale = useLocale();
   const isArabic = locale === "ar";
-  const { allOrders, isAllOrdersLoading, refreshAllOrders } = useMenu();
+  const { allOrders, isAllOrdersLoading, refreshAllOrders, categories } =
+    useMenu();
   const [startDate, setStartDate] = useState<DateValue | null>(
     today(getLocalTimeZone()).subtract({ months: 1 }),
   );
   const [endDate, setEndDate] = useState<DateValue | null>(
     today(getLocalTimeZone()),
+  );
+  const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const currentCategories = categories.filter((c) =>
+    selectedCategories.includes(c.id),
   );
 
   const groupedOrders = useMemo(() => {
@@ -41,14 +51,26 @@ const ReportsPage = () => {
     // Optional: include the full end day
     end.setHours(23, 59, 59, 999);
 
-    const filteredOrders = allOrders.filter((order) => {
+    let filteredOrders = allOrders;
+
+    filteredOrders = allOrders.filter((order) => {
       const orderDate = new Date(order.created_at);
 
       return orderDate >= start && orderDate <= end;
     });
 
+    if (selectedCategories.length > 0) {
+      filteredOrders = filteredOrders.filter((order) =>
+        stringToArray(order.meal_categories_ids)?.some((category) =>
+          selectedCategories.includes(Number(category)),
+        ),
+      );
+    }
+
+    filteredOrders = searchOrders(searchTerm, filteredOrders);
+
     return groupOrdersByDate(filteredOrders);
-  }, [allOrders, startDate, endDate]);
+  }, [allOrders, startDate, endDate, selectedCategories, searchTerm]);
 
   // Infinite Scroll Logic
   const [visibleCount, setVisibleCount] = useState(10); // Initial number of products
@@ -112,167 +134,196 @@ const ReportsPage = () => {
                           : "-";
   };
 
-  if (isAllOrdersLoading) {
-    return (
-      <div
-        className={`vFlex justify-start gap-5 h-screen px-0 md:px-5 py-5 overflow-y-auto`}
-      >
-        <Heading title={t("reports")} />
-
-        <div className={`hFlex gap-2`}>
-          <ReportDate initialDate={startDate} onDateChange={setStartDate} />
-          <ReportDate initialDate={endDate} onDateChange={setEndDate} />
-
-          <button
-            disabled={isAllOrdersLoading}
-            className={`btn bg-primary ${isAllOrdersLoading && "cursor-not-allowed"}`}
-            onClick={() => refreshAllOrders()}
-          >
-            {t("createReport")}
-          </button>
-
-          {/* <p>startDate: {startDate?.toString()}</p>
-        <p>endDate: {endDate?.toString()}</p> */}
-        </div>
-
-        {Array.from({ length: 5 }).map((_, index) => (
-          <div key={index} className={`vFlex`}>
-            <LoadingCard style={`h-20 w-full`} />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (
-    !allOrders ||
-    !groupedOrders ||
-    allOrders.length === 0 ||
-    groupedOrders.length === 0
-  ) {
-    return <div>No orders on the given date</div>;
-  }
+  const handleCategorySelect = (categoryIds: number[]) => {
+    setSelectedCategories(categoryIds);
+  };
 
   return (
     <div
-      className={`vFlex justify-start gap-5 h-screen px-0 md:px-5 py-5 overflow-y-auto`}
+      className={`vFlex justify-start gap-5 h-screen px-2 md:px-5 py-5 overflow-y-auto bg-white!`}
     >
       <Heading title={t("reports")} />
 
-      <div className={`hFlex gap-2`}>
-        <ReportDate initialDate={startDate} onDateChange={setStartDate} />
-        <ReportDate initialDate={endDate} onDateChange={setEndDate} />
+      <div className={`vFlex md:hFlex gap-2`}>
+        <div className={`hFlex gap-2 w-fit`}>
+          <ReportDate initialDate={startDate} onDateChange={setStartDate} />
+          <ReportDate initialDate={endDate} onDateChange={setEndDate} />
+        </div>
 
-        <button className={`btn bg-primary`} onClick={() => refreshAllOrders()}>
+        <button
+          className={`btn bg-primary text-sm`}
+          onClick={() => refreshAllOrders()}
+        >
           {t("createReport")}
         </button>
-
-        {/* <p>startDate: {startDate?.toString()}</p>
-        <p>endDate: {endDate?.toString()}</p> */}
       </div>
 
-      {groupedOrders.slice(0, visibleCount).map((groupedOrder, index) => {
-        const orderFirstItem = groupedOrder.orderItem[0];
+      {/* Search Bar */}
+      <div className="hFlex ps-10">
+        <input
+          type="text"
+          onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder={t("searchProducts")}
+          className={`pt-2.5 pb-2 px-5 rounded-3xl focus:outline-primary/50 min-[425px]:w-75 sm:w-1/2 lg:w-1/3 w-4/5 bg-white
+          dark:bg-third/5 border dark:border-none`}
+        />
+        <button className="relative inset-e-10 bg-primary p-[9.5px] rounded-full">
+          {svgSearch}
+        </button>
+      </div>
 
-        return (
-          <div
-            key={index}
-            className={`vFlex lg:hFlex gap-2 px-2 lg:px-0 items-start!`}
-          >
-            <div
-              className={`vFlex items-start gap-2 h-fit border rounded-xl p-2`}
-            >
-              <div className={`hFlex justify-between text-gray-400`}>
-                <p className={`vFlex w-fit items-start ltr`}>
-                  <span className={`text-xs`}>
-                    {prettyDateAndTimeAmPm(groupedOrder.date).split(" ")[0]}
-                  </span>
-                  <span className={`text-[8px]`}>
-                    {prettyDateAndTimeAmPm(groupedOrder.date).split(" ")[1]}
-                  </span>
-                </p>
-                <Link
-                  href={`/orders/${orderFirstItem.order_number}`}
-                  target="_blank"
-                  className={`hover:text-third hover:opacity-70 hover:underline transition-all duration-300 ease-linear`}
+      <div className={`hFlex justify-start`}>
+        <FilterByCategory handleCategorySelect={handleCategorySelect} />
+      </div>
+
+      {isAllOrdersLoading ? (
+        Array.from({ length: 5 }).map((_, index) => (
+          <div key={index} className={`vFlex`}>
+            <LoadingCard style={`h-20 w-full`} />
+          </div>
+        ))
+      ) : !allOrders ||
+        !groupedOrders ||
+        allOrders.length === 0 ||
+        groupedOrders.length === 0 ? (
+        <div className={`vFlex gap-6 h-96`}>
+          <span className="scale-75 md:scale-100!">{svgNoOrders}</span>
+
+          <p className={`hFlex flex-wrap gap-1 text-third text-xl font-bold`}>
+            <span>{t("noOrders")}</span>
+            <span className={`underline`}>{startDate?.toString()}</span>-
+            <span className={`underline`}>{endDate?.toString()}</span>
+          </p>
+
+          {currentCategories.length > 0 && (
+            <div className={`hFlex gap-1`}>
+              <p className={`text-primary`}>{t("usedFilters")}:</p>
+
+              {currentCategories.map((category) => (
+                <div
+                  key={category.id}
+                  className={`hFlex gap-1 btn px-2 py-0.5 text-xs border border-primary/50 text-primary cursor-default`}
                 >
-                  {orderFirstItem.order_number}
-                </Link>
-                <p>{orderFirstItem.customer_username}</p>
-                <DiscountedPrice
-                  discount={orderFirstItem.order_discount}
-                  price={orderFirstItem.order_price}
-                />
-                <p>
-                  {orderFirstItem.address.includes("Table #") &&
-                    orderFirstItem.address}
-                </p>
-              </div>
+                  <p>{isArabic ? category.name_ar : category.name_en}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
-              <div className={`w-full overflow-auto rounded-md`}>
-                <table className={`w-full`}>
-                  <tbody className={`vFlex gap-1 rounded-md text-xs`}>
-                    {groupedOrder.orderItem
-                      .sort((a, b) => a.created_at.localeCompare(b.created_at))
-                      .map((oi, idx) => (
-                        <tr
-                          key={idx}
-                          className={`hFlex xl:justify-between! p-2 gap-2 border rounded-md last:mb-1`}
-                        >
-                          <td className={`text-wrap w-[40%]`}>
-                            {isArabic ? oi.meal_name_ar : oi.meal_name_en}
-                          </td>
+          {searchTerm.length > 0 && (
+            <p className={`text-primary`}>
+              {t("searchTerm")}: {searchTerm}
+            </p>
+          )}
+        </div>
+      ) : (
+        groupedOrders.slice(0, visibleCount).map((groupedOrder, index) => {
+          const orderFirstItem = groupedOrder.orderItem[0];
 
-                          <td className={`text-wrap w-[20%] text-center`}>
-                            {isArabic
-                              ? oi.meal_categories_ar
-                              : oi.meal_categories_en}
-                          </td>
+          return (
+            <div
+              key={index}
+              className={`vFlex lg:hFlex gap-2 px-2 lg:px-0 items-start!`}
+            >
+              <div
+                className={`vFlex items-start gap-2 h-fit border rounded-xl p-2`}
+              >
+                <div className={`hFlex justify-between text-gray-400`}>
+                  <p className={`vFlex w-fit items-start ltr`}>
+                    <span className={`text-xs`}>
+                      {prettyDateAndTimeAmPm(groupedOrder.date).split(" ")[0]}
+                    </span>
+                    <span className={`text-[8px]`}>
+                      {prettyDateAndTimeAmPm(groupedOrder.date).split(" ")[1]}
+                    </span>
+                  </p>
+                  <Link
+                    href={`/orders/${orderFirstItem.order_number}`}
+                    target="_blank"
+                    className={`hover:text-third hover:opacity-70 hover:underline transition-all duration-300 ease-linear`}
+                  >
+                    {orderFirstItem.order_number}
+                  </Link>
+                  <p>{orderFirstItem.customer_username}</p>
+                  <DiscountedPrice
+                    discount={orderFirstItem.order_discount}
+                    price={orderFirstItem.order_price}
+                  />
+                  <p>
+                    {orderFirstItem.address.includes("Table #") &&
+                      orderFirstItem.address}
+                  </p>
+                </div>
 
-                          <td
-                            className={`text-wrap w-[8%] text-center whitespace-nowrap hFlex gap-1 justify-start`}
+                <div className={`w-full overflow-auto rounded-md`}>
+                  <table className={`w-full`}>
+                    <tbody className={`vFlex gap-1 rounded-md text-xs`}>
+                      {groupedOrder.orderItem
+                        .sort((a, b) =>
+                          a.created_at.localeCompare(b.created_at),
+                        )
+                        .map((oi, idx) => (
+                          <tr
+                            key={idx}
+                            className={`hFlex xl:justify-between! p-2 gap-2 border rounded-md last:mb-1 bg-gray-50 font-bold text-gray-500/90`}
                           >
-                            <span>{oi.quantity} * </span>
-                            <DiscountedPrice
-                              discount={oi.order_item_discount}
-                              price={oi.order_item_price}
-                            />
-                          </td>
+                            <td className={`text-wrap w-full lg:w-[40%]`}>
+                              {isArabic ? oi.meal_name_ar : oi.meal_name_en}
+                            </td>
 
-                          <td
-                            className={`text-wrap w-[7%] text-center whitespace-nowrap`}
-                          >
-                            {capitalizeFirstLetter(oi.payment_method)}
-                          </td>
+                            <td
+                              className={`text-wrap w-full lg:w-[20%] text-center`}
+                            >
+                              {isArabic
+                                ? oi.meal_categories_ar
+                                : oi.meal_categories_en}
+                            </td>
 
-                          <td
-                            className={`text-wrap w-[7%] text-center whitespace-nowrap`}
-                          >
-                            {paymentStatus(oi.payment_status)}
-                          </td>
+                            <td
+                              className={`text-wrap w-full lg:w-[8%] text-center whitespace-nowrap hFlex gap-1 justify-start`}
+                            >
+                              <span>{oi.quantity} * </span>
+                              <DiscountedPrice
+                                discount={oi.order_item_discount}
+                                price={oi.order_item_price}
+                              />
+                            </td>
 
-                          <td
-                            className={`text-wrap w-[7%] text-center whitespace-nowrap`}
-                          >
-                            {orderStatus(oi.status)}
-                          </td>
+                            <td
+                              className={`text-wrap w-full lg:w-[7%] text-center whitespace-nowrap`}
+                            >
+                              {capitalizeFirstLetter(oi.payment_method)}
+                            </td>
 
-                          <td
-                            className={`text-wrap w-[7%] text-center whitespace-nowrap`}
-                          >
-                            {oi.delivery_method === "online"
-                              ? t("online")
-                              : t("restaurant")}
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
+                            <td
+                              className={`text-wrap w-full lg:w-[7%] text-center whitespace-nowrap`}
+                            >
+                              {paymentStatus(oi.payment_status)}
+                            </td>
+
+                            <td
+                              className={`text-wrap w-full lg:w-[7%] text-center whitespace-nowrap`}
+                            >
+                              {orderStatus(oi.status)}
+                            </td>
+
+                            <td
+                              className={`text-wrap w-full lg:w-[7%] text-center whitespace-nowrap`}
+                            >
+                              {oi.delivery_method === "online"
+                                ? t("online")
+                                : t("restaurant")}
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })
+      )}
 
       {/* Infinite Scroll Trigger */}
       {visibleCount < groupedOrders.length && (

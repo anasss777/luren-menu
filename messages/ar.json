@@ -270,7 +270,11 @@
     "selectedOrdersHolder": "ستظهر عناصر الطلب هنا",
     "noUser": "لا يوجد مستخدم بهذا الاسم: ",
     "reports": "التقارير",
-    "createReport": "إنشاء تقرير"
+    "createReport": "إنشاء تقرير",
+    "filterByCategories": "فلتر بالتصنيف",
+    "noOrders": "لا يوجد طلبات بين",
+    "usedFilters": "الفلترات المستخدمة",
+    "searchTerm": "كلمة البحث"
   },
   "ordersPage": {
     "title": "لورين",

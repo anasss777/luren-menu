@@ -270,7 +270,11 @@
     "selectedOrdersHolder": "Order Items will appear here",
     "noUser": "There is no user named: ",
     "reports": "Reports",
-    "createReport": "Create Report"
+    "createReport": "Create Report",
+    "filterByCategories": "Filter by categories",
+    "noOrders": "No orders between",
+    "usedFilters": "Used Filters",
+    "searchTerm": "Search Term"
   },
   "ordersPage": {
     "title": "Luren",

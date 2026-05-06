@@ -133,7 +133,7 @@ const EditProfile = ({ setIsEditing }: Props) => {
         email: editDataForm.email,
         address: editDataForm.address,
       });
-      router.push(editDataForm.username);
+      router.push(`/${locale}/${editDataForm.username}/profile`);
       await refreshUser();
 
       setIsEditing(false);

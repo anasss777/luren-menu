@@ -19,6 +19,7 @@ const FilterByCategory = ({ handleCategorySelect }: Props) => {
   const currentCategories = categories.filter((c) =>
     selectedCategories.includes(c.id),
   );
+
   return (
     <div className={`hFlex justify-start gap-2`}>
       <Modal key="blur">
@@ -36,9 +37,10 @@ const FilterByCategory = ({ handleCategorySelect }: Props) => {
             <Modal.Dialog className="sm:max-w-90">
               <Modal.CloseTrigger />
 
-              <Modal.Body className={`mt-5 overflow-hidden mx-auto`}>
+              <Modal.Body className={`mt-5`}>
+                <p className={`text-third my-2`}>{t("filterByCategories")}</p>
                 <div
-                  className={`w-full flex flex-wrap justify-center items-center gap-2 mb-5`}
+                  className={`vFlex items-start justify-start h-40 border p-2 rounded-md overflow-y-scroll gap-2 mb-5`}
                 >
                   {/* All categories button */}
                   <button

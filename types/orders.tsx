@@ -64,6 +64,7 @@ export type FullOrder = {
   meal_discount: number;
   photo: string;
 
+  meal_categories_ids: string;
   meal_categories_ar: string;
   meal_categories_en: string;
 
