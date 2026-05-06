@@ -16,7 +16,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import Sidebar from "./Admin/Sidebar";
 import MobileSidebar from "./Admin/MobileSidebar";
-import { Toast } from "@heroui/react";
+import { Modal, Toast } from "@heroui/react";
+import ChangePassword from "./Profile/ChangePassword";
 
 export default function SignIn({ children }: { children: React.ReactNode }) {
   const t = useTranslations("signUp");
@@ -105,6 +106,7 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
     >
       <form
         name="signUp"
+        onSubmit={handleSubmit}
         className={`vFlex gap-4 bg-white dark:bg-white/10 rounded-3xl shadow-Card shadow-third/30 border border-third/20 sm:w-fit
           w-[90%] pb-4`}
       >
@@ -180,10 +182,30 @@ export default function SignIn({ children }: { children: React.ReactNode }) {
           </p>
         </div>
 
+        <Modal>
+          <Modal.Trigger className="-mt-3">
+            <button
+              type="button"
+              className={`underline text-third text-sm cursor-pointer`}
+            >
+              {t("forgetPassword")}
+            </button>
+          </Modal.Trigger>
+
+          <Modal.Backdrop>
+            <Modal.Container>
+              <Modal.Dialog className={`sm:max-w-120`}>
+                <Modal.CloseTrigger className="inset-e-4 start-auto" />
+                <ChangePassword />
+              </Modal.Dialog>
+            </Modal.Container>
+          </Modal.Backdrop>
+        </Modal>
+
         {/* Submit button */}
         <button
+          type="submit"
           disabled={isLoading}
-          onClick={handleSubmit}
           className={`btn flex flex-row justify-center items-center gap-2 transition-all duration-300 ease-linear ${
             isLoading
               ? "bg-primary/50 text-white/80 cursor-not-allowed"

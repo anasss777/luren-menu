@@ -90,7 +90,7 @@ const ChangePassword = ({ isForgetPasswordPage }: Props) => {
           </p>
         </div>
 
-        <div className={`vFlex gap-2 w-auto`}>
+        <div className={`vFlex gap-2`}>
           {/* Email */}
           <input
             aria-label="email"

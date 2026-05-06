@@ -269,7 +269,8 @@
     "searchMeals": "أبحث و أضف وجبة أو أكثر",
     "selectedOrdersHolder": "ستظهر عناصر الطلب هنا",
     "noUser": "لا يوجد مستخدم بهذا الاسم: ",
-    "reports": "التقارير"
+    "reports": "التقارير",
+    "createReport": "إنشاء تقرير"
   },
   "ordersPage": {
     "title": "لورين",

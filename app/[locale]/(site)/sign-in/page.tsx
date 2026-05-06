@@ -94,6 +94,7 @@ const SignIn = () => {
     >
       <form
         name="signUp"
+        onSubmit={handleSubmit}
         className={`vFlex bg-white dark:bg-white/10 rounded-3xl shadow-Card shadow-third/30 border border-third/20 sm:w-fit w-[90%]`}
       >
         <Link href="/" locale={locale} className={`hFlex gap-1`}>
@@ -172,7 +173,7 @@ const SignIn = () => {
           <Modal>
             <Modal.Trigger className="-mt-3">
               <button
-                onSubmit={(e) => e.preventDefault()}
+                type="button"
                 className={`underline text-third text-sm cursor-pointer`}
               >
                 {t("forgetPassword")}
@@ -190,8 +191,8 @@ const SignIn = () => {
           </Modal>
 
           <button
+            type="submit"
             disabled={isLoading}
-            onClick={handleSubmit}
             className={`btn flex flex-row justify-center items-center gap-2 transition-all
             duration-300 ease-linear ${
               isLoading

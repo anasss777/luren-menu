@@ -68,7 +68,8 @@ export type FullOrder = {
   meal_categories_en: string;
 
   quantity: number;
-  meal_item_discount: number;
+  order_item_discount: number;
+  order_item_price: number;
 };
 
 export type CreateOrderPayload = Omit<
