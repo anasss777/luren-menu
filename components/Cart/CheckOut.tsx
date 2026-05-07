@@ -27,13 +27,13 @@ const CheckOut = () => {
   const [address, setAddress] = useState("");
   const totalAmount = Number(
     userCart
-      .reduce(
+      ?.reduce(
         (total, item) => total + Number(item.price) * Number(item.quantity),
         0,
       )
       .toFixed(3),
   );
-  const totalDiscount = userCart.reduce(
+  const totalDiscount = userCart?.reduce(
     (total, item) => Number(total) + Number(item.discount),
     0,
   );
@@ -72,38 +72,38 @@ const CheckOut = () => {
 
     try {
       // Card Payment initiation
-      if (
-        paymentOptions === "card" &&
-        address &&
-        initiatePaymentRes?.IsSuccess &&
-        cardTypeId !== -1
-      ) {
-        const paymentRes = await executePayment({
-          InvoiceValue: totalAmount,
-          DisplayCurrencyIso: "KWD",
-          PaymentMethodId:
-            initiatePaymentRes?.Data?.PaymentMethods[cardTypeId]
-              ?.PaymentMethodId,
-          CustomerName: authedUser?.name || "Customer",
-          CustomerEmail: authedUser?.email || "email@example.com",
-          CustomerMobile: authedUser?.phone?.toString() || "00000000",
-          CallBackUrl: `https://luren-menu.vercel.app/${locale}/orders/${orderNumber}`,
-          ErrorUrl: `https://luren-menu.vercel.app/${locale}/orders/${orderNumber}`,
-          Language: locale,
-        });
+      // if (
+      //   paymentOptions === "card" &&
+      //   address &&
+      //   initiatePaymentRes?.IsSuccess &&
+      //   cardTypeId !== -1
+      // ) {
+      //   const paymentRes = await executePayment({
+      //     InvoiceValue: totalAmount,
+      //     DisplayCurrencyIso: "KWD",
+      //     PaymentMethodId:
+      //       initiatePaymentRes?.Data?.PaymentMethods[cardTypeId]
+      //         ?.PaymentMethodId,
+      //     CustomerName: authedUser?.name || "Customer",
+      //     CustomerEmail: authedUser?.email || "email@example.com",
+      //     CustomerMobile: authedUser?.phone?.toString() || "00000000",
+      //     CallBackUrl: `https://luren-menu.vercel.app/${locale}/orders/${orderNumber}`,
+      //     ErrorUrl: `https://luren-menu.vercel.app/${locale}/orders/${orderNumber}`,
+      //     Language: locale,
+      //   });
 
-        redirectLink = paymentRes?.Data?.PaymentURL || "";
-        paymentTokenValue = paymentRes?.Data?.InvoiceId?.toString() || "";
-        paymentMethod =
-          initiatePaymentRes?.Data?.PaymentMethods[cardTypeId]
-            ?.PaymentMethodEn || "card";
-      }
+      //   redirectLink = paymentRes?.Data?.PaymentURL || "";
+      //   paymentTokenValue = paymentRes?.Data?.InvoiceId?.toString() || "";
+      //   paymentMethod =
+      //     initiatePaymentRes?.Data?.PaymentMethods[cardTypeId]
+      //       ?.PaymentMethodEn || "card";
+      // }
 
       // Create Order
-      if (redirectLink.length === 0 && paymentOptions !== "cash")
-        throw new Error("Missing Payment URL from response");
-      if (paymentTokenValue.length === 0 && paymentOptions !== "cash")
-        throw new Error("Missing payment ID from response");
+      // if (redirectLink.length === 0 && paymentOptions !== "cash")
+      //   throw new Error("Missing Payment URL from response");
+      // if (paymentTokenValue.length === 0 && paymentOptions !== "cash")
+      //   throw new Error("Missing payment ID from response");
 
       if (authedUser) {
         const newOrder = await createOrder({
@@ -150,9 +150,10 @@ const CheckOut = () => {
 
       // redirect user
       router.push(
-        paymentOptions === "cash"
-          ? `https://luren-menu.vercel.app/${locale}/orders/${orderNumber}`
-          : redirectLink,
+        // paymentOptions === "cash"
+        // ?
+        `https://luren-menu.vercel.app/${locale}/orders/${orderNumber}`,
+        // : redirectLink,
       );
     } catch (err: any) {
       console.error("Failed to create an order:", err);
