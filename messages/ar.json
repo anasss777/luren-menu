@@ -274,7 +274,8 @@
     "filterByCategories": "فلتر بالتصنيف",
     "noOrders": "لا يوجد طلبات بين",
     "usedFilters": "الفلترات المستخدمة",
-    "searchTerm": "كلمة البحث"
+    "searchTerm": "كلمة البحث",
+    "printReport": "إطبع التقرير"
   },
   "ordersPage": {
     "title": "لورين",

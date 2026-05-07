@@ -5,12 +5,19 @@ import Heading from "@/components/Common/Heading";
 import LoadingCard from "@/components/Common/LoadingCard";
 import DiscountedPrice from "@/components/DiscountedPrice";
 import ReportDate from "@/components/Reports/ReportDate";
-import { svgLoading, svgNoOrders, svgSearch } from "@/components/svgPaths";
+import {
+  primary,
+  svgLoading,
+  svgNoOrders,
+  svgPrint,
+  svgSearch,
+} from "@/components/svgPaths";
 import { useMenu } from "@/context/MenuContext";
 import { Link } from "@/i18n/routing";
 import {
   capitalizeFirstLetter,
   groupOrdersByDate,
+  prettyDate,
   prettyDateAndTimeAmPm,
   stringToArray,
 } from "@/utils/common";
@@ -36,6 +43,7 @@ const ReportsPage = () => {
   );
   const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [printPageURL, setPrintPageURL] = useState("");
 
   const currentCategories = categories.filter((c) =>
     selectedCategories.includes(c.id),
@@ -93,6 +101,25 @@ const ReportsPage = () => {
       setVisibleCount(groupedOrders.length);
     }
   }, [, groupedOrders.length]);
+
+  useEffect(() => {
+    setPrintPageURL(() => {
+      const start = startDate?.toString();
+      const end = endDate?.toString();
+
+      if (!start || !end) {
+        return "/admin/reports";
+      } else {
+        return `/admin/reports/print?start=${encodeURIComponent(
+          start,
+        )}&end=${encodeURIComponent(end)}${searchTerm.length > 0 ? `&search_term=${encodeURIComponent(searchTerm)}` : ""}${
+          selectedCategories.length > 0
+            ? `&categories_ids=${encodeURIComponent(selectedCategories.join(","))}`
+            : ""
+        }`;
+      }
+    });
+  }, [endDate, searchTerm, selectedCategories, startDate]);
 
   const orderStatus = (status: string) => {
     if (status === "received") {
@@ -171,6 +198,19 @@ const ReportsPage = () => {
           {svgSearch}
         </button>
       </div>
+
+      {startDate && endDate && (
+        <Link
+          href={printPageURL}
+          target="_blank"
+          className={`btn bg-third/20 border-third/30 border! hFlex gap-2 w-fit! ${
+            !startDate || (!endDate && "cursor-not-allowed")
+          }`}
+        >
+          <span>{svgPrint(17, 17, primary)}</span>
+          <p className={`font-medium text-third`}>{t("printReport")}</p>
+        </Link>
+      )}
 
       <div className={`hFlex justify-start`}>
         <FilterByCategory handleCategorySelect={handleCategorySelect} />

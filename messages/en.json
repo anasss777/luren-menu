@@ -274,7 +274,8 @@
     "filterByCategories": "Filter by categories",
     "noOrders": "No orders between",
     "usedFilters": "Used Filters",
-    "searchTerm": "Search Term"
+    "searchTerm": "Search Term",
+    "printReport": "Print Report"
   },
   "ordersPage": {
     "title": "Luren",
