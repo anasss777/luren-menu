@@ -4,6 +4,7 @@ import LoadingCard from "@/components/Common/LoadingCard";
 import { useAuthContext } from "@/context/AuthContext";
 import { useMenu } from "@/context/MenuContext";
 import { prettyDateAndTimeAmPm } from "@/utils/common";
+import { useLocale } from "next-intl";
 import { useParams } from "next/navigation";
 import { QRCodeCanvas } from "qrcode.react";
 
@@ -12,6 +13,7 @@ const PrintOrderPage = () => {
   const parseOrderNum = order_number as string;
   const { allOrders, isAllOrdersLoading } = useMenu();
   const { allUsers } = useAuthContext();
+  const locale = useLocale();
 
   const currentOrder = allOrders.filter(
     (o) => o.order_number === parseOrderNum,
@@ -19,11 +21,11 @@ const PrintOrderPage = () => {
   const firstOrder = currentOrder[0];
 
   if (isAllOrdersLoading) {
-    return <LoadingCard style={`w-[80mm] h-96`} />;
+    return <LoadingCard style={`w-[104mm] h-96`} />;
   }
 
   return (
-    <div className={`vFlex w-[80mm] font-mono text-xs border p-4 pb-2 ltr`}>
+    <div className={`vFlex w-[104mm] font-mono text-xs p-4 pb-2 ltr`}>
       <p className={`font-bold`}>Luren - The Lane Mall</p>
 
       <p>Dine-in / طاولات</p>
@@ -55,28 +57,30 @@ const PrintOrderPage = () => {
         </div>
 
         <QRCodeCanvas
-          value={`https://luren-menu.vercel.app/ar/admin/orders/${firstOrder?.order_number}/`}
-          size={40}
+          value={`https://luren-menu.vercel.app/${locale}/orders/${firstOrder?.order_number}`}
+          size={55}
         />
       </div>
 
       <div
         className={`hFlex justify-between font-bold border border-gray-400 p-0.5`}
       >
-        <p className={`w-[55mm]`}>ITEM</p>
-        <p className={`w-[7mm]`}>QTY</p>
-        <p className={`w-[10mm]`}>AMOUNT</p>
+        <p className={`w-[82mm]`}>ITEM</p>
+        <p className={`w-[9mm]`}>QTY</p>
+        <p className={`w-[13mm]`}>AMOUNT</p>
       </div>
 
       <div className={`vFlex gap-y-2`}>
         {currentOrder.map((order) => (
-          <div key={order.id} className={`hFlex justify-between p-0.5`}>
-            <p className={`vFlex items-start w-[55mm] font-bold text-[10px]`}>
+          <div key={order.id} className={`hFlex gap-2 justify-between p-0.5`}>
+            <p className={`vFlex items-start w-[82mm] font-bold text-[10px]`}>
               <span>{order.meal_name_ar}</span>
               <span>{order.meal_name_en}</span>
             </p>
-            <p className={`w-[7mm]`}>{order.quantity}</p>
-            <p className={`w-[10mm]`}>{order.quantity * order.meal_price}</p>
+            <p className={`w-[9mm] text-center`}>{order.quantity}</p>
+            <p className={`w-[13mm] text-center`}>
+              {order.quantity * order.meal_price}
+            </p>
           </div>
         ))}
       </div>
@@ -90,7 +94,7 @@ const PrintOrderPage = () => {
           <p>Total After Discount</p>
         </div>
 
-        <div className={`vFlex items-end font-bold`}>
+        <div className={`vFlex items-end font-bold pe-2.5`}>
           <p>{firstOrder.order_price}</p>
           <p>{firstOrder.order_discount || 0}</p>
           <p>
