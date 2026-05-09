@@ -25,7 +25,7 @@ const PrintOrderPage = () => {
   }
 
   return (
-    <div className={`vFlex w-[104mm] font-mono text-xs p-4 pb-2 ltr`}>
+    <div className={`vFlex w-[104mm] font-mono text-sm p-4 pb-2 ltr`}>
       <p className={`font-bold`}>Luren - The Lane Mall</p>
 
       <p>Dine-in / طاولات</p>
@@ -73,7 +73,7 @@ const PrintOrderPage = () => {
       <div className={`vFlex gap-y-2`}>
         {currentOrder.map((order) => (
           <div key={order.id} className={`hFlex gap-2 justify-between p-0.5`}>
-            <p className={`vFlex items-start w-[82mm] font-bold text-[10px]`}>
+            <p className={`vFlex items-start w-[82mm] font-bold text-xs`}>
               <span>{order.meal_name_ar}</span>
               <span>{order.meal_name_en}</span>
             </p>
