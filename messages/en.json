@@ -275,7 +275,15 @@
     "noOrders": "No orders between",
     "usedFilters": "Used Filters",
     "searchTerm": "Search Term",
-    "printReport": "Print Report"
+    "printReport": "Print Report",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "lastWeek": "Last Week",
+    "lastMonth": "Last Month",
+    "Knet": "Knet",
+    "VorM": "Visa/Master",
+    "cash": "Cash",
+    "meals2": "Meals"
   },
   "ordersPage": {
     "title": "Luren",

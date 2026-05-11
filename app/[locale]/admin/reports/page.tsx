@@ -3,6 +3,7 @@
 import FilterByCategory from "@/components/Category/FilterByCategory";
 import Heading from "@/components/Common/Heading";
 import LoadingCard from "@/components/Common/LoadingCard";
+import TotalsRows from "@/components/Common/TotalsRows";
 import DiscountedPrice from "@/components/DiscountedPrice";
 import ReportDate from "@/components/Reports/ReportDate";
 import {
@@ -16,6 +17,7 @@ import { useMenu } from "@/context/MenuContext";
 import { Link } from "@/i18n/routing";
 import {
   capitalizeFirstLetter,
+  getTotals,
   groupOrdersByDate,
   prettyDate,
   prettyDateAndTimeAmPm,
@@ -44,6 +46,7 @@ const ReportsPage = () => {
   const [selectedCategories, setSelectedCategories] = useState<number[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [printPageURL, setPrintPageURL] = useState("");
+  const [dateQuickPick, setDateQuickPick] = useState("lastMonth");
 
   const currentCategories = categories.filter((c) =>
     selectedCategories.includes(c.id),
@@ -165,24 +168,84 @@ const ReportsPage = () => {
     setSelectedCategories(categoryIds);
   };
 
+  const handleQuickDatePick = async (date: string) => {
+    if (date === "today") {
+      setDateQuickPick("today");
+      setStartDate(today(getLocalTimeZone()));
+      setEndDate(today(getLocalTimeZone()));
+      await refreshAllOrders();
+    } else if (date === "yesterday") {
+      setDateQuickPick("yesterday");
+      setStartDate(today(getLocalTimeZone()).subtract({ days: 1 }));
+      setEndDate(today(getLocalTimeZone()));
+      await refreshAllOrders();
+    } else if (date === "lastWeek") {
+      setDateQuickPick("lastWeek");
+      setStartDate(today(getLocalTimeZone()).subtract({ weeks: 1 }));
+      setEndDate(today(getLocalTimeZone()));
+      await refreshAllOrders();
+    } else if (date === "lastMonth") {
+      setDateQuickPick("lastMonth");
+      setStartDate(today(getLocalTimeZone()).subtract({ months: 1 }));
+      setEndDate(today(getLocalTimeZone()));
+      await refreshAllOrders();
+    }
+  };
+
+  const totals = getTotals(groupedOrders);
+
   return (
     <div
       className={`vFlex justify-start gap-5 h-screen px-2 md:px-5 py-5 overflow-y-auto bg-white!`}
     >
       <Heading title={t("reports")} />
 
-      <div className={`vFlex md:hFlex gap-2`}>
-        <div className={`hFlex gap-2 w-fit`}>
-          <ReportDate initialDate={startDate} onDateChange={setStartDate} />
-          <ReportDate initialDate={endDate} onDateChange={setEndDate} />
+      {/* Date picking */}
+      <div className={`vFlex gap-2`}>
+        <div className={`vFlex md:hFlex gap-2`}>
+          <div className={`hFlex gap-2 w-fit`}>
+            <ReportDate initialDate={startDate} onDateChange={setStartDate} />
+            <ReportDate initialDate={endDate} onDateChange={setEndDate} />
+          </div>
+
+          <button
+            className={`btn bg-primary text-sm`}
+            onClick={async () => {
+              setDateQuickPick("");
+              await refreshAllOrders();
+            }}
+          >
+            {t("createReport")}
+          </button>
         </div>
 
-        <button
-          className={`btn bg-primary text-sm`}
-          onClick={() => refreshAllOrders()}
-        >
-          {t("createReport")}
-        </button>
+        {/* Quick pick */}
+        <div className={`hFlex gap-2`}>
+          <button
+            onClick={() => handleQuickDatePick("today")}
+            className={`btn bg-primary text-[10px] font-semibold ${dateQuickPick === "today" ? "opacity-100" : "opacity-50"}`}
+          >
+            {t("today")}
+          </button>
+          <button
+            onClick={() => handleQuickDatePick("yesterday")}
+            className={`btn bg-primary text-[10px] font-semibold ${dateQuickPick === "yesterday" ? "opacity-100" : "opacity-50"}`}
+          >
+            {t("yesterday")}
+          </button>
+          <button
+            onClick={() => handleQuickDatePick("lastWeek")}
+            className={`btn bg-primary text-[10px] font-semibold ${dateQuickPick === "lastWeek" ? "opacity-100" : "opacity-50"}`}
+          >
+            {t("lastWeek")}
+          </button>
+          <button
+            onClick={() => handleQuickDatePick("lastMonth")}
+            className={`btn bg-primary text-[10px] font-semibold ${dateQuickPick === "lastMonth" ? "opacity-100" : "opacity-50"}`}
+          >
+            {t("lastMonth")}
+          </button>
+        </div>
       </div>
 
       {/* Search Bar */}
@@ -211,6 +274,42 @@ const ReportsPage = () => {
           <p className={`font-medium text-third`}>{t("printReport")}</p>
         </Link>
       )}
+
+      {/* Totals */}
+      <div
+        className={`vFlex bg-gray-50 text-gray-400 text-xs md:text-sm rounded-lg border py-2 md:w-96`}
+      >
+        <p className={`text-third font-bold mb-4`}>
+          {prettyDate(startDate?.toString() || "")} -{" "}
+          {prettyDate(endDate?.toString() || "")}
+        </p>
+
+        <TotalsRows
+          title={t("all")}
+          total1={totals.all}
+          total2={totals.allItems}
+          total3={totals.allAmount}
+          isBorder
+        />
+        <TotalsRows
+          title={t("Knet")}
+          total1={totals.Knet}
+          total2={totals.KnetItems}
+          total3={totals.KnetAmount}
+        />
+        <TotalsRows
+          title={t("VorM")}
+          total1={totals.VorM}
+          total2={totals.VorMItems}
+          total3={totals.VorMAmount}
+        />
+        <TotalsRows
+          title={t("cash")}
+          total1={totals.cash}
+          total2={totals.cashItems}
+          total3={totals.cashAmount}
+        />
+      </div>
 
       <div className={`hFlex justify-start`}>
         <FilterByCategory handleCategorySelect={handleCategorySelect} />

@@ -11,7 +11,7 @@ import {
 } from "@/components/svgPaths";
 import { useAuthContext } from "@/context/AuthContext";
 import { useMenu } from "@/context/MenuContext";
-import React from "react";
+import { groupByOrderNumber } from "@/utils/common";
 import { useTranslations } from "use-intl";
 
 const Overview = () => {
@@ -50,7 +50,7 @@ const Overview = () => {
         <DataCard
           svgPath={svgOrder(17, 17, third)}
           title={t("orders")}
-          value={allOrders.length}
+          value={groupByOrderNumber(allOrders).length}
           link="/admin/orders"
         />
       </div>

@@ -275,7 +275,15 @@
     "noOrders": "لا يوجد طلبات بين",
     "usedFilters": "الفلترات المستخدمة",
     "searchTerm": "كلمة البحث",
-    "printReport": "إطبع التقرير"
+    "printReport": "إطبع التقرير",
+    "today": "اليوم",
+    "yesterday": "الأمس",
+    "lastWeek": "الإسبوع الماضي",
+    "lastMonth": "الشهر الماضي",
+    "Knet": "كي نت",
+    "VorM": "فيزا/ماستر",
+    "cash": "النقد",
+    "meals2": "وجبات"
   },
   "ordersPage": {
     "title": "لورين",

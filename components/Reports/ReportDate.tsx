@@ -3,7 +3,7 @@
 import type { DateValue } from "@internationalized/date";
 
 import { Calendar, DateField, DatePicker } from "@heroui/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Props = {
   initialDate: DateValue | null;
@@ -17,6 +17,10 @@ const ReportDate = ({ initialDate, onDateChange }: Props) => {
     setValue(date);
     onDateChange(date);
   };
+
+  useEffect(() => {
+    setValue(initialDate);
+  }, [initialDate]);
 
   return (
     <div className="flex flex-col gap-4 w-48 md:w-56 border border-gray-100 rounded-xl">

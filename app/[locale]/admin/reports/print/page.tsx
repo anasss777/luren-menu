@@ -2,18 +2,20 @@
 
 import Heading from "@/components/Common/Heading";
 import LoadingCard from "@/components/Common/LoadingCard";
+import TotalsRows from "@/components/Common/TotalsRows";
 import DiscountedPrice from "@/components/DiscountedPrice";
 import { svgNoOrders } from "@/components/svgPaths";
 import { useMenu } from "@/context/MenuContext";
 import { Link } from "@/i18n/routing";
 import {
   capitalizeFirstLetter,
+  getTotals,
   groupOrdersByDate,
+  prettyDate,
   prettyDateAndTimeAmPm,
   stringToArray,
 } from "@/utils/common";
 import { searchOrders } from "@/utils/searchOrders";
-import { getLocalTimeZone, today } from "@internationalized/date";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
@@ -108,11 +110,48 @@ const PrintReportsPage = () => {
                           : "-";
   };
 
+  const totals = getTotals(groupedOrders);
+
   return (
     <div
       className={`vFlex justify-start gap-5 h-full min-h-screen px-2 md:px-5 py-5 overflow-y-auto bg-white!`}
     >
       <Heading title={t("reports")} />
+
+      <div
+        className={`vFlex bg-gray-50 text-gray-400 text-xs md:text-sm rounded-lg border py-2 md:w-96`}
+      >
+        <p className={`text-third font-bold mb-4`}>
+          {prettyDate(startDate?.toString() || "")} -{" "}
+          {prettyDate(endDate?.toString() || "")}
+        </p>
+
+        <TotalsRows
+          title={t("all")}
+          total1={totals.all}
+          total2={totals.allItems}
+          total3={totals.allAmount}
+          isBorder
+        />
+        <TotalsRows
+          title={t("Knet")}
+          total1={totals.Knet}
+          total2={totals.KnetItems}
+          total3={totals.KnetAmount}
+        />
+        <TotalsRows
+          title={t("VorM")}
+          total1={totals.VorM}
+          total2={totals.VorMItems}
+          total3={totals.VorMAmount}
+        />
+        <TotalsRows
+          title={t("cash")}
+          total1={totals.cash}
+          total2={totals.cashItems}
+          total3={totals.cashAmount}
+        />
+      </div>
 
       {isAllOrdersLoading ? (
         Array.from({ length: 5 }).map((_, index) => (
