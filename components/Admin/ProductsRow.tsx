@@ -48,6 +48,7 @@ const MealsRow = ({ meal }: Props) => {
           alt={isArabic ? meal?.name_ar : meal?.name_en}
           height={500}
           width={500}
+          unoptimized
           className={`object-scale-down h-28 w-fit rounded-md shadow-m`}
         />
       </td>
