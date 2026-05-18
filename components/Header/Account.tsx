@@ -78,6 +78,7 @@ const Account = () => {
       >
         {user && authedUser.photo && authedUser.photo.startsWith("https") ? (
           <Image
+            unoptimized
             src={authedUser.photo}
             alt={`${authedUser.name}'s profile photo}`}
             height={400}

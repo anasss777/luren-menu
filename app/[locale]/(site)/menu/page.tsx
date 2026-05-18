@@ -12,6 +12,7 @@ const MenuPage = () => {
         <span className={`w-7.25!`}></span>
 
         <Image
+          unoptimized
           src="/images/logo.png"
           alt="logo"
           height={1000}

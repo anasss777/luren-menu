@@ -65,6 +65,7 @@ const MobileSidebar = () => {
         className={`flex flex-row justify-center items-center gap-1`}
       >
         <Image
+          unoptimized
           src="/images/logo.png"
           alt="logo"
           height={1000}

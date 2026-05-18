@@ -64,6 +64,7 @@ const Hero = () => {
         md:flex-row justify-start items-start gap-5 md:gap-10 bg-third/5 pb-16 md:pb-0"
       >
         <Image
+          unoptimized
           src={firstMeal ? firstMeal.photo : "/images/luren-burger.jpg"}
           alt="Hero section image"
           height={1000}
@@ -165,6 +166,7 @@ const Hero = () => {
                 className={`relative cursor-pointer`}
               >
                 <Image
+                  unoptimized
                   src={meal.photo}
                   alt={mealName}
                   height={256}

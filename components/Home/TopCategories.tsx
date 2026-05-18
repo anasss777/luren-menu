@@ -47,6 +47,7 @@ const TopCategories = () => {
               </div>
 
               <Image
+                unoptimized
                 src={category.imgSrc || "/images/demo.png"}
                 alt={category.title}
                 height={1024}

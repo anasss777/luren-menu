@@ -44,11 +44,11 @@ const MealsRow = ({ meal }: Props) => {
         className={`h-32 w-32 text-gray-400 text-center flex items-center justify-center`}
       >
         <Image
+          unoptimized
           src={meal.photo || "/images/demo.png"}
           alt={isArabic ? meal?.name_ar : meal?.name_en}
           height={500}
           width={500}
-          unoptimized
           className={`object-scale-down h-28 w-fit rounded-md shadow-m`}
         />
       </td>

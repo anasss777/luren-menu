@@ -57,6 +57,7 @@ const CreditCardForm = ({ initiatePaymentRes, getCardTypeId }: Props) => {
         }`}
       >
         <Image
+          unoptimized
           src={initiatePaymentRes?.Data?.PaymentMethods[0]?.ImageUrl}
           alt={initiatePaymentRes?.Data?.PaymentMethods[0]?.PaymentMethodEn}
           height={500}
@@ -78,6 +79,7 @@ const CreditCardForm = ({ initiatePaymentRes, getCardTypeId }: Props) => {
         }`}
       >
         <Image
+          unoptimized
           src={initiatePaymentRes?.Data?.PaymentMethods[1]?.ImageUrl}
           alt={initiatePaymentRes?.Data?.PaymentMethods[1]?.PaymentMethodEn}
           height={500}

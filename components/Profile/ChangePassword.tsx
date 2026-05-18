@@ -73,6 +73,7 @@ const ChangePassword = ({ isForgetPasswordPage }: Props) => {
       <form onSubmit={handleChangePassword} className={`vFlex gap-5`}>
         {/* Logo */}
         <Image
+          unoptimized
           src="/images/logo.png"
           alt="logo"
           height={1000}

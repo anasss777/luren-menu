@@ -109,6 +109,7 @@ const PaymentMethod = ({
           }`}
         >
           <Image
+            unoptimized
             src={"/images/kn.webp"}
             alt={"Knet Logo"}
             height={500}
@@ -130,6 +131,7 @@ const PaymentMethod = ({
           }`}
         >
           <Image
+            unoptimized
             src={"/images/vm.webp"}
             alt={"Visa/mastercard Logo"}
             height={500}

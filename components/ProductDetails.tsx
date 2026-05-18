@@ -72,6 +72,7 @@ const ProductDetails = ({
         className={`flex flex-col lg:flex-row justify-center items-center gap-10`}
       >
         <Image
+          unoptimized
           src={image || "/images/demo.png"}
           alt={""}
           height={1024}

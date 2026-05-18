@@ -118,6 +118,7 @@ const ProfileImage = () => {
             {authedUser?.photo && authedUser?.photo?.startsWith("https") ? (
               <div>
                 <Image
+                  unoptimized
                   src={authedUser?.photo}
                   alt={authedUser?.name}
                   height={512}
@@ -208,6 +209,7 @@ const ProfileImage = () => {
                       (imageUrl?.startsWith("http") ||
                         imageUrl?.startsWith("blob")) ? (
                         <Image
+                          unoptimized
                           src={imageUrl}
                           alt={authedUser.name}
                           width={512}

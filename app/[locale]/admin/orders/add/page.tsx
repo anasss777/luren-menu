@@ -335,6 +335,7 @@ export default function AddOrderByAdminPage() {
                         >
                           <div className={`hFlex justify-start gap-2`}>
                             <Image
+                              unoptimized
                               src={
                                 meal?.photo ? meal?.photo : "/images/demo.png"
                               }
@@ -423,6 +424,7 @@ export default function AddOrderByAdminPage() {
                       >
                         <div className={`hFlex justify-start gap-2 py-2`}>
                           <Image
+                            unoptimized
                             src={meal?.photo ? meal?.photo : "/images/demo.png"}
                             alt={isArabic ? meal.name_ar : meal?.name_en}
                             height={80}
