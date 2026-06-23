@@ -105,7 +105,6 @@ const CartOnHeader = () => {
                     <div className={`w-16 pe-2`}>
                       {cartItem?.photo && cartItem?.photo.startsWith("http") ? (
                         <Image
-                          unoptimized
                           src={cartItem?.photo}
                           alt={cartItem?.meal_name_en}
                           height={500}
@@ -115,7 +114,6 @@ const CartOnHeader = () => {
                       ) : cartItem?.photo &&
                         cartItem?.photo.startsWith("http") ? (
                         <Image
-                          unoptimized
                           src={cartItem?.photo}
                           alt={cartItem?.meal_name_en}
                           height={500}

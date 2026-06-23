@@ -54,7 +54,6 @@ const Card = ({
           <div className="flex w-full justify-center">
             <div className={`h-fit w-full sm:h-80 sm:w-80 overflow-hidden`}>
               <Image
-                unoptimized
                 src={image || "/images/demo.png"}
                 alt={""}
                 height={1024}

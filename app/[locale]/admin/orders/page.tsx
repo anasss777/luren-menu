@@ -663,7 +663,6 @@ const OrdersPage = () => {
                         >
                           <div className={`w-24!`}>
                             <Image
-                              unoptimized
                               src={
                                 oi.photo && oi.photo.startsWith("http")
                                   ? oi.photo

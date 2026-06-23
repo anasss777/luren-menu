@@ -99,7 +99,6 @@ const SignIn = () => {
       >
         <Link href="/" locale={locale} className={`hFlex gap-1`}>
           <Image
-            unoptimized
             src="/images/logo.png"
             alt="logo"
             height={1000}

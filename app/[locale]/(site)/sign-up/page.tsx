@@ -154,7 +154,6 @@ const SignUp = () => {
       >
         <Link href="/" locale={locale}>
           <Image
-            unoptimized
             src="/images/logo.png"
             alt="logo"
             height={1000}

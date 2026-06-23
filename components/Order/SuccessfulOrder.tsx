@@ -84,7 +84,6 @@ const SuccessfulOrder = ({ orders }: Props) => {
               >
                 <div className={`w-30`}>
                   <Image
-                    unoptimized
                     src={
                       order.photo && order.photo.startsWith("http")
                         ? order.photo

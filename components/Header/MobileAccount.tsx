@@ -96,7 +96,6 @@ const MobileAccount = () => {
         <div className={`hFlex justify-start gap-2`}>
           {user && authedUser.photo && authedUser.photo.startsWith("https") ? (
             <Image
-              unoptimized
               src={authedUser.photo}
               alt={`${authedUser.name}'s profile photo}`}
               height={400}

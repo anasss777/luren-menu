@@ -21,7 +21,6 @@ const CartRow = ({ cartItem }: Props) => {
       <div className={`flex justify-center items-center h-24! w-24!`}>
         <div className={`h-24! w-24!`}>
           <Image
-            unoptimized
             src={
               cartItem.photo && cartItem.photo.startsWith("http")
                 ? cartItem.photo
