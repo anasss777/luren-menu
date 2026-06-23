@@ -1,7 +1,7 @@
 import firebase from "@/firebase";
 import { Category } from "@/types/category";
 import { ItemsOrder, Meal } from "@/types/meal";
-const API_URL = "https://luren-api.vercel.app/meals";
+const API_URL = "https://www.lurenkw.com/luren-api/meals";
 // const API_URL = "http://localhost:3001/meals";
 
 // Fetch all meals

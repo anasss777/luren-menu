@@ -1,7 +1,7 @@
 import firebase from "@/firebase";
 import { AddCartPayload } from "@/types/cart";
 
-const API_URL = "https://luren-api.vercel.app/carts";
+const API_URL = "https://www.lurenkw.com/luren-api/carts";
 // const API_URL = "http://localhost:3001/carts";
 
 // Get cart items by user ID

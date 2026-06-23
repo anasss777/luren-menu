@@ -95,7 +95,7 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   } = useSWR(
     // Only trigger the request if the user is authenticated
     authedUser
-      ? `https://luren-api.vercel.app/carts/customer_id/${authedUser?.id}`
+      ? `https://www.lurenkw.com/luren-api/carts/customer_id/${authedUser?.id}`
       : null,
     () => getCartItemsByUserId(authedUser?.id || -1, authedUser?.auth_id || ""),
   );
@@ -107,7 +107,7 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   } = useSWR(
     // Only trigger the request if the user is authenticated
     authedUser
-      ? `https://luren-api.vercel.app/orders/username/${authedUser?.username}`
+      ? `https://www.lurenkw.com/luren-api/orders/username/${authedUser?.username}`
       : null,
     () =>
       getOrdersByUsername(

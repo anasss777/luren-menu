@@ -7,9 +7,9 @@ import {
   Order,
 } from "@/types/orders";
 
-const API_URL_ORDERS = "https://luren-api.vercel.app/orders";
+const API_URL_ORDERS = "https://www.lurenkw.com/luren-api/orders";
 // const API_URL_ORDERS = "http://localhost:3001/orders";
-const API_URL_ORDER_ITEMS = "https://luren-api.vercel.app/order_items";
+const API_URL_ORDER_ITEMS = "https://www.lurenkw.com/luren-api/order_items";
 // const API_URL_ORDER_ITEMS = "http://localhost:3001/order_items";
 
 // Get order by order's number

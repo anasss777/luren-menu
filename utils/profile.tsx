@@ -1,7 +1,7 @@
 import firebase from "@/firebase";
 import { EditUserPayload, User } from "@/types/user";
 
-const API_URL = "https://luren-api.vercel.app/users";
+const API_URL = "https://www.lurenkw.com/luren-api/users";
 
 export const getAllUsers = async (): Promise<User[]> => {
   const token = await firebase.auth().currentUser?.getIdToken();

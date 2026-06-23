@@ -2,7 +2,7 @@ import firebase from "@/firebase";
 import { Category } from "@/types/category";
 import { ItemsOrder } from "@/types/meal";
 
-const API_URL = "https://luren-api.vercel.app/categories";
+const API_URL = "https://www.lurenkw.com/luren-api/categories";
 
 // Fetch all categories
 export async function getCategories(): Promise<Category[]> {
